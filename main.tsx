@@ -1,3 +1,4 @@
+import { mountCloud } from "./cloud/client.ts";
 import { Scale } from "./ScaleView";
 import { cleanReadings, type Readings } from "./scale";
 import { SwitchView, type ApplySwitch } from "./SwitchView";
@@ -82,12 +83,13 @@ import {
   type Line,
 } from "./domain";
 const key = "roast.v1";
+let replacing = false;
 let unreadable = false;
 let previous: string | null = null;
 let queued: string | null = null;
 const pendingKey = key + ".pending";
 window.addEventListener("pagehide", () => {
-  if (queued !== null && !unreadable)
+  if (!replacing && queued !== null && !unreadable)
     try {
       sessionStorage.setItem(pendingKey, JSON.stringify({ previous, queued }));
     } catch {}
@@ -379,7 +381,7 @@ function App() {
   useEffect(() => {
     document.documentElement.dir = en ? "ltr" : "rtl";
     document.documentElement.lang = en ? "en" : "ar";
-    if (stale.current) return;
+    if (replacing || stale.current) return;
     const next = JSON.stringify({
       scale,
       favorites,
@@ -411,7 +413,7 @@ function App() {
     });
     queued = next;
     serializeWrite(() => {
-      if (stale.current || queued !== next) return;
+      if (replacing || stale.current || queued !== next) return;
       if (unreadable) throw Error("storage read failed");
       const latest = localStorage.getItem(key);
       if (latest !== previous && latest !== next) {
@@ -2114,3 +2116,127 @@ function App() {
   );
 }
 createRoot(document.getElementById("root")!).render(<App />);
+
+// Only durable ROAST data is eligible for explicit saves. A running clock,
+// its partial measurements and local undo/navigation state never leave this tab.
+function snapshot(v: typeof initial) {
+  const line = (l: Line) => ({
+    ...clean(l),
+    weight: l.weight,
+    grind: l.grind,
+    qty: l.qty,
+    forDays: l.forDays?.map(({ day, grams }) => ({ day, grams })),
+  });
+  const goods = ({ kit, loose }: typeof empty) => ({
+    loose,
+    kit: kit && {
+      tool: kit.tool,
+      cups: kit.cups,
+      budget: kit.budget,
+      bean: kit.bean,
+      owned: kit.owned,
+      extras: kit.extras,
+    },
+  });
+  const trio = (b: Trio | null) => b && { ids: b.ids, weight: b.weight };
+  return {
+    version: 1,
+    en: v.en,
+    r: clean(v.r),
+    invoice: v.invoice,
+    lines: v.lines.map(line),
+    receipt: v.receipt.map(line),
+    order: goods(v.order),
+    lastOrder: goods(v.lastOrder),
+    box: trio(v.box),
+    lastBox: trio(v.lastBox),
+    bags: v.bags.map(
+      ({ uid, source, opened, weight, initial, grind, recipe, uses }) => ({
+        uid,
+        source,
+        opened,
+        weight,
+        initial,
+        grind,
+        recipe: clean(recipe),
+        uses: uses.map(({ stamp, grams, at, undo }) => ({
+          stamp,
+          grams,
+          at,
+          undo,
+        })),
+      }),
+    ),
+    book: v.book.map(({ stamp, r, score, notes, readings }) => ({
+      stamp,
+      r: clean(r),
+      score,
+      notes,
+      readings: cleanReadings(r, readings),
+    })),
+    favorites: v.favorites.map(({ key, name, r }) => ({
+      key,
+      name,
+      r: clean(r),
+    })),
+    slots: v.slots.map(({ day, uid, r, stamp, name, source }) => ({
+      day,
+      uid,
+      r: clean(r),
+      stamp,
+      name,
+      source,
+    })),
+    session: v.session && {
+      tool: v.session.tool,
+      dose: v.session.dose,
+      index: v.session.index,
+      winner: v.session.winner,
+      cups: v.session.cups.map(({ uid, stamp, notes, balance, score }) => ({
+        uid,
+        stamp,
+        notes,
+        balance,
+        score,
+      })),
+    },
+  };
+}
+async function replaceWorkspace(state: typeof initial | null) {
+  await serializeWrite(() => {
+    const raw = localStorage.getItem(key);
+    if (state && raw && JSON.parse(raw).stamp) {
+      window.alert(
+        document.documentElement.lang === "ar"
+          ? "أكمل التحضير المحلي أو ألغِه قبل الاستعادة."
+          : "Finish or cancel the local brew before restoring.",
+      );
+      throw Error("Active brew");
+    }
+    sessionStorage.removeItem(pendingKey);
+    if (state)
+      localStorage.setItem(
+        key,
+        JSON.stringify({ ...initial, ...snapshot(state) }),
+      );
+    else localStorage.removeItem(key);
+    queued = null;
+    replacing = true;
+    history.replaceState(null, "", location.pathname);
+  });
+}
+mountCloud({
+  capture: async () => {
+    await serializeWrite(() => {});
+    const raw = localStorage.getItem(key);
+    if (!raw || unreadable || raw !== previous || queued !== null)
+      throw Error("Refresh local data");
+    return snapshot(JSON.parse(raw));
+  },
+  restore: (state) => replaceWorkspace(state),
+  reset: () => replaceWorkspace(null),
+  summary: (state) =>
+    document.documentElement.lang === "ar"
+      ? state.bags.length + " أكياس · " + state.book.length + " تحضيرات"
+      : state.bags.length + " bags · " + state.book.length + " brews",
+});

@@ -4,26 +4,34 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port 4714 --strictPort",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && npm run build:api",
     "test": "node --test qa/domain.mjs",
     "smoke": "node qa/smoke.mjs",
     "dev:alt": "vite --port 14714 --strictPort",
     "verify": "npm test && npm run build && npm run smoke",
-    "format:verify": "prettier --write qa/refill.mjs ReadingPanel.tsx readingComparison.ts readings.css qa/readings.mjs ScaleView.tsx scale.ts scale.css qa/scale.mjs substitute.ts SwitchView.tsx switch.css qa/switch.mjs qa/whole.mjs qa/attempt.mjs receiving.ts ReceiveView.tsx receive.css qa/receive.mjs supply.ts SupplyView.tsx supply.css qa/supply.mjs week.ts WeekView.tsx week.css qa/week.mjs TastingView.tsx tasting.ts tasting.css qa/tasting.mjs box.ts BoxView.tsx box.css qa/box.mjs main.tsx comparison.ts Compare.tsx compare.css qa/compare.mjs ShelfView.tsx shelf.ts shelf.css qa/shelf.mjs shop.ts ShopView.tsx Workshop.tsx store.css qa/store.mjs Art.tsx Journal.tsx round2.css domain.ts qa/domain.mjs qa/smoke.mjs && npm run verify && node qa/attempt.mjs after && node qa/whole.mjs after && node qa/switch.mjs after && node qa/scale.mjs after && node qa/readings.mjs after && node qa/refill.mjs after"
+    "format:verify": "prettier --write qa/refill.mjs ReadingPanel.tsx readingComparison.ts readings.css qa/readings.mjs ScaleView.tsx scale.ts scale.css qa/scale.mjs substitute.ts SwitchView.tsx switch.css qa/switch.mjs qa/whole.mjs qa/attempt.mjs receiving.ts ReceiveView.tsx receive.css qa/receive.mjs supply.ts SupplyView.tsx supply.css qa/supply.mjs week.ts WeekView.tsx week.css qa/week.mjs TastingView.tsx tasting.ts tasting.css qa/tasting.mjs box.ts BoxView.tsx box.css qa/box.mjs main.tsx comparison.ts Compare.tsx compare.css qa/compare.mjs ShelfView.tsx shelf.ts shelf.css qa/shelf.mjs shop.ts ShopView.tsx Workshop.tsx store.css qa/store.mjs Art.tsx Journal.tsx round2.css domain.ts qa/domain.mjs qa/smoke.mjs && npm run verify && node qa/attempt.mjs after && node qa/whole.mjs after && node qa/switch.mjs after && node qa/scale.mjs after && node qa/readings.mjs after && node qa/refill.mjs after",
+    "build:api": "tsc -p tsconfig.backend.json && node server/build.mjs",
+    "test:api": "node --experimental-strip-types --test qa/domain-cloud.test.mjs && node --experimental-strip-types qa/cloud.mjs",
+    "preview:api": "node server/preview.mjs"
   },
   "dependencies": {
     "@fontsource-variable/cairo": "^5.2.0",
     "@fontsource/barlow-condensed": "^5.2.0",
+    "drizzle-orm": "^0.45.1",
     "lucide-react": "^0.560.0",
+    "postgres": "^3.4.11",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@types/node": "^24.19.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "playwright": "^1.57.0",
+    "prettier": "^3.10.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.0",
-    "prettier": "^3.10.2"
+    "esbuild": "0.28.2"
   }
 }
