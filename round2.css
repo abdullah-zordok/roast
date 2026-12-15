@@ -1,0 +1,346 @@
+.art {
+  position: relative;
+  isolation: isolate;
+}
+.art:before {
+  content: "";
+  position: absolute;
+  bottom: 1%;
+  left: 12%;
+  width: 82%;
+  height: 5%;
+  border-radius: 50%;
+  background: #160e07;
+  filter: blur(8px);
+  opacity: 0.72;
+  z-index: -1;
+}
+.print,
+.intro {
+  animation: ink 0.36s ease-out;
+}
+@keyframes ink {
+  from {
+    opacity: 0.18;
+    transform: translateY(6px);
+  }
+}
+.instant {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 550px;
+  padding: 12px 16px;
+  background: var(--green);
+  color: white;
+  margin-block: 6px 22px;
+  font-weight: 800;
+  border-radius: 4px;
+}
+.timeHead,
+.display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.timer {
+  padding: 24px;
+}
+.timer .mode {
+  background: transparent;
+  color: white;
+  border: 1px solid #aaa;
+  font-size: 15px;
+  padding: 5px 12px;
+}
+.timeHead {
+  font-weight: 800;
+  margin-bottom: 22px;
+}
+.display {
+  justify-content: space-evenly;
+}
+.timer .dial {
+  width: min(47%, 205px);
+  margin: 0;
+}
+.timer .dial strong,
+.timer bdi,
+.step bdi,
+.pour strong {
+  font-family: Arial, sans-serif;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.timer .dial strong {
+  font-size: clamp(32px, 3.4vw, 49px);
+  line-height: 1.25;
+}
+.pour {
+  display: grid;
+  gap: 3px;
+}
+.pour strong {
+  color: #ff732b;
+  font-size: clamp(42px, 5vw, 74px);
+  line-height: 1.1;
+}
+.pour em {
+  font: 800 0.49em "Cairo Variable";
+}
+.timer h3 {
+  margin-bottom: 6px;
+}
+.upnext {
+  margin: 0 0 20px;
+  color: #ddd;
+}
+.timer .actions button {
+  min-height: 60px;
+  font-size: 18px;
+}
+.timer .actions .orange {
+  flex: 1;
+}
+.settings .custom {
+  margin-bottom: 12px;
+}
+dialog.hand {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: var(--ink);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+.hand .timer {
+  display: flex;
+  flex-direction: column;
+  max-width: 640px;
+  margin: auto;
+  min-height: 100%;
+  padding: 18px 16px max(18px, env(safe-area-inset-bottom));
+}
+.hand .display {
+  flex-direction: column;
+  margin-block: auto;
+  gap: 22px;
+}
+.hand .dial {
+  width: min(70vw, 32dvh, 310px);
+}
+.hand .dial strong {
+  font-size: clamp(42px, 7dvh, 76px);
+}
+.hand .pour strong {
+  font-size: clamp(54px, 9dvh, 84px);
+}
+.hand .actions {
+  position: sticky;
+  bottom: 0;
+  background: var(--ink);
+  padding-block: 10px;
+}
+.hand .actions button {
+  min-height: 72px;
+}
+.hand p {
+  margin-block: 6px;
+}
+.schedule {
+  max-height: 94dvh;
+  width: min(94vw, 490px);
+  padding: 22px;
+}
+.editor h3 {
+  margin: 0;
+}
+.editor label {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+.editor bdi {
+  width: 64px;
+  text-align: center;
+}
+.editor .row:last-child {
+  margin-top: 18px;
+}
+.editor [role="alert"] {
+  color: #9b2600;
+}
+.journal article {
+  border-block-start: 2px solid;
+  margin-block: 24px;
+  padding-top: 26px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+.journal small {
+  margin: 0;
+  font: 700 16px "Cairo Variable";
+  letter-spacing: 0;
+}
+.journal p {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+textarea {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 10px;
+  margin: 10px 0 16px;
+  border: 1px solid;
+  border-radius: 4px;
+}
+.journal strong {
+  color: var(--green);
+  font-size: 22px;
+}
+@media (max-width: 1000px) {
+  nav {
+    gap: 12px;
+    font-size: 15px;
+  }
+  .timer {
+    padding: 16px;
+  }
+  .timer .actions button {
+    font-size: 16px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .brew > .timer {
+    padding: 12px;
+  }
+  .brew > .timer .dial {
+    width: min(44%, 164px);
+  }
+  .timeHead {
+    margin-bottom: 10px;
+  }
+  .timer .display {
+    gap: 7px;
+    font-size: 14px;
+  }
+  .timer .actions button {
+    font-size: 15px;
+    gap: 6px;
+  }
+  .timer .actions svg {
+    width: 19px;
+  }
+  .timer h3 {
+    font-size: 18px;
+    margin: 10px 0 4px;
+  }
+  .upnext {
+    font-size: 14px;
+    margin-bottom: 10px;
+  }
+  .brew > .timer .dial strong {
+    font-size: clamp(30px, 8vw, 38px);
+  }
+  .brew > .timer .pour strong {
+    font-size: clamp(40px, 10vw, 52px);
+  }
+  .brew > .timer .dial span {
+    font-size: 13px;
+  }
+  .brew > .timer .timeHead {
+    font-size: 14px;
+  }
+  .brew > .timer .mode {
+    padding: 3px 7px;
+    font-size: 14px;
+  }
+  .journal article {
+    grid-template-columns: 100%;
+  }
+  .editor .row:last-child button {
+    padding-inline: 9px;
+  }
+}
+@media (max-height: 650px) {
+  .hand .display {
+    flex-direction: row;
+  }
+  .hand .dial {
+    width: min(42%, 170px);
+  }
+  .hand .dial strong {
+    font-size: 32px;
+  }
+  .hand .pour strong {
+    font-size: 44px;
+  }
+}
+@media (max-width: 700px) {
+  main > .pad:has(.brew) {
+    padding-top: 12px;
+  }
+  .pad:has(.brew) > h1 {
+    font-size: 33px;
+    margin: 0;
+  }
+  .pad:has(.brew) > .row {
+    justify-content: space-between;
+  }
+  .brew {
+    margin-top: 4px;
+  }
+  .brew fieldset {
+    margin-bottom: 8px;
+  }
+  .brew legend,
+  .brew label {
+    margin-bottom: 4px;
+  }
+  .brew h3 {
+    margin-block: 6px;
+  }
+  .timer .mode {
+    min-height: 44px;
+  }
+  .brew > .timer .timeHead {
+    margin-bottom: 6px;
+  }
+  .timer .actions button {
+    padding-inline: 8px;
+  }
+}
+@media (min-width: 851px) and (max-width: 960px) {
+  nav {
+    font-size: 14px;
+    gap: 10px;
+  }
+  .bar .row {
+    gap: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .intro {
+    view-transition-name: coffee-title;
+  }
+  .stage .art {
+    view-transition-name: coffee-pouch;
+  }
+  ::view-transition-group(root) {
+    animation: none;
+  }
+  ::view-transition-group(coffee-title),
+  ::view-transition-group(coffee-pouch) {
+    animation-duration: 0.35s;
+  }
+}

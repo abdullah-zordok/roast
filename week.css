@@ -1,0 +1,408 @@
+.weekLinks,
+.weekHead,
+.weekNav,
+.weekActions,
+.planNotice,
+.quantities,
+.bagHero,
+.reserve,
+.dayInputs {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+}
+.weekLinks {
+  justify-content: flex-start;
+  margin-bottom: 16px;
+}
+.weekLinks .openTaste {
+  margin: 0;
+}
+.openWeek,
+.runDay.btn,
+.saveDay.btn,
+.createDay.btn {
+  background: var(--orange);
+  color: var(--ink);
+}
+main > .pad:has(.weekly) {
+  padding-block: 32px;
+}
+.weekHead h1 {
+  margin: 4px 0;
+  font-size: clamp(34px, 4.2vw, 66px);
+  line-height: 1.32;
+}
+.weekHead h2 {
+  margin: 0;
+  font-size: 26px;
+}
+.weekNav {
+  justify-content: flex-start;
+  margin-block: 14px;
+}
+.weekNav button {
+  width: 46px;
+  padding: 0;
+}
+.weekNav strong {
+  text-align: center;
+  min-width: 170px;
+}
+.reserve {
+  background: var(--green);
+  border: 2px solid var(--ink);
+  color: white;
+  border-radius: 10px;
+  gap: 5%;
+  padding: 24px 36px;
+}
+.bagHero {
+  width: 46%;
+  justify-content: space-around;
+}
+.bagHero .bag {
+  width: 35%;
+  max-width: 176px;
+  transform: rotate(-9deg);
+}
+.bagHero > div {
+  flex: 1;
+  max-width: 300px;
+  min-width: 0;
+}
+.bagHero select {
+  color: var(--ink);
+  margin-top: 4px;
+  padding: 6px;
+}
+.quantities {
+  margin-top: 16px;
+  font-size: 14px;
+}
+.quantities strong {
+  display: block;
+  font-size: clamp(23px, 2.4vw, 38px);
+  line-height: 1.4;
+}
+.quantities span:last-child strong {
+  color: #ff8d42;
+}
+.forecastChart,
+.days,
+.repeatDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+}
+.forecastChart {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.forecastChart > div > div {
+  height: 110px;
+  border-bottom: 1px solid #ffffff83;
+  background: repeating-linear-gradient(
+    to top,
+    transparent 0 26px,
+    #ffffff29 26px 27px
+  );
+  margin-block: 6px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.forecastChart i {
+  display: block;
+  width: 60%;
+  background: #fafafa;
+  border-radius: 3px 3px 0 0;
+  min-height: 2px;
+}
+.forecastChart .missing i {
+  background: repeating-linear-gradient(
+    135deg,
+    #ff6100 0 6px,
+    #ff9c56 6px 10px
+  );
+}
+.forecastChart .missing b {
+  color: #ff984c;
+}
+.forecastChart span {
+  font-size: 14px;
+  color: #c0d7d1;
+}
+.planNotice,
+.weekActions {
+  margin-block: 16px;
+  flex-wrap: wrap;
+}
+.planNotice span,
+.weekActions span {
+  font-size: 15px;
+}
+.resolve {
+  border: 2px dashed #b63700;
+  color: #9e3200;
+}
+.day {
+  flex-direction: column;
+  min-width: 0;
+  min-height: 156px;
+  padding: 12px 4px;
+  font-size: 15px;
+}
+.day span {
+  font-size: 15px;
+}
+.day strong {
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+.day bdi {
+  font-weight: 600;
+}
+.day em {
+  font-style: normal;
+  font-size: 14px;
+  display: flex;
+  gap: 4px;
+  align-items: center;
+}
+.day.free {
+  border-style: dashed;
+  color: #445b55;
+}
+.day.present {
+  background: var(--ink);
+  color: white;
+}
+.day.short {
+  background: var(--orange);
+  color: var(--ink);
+}
+.day.done {
+  background: var(--green);
+  opacity: 1;
+  color: white;
+}
+.day:hover:enabled {
+  box-shadow: 0 3px var(--ink);
+}
+.dayEditor {
+  border-radius: 10px;
+  width: min(540px, 95%);
+  max-height: 92dvh;
+  overscroll-behavior: contain;
+}
+.dayEditor::backdrop {
+  background: #071c19a6;
+}
+.dayEditor label,
+.dayEditor legend {
+  font-weight: 800;
+}
+.dayEditor select,
+.dayEditor input {
+  padding-inline: 8px;
+  min-width: 0;
+  margin: 3px 0 12px;
+}
+.dayInputs label {
+  min-width: 0;
+}
+.dayInputs label:first-child {
+  flex: 1;
+}
+.dayInputs label:last-child {
+  width: 25%;
+}
+.dayEditor fieldset {
+  margin-bottom: 12px;
+}
+.dayEditor legend {
+  font-size: 16px;
+}
+.repeatDays button {
+  padding: 0;
+}
+.repeatDays [aria-pressed="true"] {
+  color: white;
+  background: var(--green);
+}
+.dayPreview {
+  padding: 12px 16px;
+  background: #e6f4ef;
+  color: var(--ink);
+  margin-bottom: 16px;
+  border-inline-start: 4px solid var(--green);
+}
+.dayPreview p {
+  margin: 4px 0;
+}
+.dayPreview b {
+  color: #9e3200;
+}
+.dayPreview .row {
+  margin-top: 8px;
+}
+@media (max-width: 960px) {
+  .reserve {
+    padding: 18px;
+    gap: 3%;
+  }
+  .bagHero {
+    width: 50%;
+  }
+  .bagHero .bag {
+    width: 30%;
+  }
+  .days {
+    gap: 5px;
+  }
+  .day strong {
+    font-size: 14px;
+  }
+  .day span,
+  .day bdi,
+  .day em {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .weekLinks {
+    gap: 6px;
+  }
+  .weekLinks button {
+    font-size: 14px;
+    flex: 1;
+    padding-inline: 4px;
+  }
+  main > .pad:has(.weekly) {
+    padding-block: 16px;
+  }
+  .weekHead h1 {
+    font-size: 29px;
+  }
+  .weekHead small {
+    font-size: 14px;
+  }
+  .weekNav {
+    gap: 6px;
+    margin-block: 10px;
+  }
+  .weekNav strong {
+    min-width: 0;
+    flex: 1;
+    font-size: 15px;
+  }
+  .reserve {
+    display: block;
+    padding: 10px 14px;
+  }
+  .bagHero {
+    width: 100%;
+    gap: 10px;
+  }
+  .bagHero .bag {
+    max-width: 94px;
+  }
+  .bagHero label {
+    font-size: 14px;
+  }
+  .quantities {
+    margin-top: 6px;
+    font-size: 12px;
+  }
+  .quantities strong {
+    font-size: 20px;
+  }
+  .forecastChart {
+    margin-top: 6px;
+    font-size: 14px;
+  }
+  .forecastChart > div > div {
+    height: 54px;
+    margin-block: 2px;
+  }
+  .planNotice,
+  .weekActions {
+    margin-block: 10px;
+    gap: 6px;
+  }
+  .planNotice span,
+  .weekActions span {
+    font-size: 13px;
+  }
+  .planNotice button,
+  .weekActions button {
+    width: 100%;
+  }
+  .days {
+    grid-template-columns: 100%;
+  }
+  .day {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr 1fr 1fr;
+    min-height: 48px;
+    padding: 6px 4px;
+    gap: 3px;
+  }
+  .day em,
+  .day svg {
+    justify-self: center;
+  }
+  .day.free em {
+    grid-column: 3/5;
+  }
+  .dayEditor {
+    padding: 14px;
+  }
+  .dayEditor h2 {
+    font-size: 21px;
+  }
+  .dayEditor label,
+  .dayEditor legend {
+    font-size: 14px;
+  }
+  .repeatDays {
+    gap: 4px;
+  }
+  .dayEditor .row {
+    gap: 6px;
+  }
+  .dayEditor button {
+    font-size: 14px;
+  }
+}
+.weekly button {
+  -webkit-tap-highlight-color: transparent;
+}
+.weekly button:active {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.dayEditor .repeatDays [aria-pressed="true"]:disabled {
+  opacity: 1;
+}
+@media (min-width: 1000px) {
+  .weekly > .weekNav {
+    justify-content: center;
+    margin-block: 0 18px;
+  }
+  .weekly > .weekHead h1 {
+    font-size: 52px;
+  }
+}
+@media (max-width: 700px) {
+  .dayEditor .dayPreview {
+    padding: 10px;
+    font-size: 14px;
+  }
+  .dayEditor .dayPreview button {
+    padding-inline: 10px;
+  }
+}

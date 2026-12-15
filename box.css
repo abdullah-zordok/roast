@@ -1,0 +1,392 @@
+.logo {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.logo img {
+  width: 0.93em;
+  height: 0.93em;
+}
+header nav {
+  gap: clamp(9px, 1.25vw, 20px);
+  font-size: 15px;
+  white-space: nowrap;
+}
+body:has(.trio) nav a[href="/box"] {
+  border-bottom: 3px solid var(--orange);
+}
+.intro {
+  min-width: 0;
+}
+.hero .intro h1 {
+  font-size: clamp(46px, 6.3vw, 94px);
+  letter-spacing: -1px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+:lang(en) .hero .intro h1 {
+  font-size: clamp(46px, 6.25vw, 92px);
+  line-height: 1.02;
+}
+.hero .intro .row,
+.homeLinks {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.homeLinks {
+  margin-top: 18px;
+  gap: 20px;
+}
+.homeLinks a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 800;
+}
+.flightLink {
+  border-bottom: 2px solid;
+}
+.quickBrew {
+  background: transparent;
+  min-height: 52px;
+  border: 2px solid;
+}
+.quickBrew:hover {
+  background: #fff;
+}
+main > .pad:has(.trio) {
+  padding-block: 36px;
+}
+.trio {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  column-gap: 6%;
+  align-items: start;
+}
+.trioTitle {
+  grid-column: 1;
+}
+.trioTitle h1 {
+  margin: 8px 0 24px;
+  font-size: clamp(42px, 5vw, 78px);
+}
+.trioPicker {
+  grid-column: 2;
+  grid-row: 1/3;
+}
+.crate {
+  position: relative;
+  background:
+    repeating-linear-gradient(135deg, #ffffff08 0 1px, transparent 1px 4px),
+    var(--green);
+  color: white;
+  isolation: isolate;
+  border-radius: 8px;
+  overflow: hidden;
+  aspect-ratio: 1.21;
+  box-shadow: inset 0 0 0 2px var(--ink);
+  display: flex;
+  align-items: center;
+}
+.crate:before {
+  content: "";
+  position: absolute;
+  inset: 17% 5% 12%;
+  transform: rotate(-5deg);
+  background: linear-gradient(100deg, #da4300, #ff7127 56%, var(--orange));
+  border: 2px solid var(--ink);
+  box-shadow:
+    inset 0 0 0 7px #ff8b51,
+    inset 0 0 0 9px #171614,
+    inset 0 16px 20px #0004,
+    0 8px #a93400,
+    0 10px var(--ink),
+    0 25px 30px #0005;
+}
+.stampLine,
+.crateEdge {
+  position: absolute;
+  display: flex;
+  width: 90%;
+  left: 5%;
+  align-items: center;
+  font: 800 clamp(17px, 2vw, 32px)/1 "Barlow Condensed";
+  gap: 6px;
+  top: 4%;
+}
+.stampLine span {
+  margin-left: auto;
+  font-size: 0.7em;
+  letter-spacing: 1px;
+}
+.stampLine img {
+  width: 1em;
+}
+.crateEdge {
+  justify-content: space-between;
+  top: auto;
+  bottom: 3%;
+  font-size: clamp(11px, 1vw, 15px);
+  letter-spacing: 1.5px;
+}
+.pouches {
+  display: flex;
+  width: 87%;
+  margin: auto;
+  transform: translateY(2%) rotate(-5deg);
+}
+.pouches > div {
+  width: 33.333%;
+  text-align: center;
+}
+.pouches .bag {
+  width: 116%;
+  margin-inline: -8%;
+  filter: drop-shadow(3px 6px 4px #0006);
+}
+.pouches b,
+.slot b {
+  font: 800 22px/1 "Barlow Condensed";
+  color: var(--ink);
+}
+.choices,
+.sampleSize,
+.trioSummary {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.choices button {
+  flex: 1;
+  padding-inline: 5px;
+}
+.trio button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.slot {
+  display: grid;
+  grid-template-columns: 38px 1fr;
+  align-items: center;
+  column-gap: 12px;
+  padding-block: 12px;
+  border-bottom: 1px solid #bbb;
+}
+.slot b {
+  background: var(--orange);
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  grid-row: span 2;
+}
+.slot select {
+  margin: 0;
+  border: none;
+  background: #f1f4f2;
+  padding: 5px 12px;
+  min-width: 0;
+  font-size: 18px;
+}
+.slot span {
+  font-size: 14px;
+  color: var(--green);
+  padding: 3px 12px 0;
+}
+.sampleSize {
+  margin-block: 16px;
+}
+.sampleSize strong {
+  margin-inline-end: auto;
+}
+.trioSummary {
+  justify-content: space-between;
+  margin-bottom: 10px;
+  font-weight: 800;
+}
+.trioSummary strong {
+  font-size: 26px;
+}
+.trio .addTrio {
+  width: 100%;
+  background: var(--orange);
+  color: var(--ink);
+  font-size: 18px;
+}
+.trioPicker p {
+  font-size: 14px;
+  text-align: center;
+  margin: 8px 0;
+}
+.boxLine {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  border-block: 1px solid;
+  padding-block: 18px;
+  margin-bottom: 20px;
+}
+.boxLine h3 {
+  margin: 0 0 6px;
+}
+.boxLine .row {
+  margin-top: 10px;
+}
+.miniFlight {
+  background: var(--green);
+  display: flex;
+  width: min(100%, 325px);
+  padding: 16px;
+  border-radius: 6px;
+}
+.miniFlight .bag {
+  width: 33.33%;
+}
+.stockBox {
+  margin: 0 10px 12px 0;
+}
+@media (min-width: 991px) and (max-width: 1250px) {
+  header nav {
+    font-size: 13px;
+    gap: 9px;
+  }
+  header .logo {
+    font-size: 34px;
+  }
+  .bar .lang svg {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .trio {
+    display: flex;
+    flex-direction: column;
+    max-width: 580px;
+    margin: auto;
+    align-items: stretch;
+  }
+  .crate {
+    aspect-ratio: 1.5;
+    margin-bottom: 16px;
+  }
+  .pouches {
+    width: 66%;
+  }
+  .crate:before {
+    inset: 16% 13% 14%;
+  }
+  .pouches b {
+    font-size: 16px;
+  }
+  .trioTitle h1 {
+    margin: 2px 0 12px;
+    font-size: 36px;
+  }
+  .trioTitle small {
+    font-size: 15px;
+  }
+  main > .pad:has(.trio) {
+    padding-block: 20px;
+  }
+  .hero .intro .row {
+    gap: 8px;
+  }
+  .hero .intro .row > * {
+    padding-inline: 12px;
+    min-height: 48px;
+  }
+  .homeLinks {
+    gap: 12px;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+}
+@media (max-width: 700px) {
+  .bar .cart span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .bar .row {
+    gap: 6px;
+    flex-wrap: nowrap;
+  }
+  .bar .menu,
+  .bar .lang {
+    min-width: 44px;
+  }
+  .hero .intro h1,
+  :lang(en) .hero .intro h1 {
+    font-size: clamp(41px, 11.5vw, 66px);
+  }
+  .slot {
+    padding-block: 6px;
+    column-gap: 8px;
+    grid-template-columns: 32px 1fr;
+  }
+  .slot b {
+    height: 32px;
+    font-size: 18px;
+  }
+  .slot select {
+    font-size: 16px;
+  }
+  .slot span {
+    font-size: 13px;
+  }
+  .sampleSize {
+    margin-block: 10px;
+  }
+  .trioSummary {
+    font-size: 14px;
+  }
+  .trioSummary strong {
+    font-size: 20px;
+  }
+  .boxLine {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .choices button {
+    font-size: 14px;
+  }
+}
+@media (min-width: 991px) and (max-width: 1250px) {
+  .bar .cart span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+}
+@media (max-width: 900px) {
+  .pouches b {
+    display: block;
+    line-height: 1;
+  }
+}
+
+.stockBox {
+  margin: 0;
+  margin-inline-end: 14px;
+  margin-bottom: 16px;
+  vertical-align: top;
+}
+.stockBox + .fromReceipt {
+  min-height: 57px;
+  vertical-align: top;
+}
+@media (max-width: 700px) {
+  .stockBox,
+  .stockBox + .fromReceipt {
+    width: 100%;
+    margin-inline: 0;
+    font-size: 15px;
+  }
+}

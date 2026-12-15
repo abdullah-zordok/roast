@@ -1,0 +1,341 @@
+.scalePanel {
+  font-size: 14px;
+  border-block-start: 1px solid #666;
+  margin-top: 10px;
+  padding: 12px 0;
+  align-self: stretch;
+  font-variant-numeric: tabular-nums;
+}
+.meterTitle,
+.meterText,
+.meterControls,
+.meterButtons,
+.measureHint,
+.meterField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meterTitle {
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.meterTitle span {
+  font-weight: 500;
+}
+.timer .scalePanel button {
+  font-size: 15px;
+  min-height: 46px;
+  padding: 6px 10px;
+}
+.timer .logPour {
+  flex: 1;
+  display: grid;
+  color: white;
+  background: #292725;
+  border: 1px solid #8e8c89;
+  gap: 0;
+}
+.timer .logPour[aria-current="step"] {
+  color: #fff;
+  border: 2px solid var(--orange);
+  background: #392316;
+}
+.logPour b {
+  white-space: nowrap;
+  color: #ff955e;
+}
+.meterEdit label {
+  margin: 0;
+}
+.meterField {
+  flex-wrap: nowrap;
+}
+.meterField input {
+  order: 1;
+  flex: 1;
+  min-width: 0;
+  font: bold 26px Arial;
+  text-align: center;
+  height: 54px;
+  margin: 0;
+  color: var(--ink);
+  background: white;
+}
+.meterField .increment {
+  order: 2;
+}
+.timer .meterField button {
+  min-width: 58px;
+  height: 54px;
+  font-size: 20px;
+}
+.timer .useTarget {
+  background: transparent;
+  border: 1px solid #999;
+  color: white;
+}
+#measureFeedback,
+.measureHint {
+  padding-block: 8px;
+}
+#measureFeedback .measureHint {
+  padding: 0;
+}
+#measureFeedback [role="alert"] {
+  color: #ffad83;
+}
+.measureHint strong {
+  font-size: 17px;
+  color: #ff955e;
+}
+.timer .storeReading {
+  flex: 1;
+  background: var(--orange);
+  color: var(--ink);
+  font-weight: 800;
+}
+.timer .storeReading:disabled {
+  background: #aaa;
+  opacity: 1;
+}
+.scaleReport {
+  padding: 14px 16px;
+  background: #ebf5ef;
+  border-radius: 8px;
+  color: var(--ink);
+  font-size: 14px;
+  margin: 8px 0;
+  text-align: start;
+}
+.scaleReport .meterTitle {
+  color: var(--green);
+  font-size: 16px;
+}
+.timer .scaleReport .meterRow,
+.meterRow {
+  display: block;
+  background: transparent;
+  border: 0;
+  padding: 9px 0;
+  border-radius: 0;
+  width: 100%;
+  text-align: start;
+  font-weight: 500;
+  font-size: 14px;
+}
+.meterText b:last-child {
+  color: var(--green);
+}
+.meterTrack {
+  height: 8px;
+  background: #cedbd6;
+  position: relative;
+  margin: 8px 2px 2px;
+}
+.meterTrack i {
+  display: block;
+  height: 100%;
+  background: var(--green);
+}
+.meterTrack em {
+  display: block;
+  height: 16px;
+  width: 4px;
+  background: #df4e00;
+  position: absolute;
+  top: -4px;
+  box-shadow: 0 0 0 1px white;
+}
+.hand .timer:has(.scalePanel) {
+  justify-content: center;
+}
+.hand .timer:has(.scalePanel) .display {
+  flex-direction: row;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+.hand .timer:has(.scalePanel) .dial {
+  width: min(45%, 200px);
+  flex: none;
+}
+.hand .timer:has(.scalePanel) .dial strong {
+  font-size: clamp(30px, 8vw, 47px);
+}
+.hand .timer:has(.scalePanel) .pour strong {
+  font-size: clamp(44px, 10vw, 65px);
+}
+.hand .timer:has(.scalePanel) .actions {
+  position: static;
+}
+.hand .timer:has(.scalePanel) .actions button {
+  min-height: 56px;
+}
+.hand .timer:has(.scalePanel) .timeHead {
+  margin-bottom: 8px;
+}
+.hand .timer:has(.scalePanel) h3 {
+  margin-block: 8px 0;
+}
+.timer .scalePanel button:focus-visible,
+.timer .scalePanel input:focus-visible {
+  outline: 3px solid #ff955e;
+  outline-offset: 2px;
+}
+@media (max-width: 700px) {
+  .scalePanel,
+  .meterText,
+  .hand .timer:has(.scalePanel) .display {
+    font-size: 13px;
+  }
+  .meterButtons,
+  .meterControls,
+  .meterText {
+    gap: 5px;
+  }
+  .timer .scalePanel button {
+    padding: 4px 7px;
+    font-size: 14px;
+  }
+  .timer .scalePanel .logPour {
+    padding-inline: 2px;
+    min-width: 60px;
+    font-size: 13px;
+  }
+  .scaleReport {
+    padding: 10px;
+  }
+  .hand .timer:has(.scalePanel) {
+    padding: 12px;
+  }
+  .meterEdit input {
+    scroll-margin-block: 100px;
+  }
+}
+@media (max-height: 640px) {
+  .hand .timer:has(.meterEdit) .display {
+    margin-block: 0;
+  }
+  .hand .timer:has(.meterEdit) .dial {
+    width: 125px;
+  }
+  .hand .timer:has(.meterEdit) p:not(.upnext) {
+    display: none;
+  }
+}
+.actualSummary {
+  margin-top: 8px;
+}
+.actualSummary > div:first-child {
+  color: #dfdfdf;
+}
+.scaleKey {
+  display: flex;
+  gap: 14px;
+}
+.scaleKey span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.scaleKey span:before {
+  content: "";
+  display: block;
+  background: var(--green);
+  width: 16px;
+  height: 7px;
+}
+.scaleKey span + span:before {
+  background: #df4e00;
+  width: 4px;
+  height: 14px;
+}
+.timer .meterEdit {
+  padding: 14px;
+  background: #292724;
+  border-radius: 8px;
+}
+.timer .meterEdit .meterTitle {
+  gap: 4px;
+}
+.timer .meterEdit [role="alert"] {
+  font-size: 14px;
+}
+@media (max-width: 420px) {
+  .timer .meterEdit {
+    padding: 8px;
+  }
+}
+.timer .scalePanel .splitToggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid #ff955e;
+  background: transparent;
+  color: #ffab79;
+  font-weight: 700;
+}
+.timer .scalePanel .splitToggle[aria-expanded="true"] {
+  background: #ff955e;
+  color: var(--ink);
+  border-radius: 8px 8px 0 0;
+}
+.splitWater {
+  background: #2b2826;
+  border-radius: 0 0 8px 8px;
+  padding: 5px 6px;
+  color: #eee;
+}
+.splitWater table {
+  border-collapse: collapse;
+  width: 100%;
+  text-align: center;
+  line-height: 1.55;
+}
+.splitWater th {
+  font-size: 13px;
+}
+.splitWater td {
+  font: bold 17px/1.75 Arial;
+}
+.splitWater tr {
+  border-bottom: 1px solid #555;
+}
+.splitWater td:nth-child(3) {
+  color: #ffab79;
+}
+.splitWater td:last-child {
+  color: #8de9c3;
+}
+.splitWater div {
+  font-size: 13px;
+  margin: 4px auto;
+}
+.hand .timer:has(.splitWater) .dial {
+  width: min(36%, 175px);
+}
+.hand .timer:has(.splitWater) .dial strong {
+  font-size: clamp(26px, 7vw, 39px);
+}
+@media (max-height: 790px) {
+  .hand .timer:has(.splitWater) p:not(.upnext) {
+    display: none;
+  }
+}
+
+.splitToggle b {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.splitToggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.splitWater [aria-current] {
+  background: #42352c;
+  box-shadow: inset 3px 0 #ff955e;
+}

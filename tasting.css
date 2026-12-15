@@ -1,0 +1,332 @@
+.openTaste {
+  background: var(--green);
+  color: white;
+  margin-bottom: 16px;
+}
+.receiptTaste {
+  display: flex;
+}
+main > .pad:has(.cupping) {
+  padding-block: 32px;
+}
+.flightTitle,
+.sharedBrew,
+.rating,
+.sessionLinks {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.flightTitle h1 {
+  font-size: clamp(34px, 4vw, 62px);
+  margin: 0;
+  line-height: 1.35;
+}
+.flightTitle {
+  margin-bottom: 24px;
+}
+.flightProgress {
+  font-weight: 800;
+}
+.flightProgress bdi {
+  margin-inline-start: 16px;
+}
+.flightProgress progress {
+  width: 100%;
+  display: block;
+  height: 14px;
+  accent-color: var(--green);
+}
+.tastingGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(360px, 1fr);
+  gap: 4%;
+  align-items: start;
+}
+.tastingBench {
+  background: var(--green);
+  color: white;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.flightCups {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 22px 16px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff06 0 1px,
+    transparent 1px 6px
+  );
+}
+.cupChoice {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 0;
+  padding: 14px 0;
+  background: transparent;
+  border: 1px solid #ffffff64;
+  color: white;
+  border-radius: 6px;
+}
+.cupChoice[aria-pressed="true"] {
+  color: var(--ink);
+  background: var(--orange);
+  border-color: var(--ink);
+}
+.cupChoice > span {
+  padding-inline: 12px;
+  font: 800 22px "Barlow Condensed";
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ceramic {
+  display: block;
+  width: 100%;
+  filter: drop-shadow(2px 9px 5px #0004);
+  margin: 12px auto;
+}
+.cupChoice strong {
+  font-size: clamp(16px, 1.65vw, 26px);
+  overflow-wrap: anywhere;
+  line-height: 1.45;
+}
+.cupChoice em {
+  font-style: normal;
+  font-weight: 600;
+}
+.cupChoice b {
+  font-size: 14px;
+  margin-top: 10px;
+}
+.sharedBrew {
+  border-top: 1px solid #ffffff75;
+  padding: 20px;
+  align-items: flex-end;
+  font-weight: 800;
+}
+.sharedBrew select {
+  color: var(--ink);
+  padding: 6px;
+}
+.sharedBrew label:first-child {
+  flex: 1;
+}
+.sharedBrew strong {
+  display: block;
+  line-height: 46px;
+  text-align: center;
+}
+.cupPanel > button,
+.winner > button {
+  width: 100%;
+  margin-top: 10px;
+}
+.cupPanel p,
+.fullScores p {
+  font-size: 15px;
+  margin: 10px 0;
+}
+.cupSource {
+  margin-top: 3px;
+  background: #f0f4f2;
+}
+.tasteNotes {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-block: 8px 14px;
+}
+.tasteNotes button {
+  padding: 5px 11px;
+}
+.rating {
+  gap: 6px;
+  margin-block: 8px;
+}
+.rating strong {
+  margin-inline-end: auto;
+}
+.rating button {
+  width: 14%;
+  padding: 0;
+}
+.rating [aria-pressed="true"],
+.tasteNotes [aria-pressed="true"],
+.nextCup.btn,
+.chooseCup.btn,
+.repeatCup.btn {
+  background: var(--orange);
+  color: var(--ink);
+}
+.sessionLinks {
+  border-top: 1px solid;
+  margin-top: 20px;
+}
+.fullScores {
+  margin-top: 24px;
+}
+.fullScores h2,
+.winner h2,
+.flightEmpty h2 {
+  margin: 8px 0;
+  font-size: 32px;
+}
+.fullScores button {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1.6fr 1fr 1fr;
+  text-align: start;
+  gap: 20px;
+  margin-block: 8px;
+  padding: 14px;
+}
+.fullScores button[aria-pressed="true"] {
+  border: 2px solid var(--green);
+  background: #ebf6f1;
+  color: var(--ink);
+}
+.fullScores i {
+  display: block;
+  height: 7px;
+  background: #ddd;
+  border-radius: 10px;
+}
+.fullScores i i {
+  background: var(--green);
+}
+.fullScores span:last-child i i {
+  background: var(--orange);
+}
+.flightEmpty .ceramic {
+  width: 180px;
+  margin: 0;
+}
+.flightEmpty {
+  background: #e8f4ef;
+  padding: 24px;
+}
+@media (max-width: 950px) {
+  .tastingGrid {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+  .cupping {
+    max-width: 670px;
+    margin: auto;
+  }
+  .flightCups {
+    padding: 10px;
+  }
+  .cupChoice {
+    padding: 8px 0;
+  }
+  .ceramic {
+    max-width: 146px;
+    margin: 0 auto;
+  }
+  .sharedBrew {
+    padding: 12px;
+  }
+}
+@media (max-width: 600px) {
+  main > .pad:has(.cupping) {
+    padding-block: 16px;
+  }
+  .flightTitle {
+    margin-bottom: 12px;
+  }
+  .flightTitle h1 {
+    font-size: clamp(24px, 6.7vw, 32px);
+  }
+  .flightTitle small {
+    font-size: 14px;
+  }
+  .flightProgress {
+    font-size: 13px;
+    text-align: end;
+  }
+  .flightProgress bdi {
+    display: block;
+    margin: 0;
+  }
+  .flightProgress progress {
+    width: 80px;
+  }
+  .cupChoice > span {
+    font-size: 16px;
+    padding-inline: 6px;
+  }
+  .cupChoice strong {
+    font-size: clamp(13px, 3.6vw, 18px);
+  }
+  .cupChoice em {
+    font-size: 13px;
+  }
+  .cupChoice b {
+    font-size: 12px;
+    margin: 0;
+  }
+  .flightCups {
+    gap: 5px;
+    padding: 6px;
+  }
+  .sharedBrew {
+    font-size: 13px;
+    gap: 6px;
+    padding: 8px;
+  }
+  .sharedBrew label {
+    min-width: 0;
+  }
+  .sharedBrew select {
+    font-size: 14px;
+    margin-top: 2px;
+    padding-inline: 2px;
+  }
+  .tasteNotes button {
+    font-size: 14px;
+    padding: 4px 8px;
+  }
+  .cupPanel p {
+    font-size: 14px;
+  }
+  .fullScores button {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    font-size: 14px;
+  }
+  .rating button {
+    width: 13.5%;
+  }
+}
+.cupPanel:focus {
+  outline: 0;
+}
+@media (max-width: 600px) {
+  .tasteNotes {
+    gap: 4px;
+  }
+  .tasteNotes button {
+    flex: 1;
+    padding-inline: 3px;
+    font-size: 13px;
+  }
+  .flightTitle small {
+    line-height: 1;
+  }
+  .cupPanel p {
+    line-height: 1.45;
+  }
+  .tastingGrid {
+    gap: 10px;
+  }
+  .sharedBrew strong {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,549 @@
+.openReceiving {
+  background: var(--green);
+  color: white;
+  display: flex;
+  margin-block: 12px;
+}
+.supplyTools,
+.receiveHeading,
+.receiveNav,
+.impact,
+.impactCount,
+.reviewInfo,
+.unit,
+.moveRow > div,
+.assignmentLine,
+.noGaps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+main > .pad:has(.receive) {
+  padding-block: 28px;
+}
+.receiveHeading h1 {
+  font-size: clamp(36px, 4vw, 60px);
+  line-height: 1.3;
+  margin: 0;
+}
+.receiveNav {
+  justify-content: start;
+  margin-block: 16px;
+  flex-wrap: wrap;
+}
+.receiveNav button:not(.jumpGap) {
+  width: 46px;
+  padding: 4px;
+}
+.receiveNav strong {
+  min-width: 160px;
+  text-align: center;
+}
+.jumpGap {
+  margin-inline-start: auto;
+}
+.impact {
+  background: var(--green);
+  color: white;
+  padding: 22px 30px;
+  border-radius: 10px;
+  border: 2px solid var(--ink);
+  gap: 4%;
+}
+.impactCount {
+  font: 800 clamp(34px, 3.5vw, 54px)/1.2 "Barlow Condensed";
+  justify-content: start;
+}
+.impactCount strong {
+  color: #ff8744;
+}
+.impactDays {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+  flex: 1;
+}
+.impactDay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 12px 0;
+  border-radius: 6px;
+  border: 1px solid #ffffff59;
+}
+.impactDay b {
+  font: 800 38px/1.2 "Barlow Condensed";
+}
+.impactDay span {
+  font-size: 14px;
+}
+.impactDay.proposed {
+  background: var(--orange);
+  border-color: var(--ink);
+  color: var(--ink);
+  font-weight: 800;
+}
+.impactDay.planned,
+.impactDay.done {
+  color: var(--ink);
+  background: white;
+}
+.impactDay.short {
+  border: 2px dashed #ff9966;
+}
+.reviewInfo {
+  min-height: 66px;
+  border-bottom: 1px solid;
+  padding-block: 10px;
+}
+.reviewInfo span {
+  font-size: 15px;
+}
+.receiveGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  column-gap: 5%;
+  row-gap: 16px;
+  margin-top: 20px;
+}
+.receive h2,
+.assignmentDialog h2 {
+  font-size: clamp(24px, 2.4vw, 36px);
+  margin: 0 0 12px;
+}
+.unit {
+  border: 1px solid #9ba9a5;
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 7px 12px;
+  margin-bottom: 8px;
+  gap: 10px;
+}
+.unit.picked {
+  background: #e4f4ed;
+  border: 1px solid var(--green);
+  box-shadow: inset 0 0 0 1px var(--green);
+}
+.unit input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  min-height: 22px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--green);
+}
+.unit .bag {
+  width: 66px;
+  filter: drop-shadow(2px 3px 3px #0002);
+}
+.unit > span {
+  margin-inline-end: auto;
+}
+.unit strong {
+  display: block;
+  font-size: 19px;
+}
+.unit b,
+.unit span span,
+.receiveGrid p {
+  font-size: 14px;
+}
+.unit b {
+  color: var(--green);
+}
+.moveRow {
+  padding-block: 10px;
+  border-block-end: 1px solid #adbab6;
+}
+.moveRow > div + div {
+  justify-content: start;
+  gap: 9px;
+}
+.moveRow > div + div b {
+  color: var(--green);
+}
+.moveRow .skipDay {
+  min-height: 44px;
+  font-size: 14px;
+}
+.receiveGrid button:not(.skipDay) {
+  width: 100%;
+}
+.receiveGrid .importUnits,
+.assignmentDialog .applyAssignments {
+  background: var(--orange);
+  color: var(--ink);
+}
+.noGaps {
+  background: #e4f4ed;
+  justify-content: start;
+  padding: 24px;
+}
+.assignmentDialog {
+  width: min(94%, 495px);
+  border-radius: 10px;
+  max-height: 92dvh;
+}
+.assignmentLine {
+  padding-block: 12px;
+  border-block-end: 1px solid #bbb;
+}
+.assignmentLine span {
+  margin-inline-end: auto;
+}
+.assignmentDialog button {
+  width: 100%;
+}
+@media (max-width: 940px) {
+  .impact {
+    padding: 16px;
+    gap: 16px;
+  }
+  .impactDay span {
+    font-size: 12px;
+  }
+  .impactDay b {
+    font-size: 31px;
+  }
+  .unit {
+    padding: 7px;
+    gap: 6px;
+  }
+  .unit .bag {
+    width: 48px;
+  }
+  .unit strong {
+    font-size: 16px;
+  }
+  .unit b,
+  .unit span span {
+    font-size: 13px;
+  }
+  .receiveGrid {
+    column-gap: 3%;
+  }
+}
+@media (max-width: 700px) {
+  .supplyTools {
+    display: block;
+  }
+  .supplyTools .openReceiving {
+    width: 100%;
+  }
+  main > .pad:has(.receive) {
+    padding-block: 16px;
+  }
+  .receiveHeading h1 {
+    font-size: clamp(23px, 6.6vw, 32px);
+  }
+  .receiveHeading small {
+    font-size: 14px;
+  }
+  .receiveHeading .under {
+    font-size: 13px;
+  }
+  .receiveNav {
+    gap: 6px;
+    margin-block: 10px;
+  }
+  .receiveNav strong {
+    flex: 1;
+  }
+  .receiveNav .jumpGap {
+    width: 100%;
+    font-size: 14px;
+  }
+  .impact {
+    display: block;
+    padding: 10px;
+  }
+  .impact > div:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .impactCount {
+    font-size: 27px;
+    gap: 5px;
+    white-space: nowrap;
+  }
+  .impactCount svg {
+    width: 18px;
+  }
+  .impactDays {
+    gap: 3px;
+  }
+  .impactDay {
+    padding: 6px 0;
+  }
+  .impactDay span {
+    font-size: clamp(9px, 2.5vw, 12px);
+  }
+  .impactDay b {
+    font-size: 25px;
+  }
+  .reviewInfo {
+    flex-wrap: wrap;
+    min-height: 44px;
+    gap: 4px;
+  }
+  .reviewInfo span {
+    font-size: 13px;
+  }
+  .receiveGrid {
+    grid-template-columns: 100%;
+    margin-top: 12px;
+  }
+  .unit {
+    min-height: 67px;
+  }
+  .unit .bag {
+    width: 45px;
+  }
+  .unit b {
+    max-width: 25%;
+  }
+  .receiveGrid p {
+    margin: 8px 0;
+  }
+  .moveRow {
+    font-size: 15px;
+  }
+  .assignmentDialog {
+    padding: 16px;
+    font-size: 14px;
+  }
+  .assignmentLine {
+    gap: 6px;
+  }
+}
+.impactDay.active {
+  background: var(--ink);
+  color: white;
+  border: 2px dotted white;
+}
+.impactDay.short {
+  background: #062c24;
+}
+.receiveTools {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.receiveTools h2 {
+  margin: 0;
+}
+.receiveTools button.shelfOnly {
+  width: auto;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.receiveGrid .reviewAssignments:disabled {
+  background: #e5eeea;
+  color: var(--green);
+  opacity: 1;
+  border-color: #acc9bd;
+  font-size: 15px;
+}
+.moveRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 8px;
+  align-items: center;
+  padding-block: 15px;
+}
+.moveRow > div:first-child {
+  grid-column: span 2;
+}
+.moveRow > div + div {
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+.receiveGrid .moveRow .skipDay {
+  font-size: 14px;
+}
+@media (max-width: 940px) {
+  .moveRow > div + div {
+    gap: 5px;
+    font-size: 13px;
+  }
+  .receiveGrid .moveRow .skipDay {
+    font-size: 13px;
+  }
+}
+@media (max-width: 700px) {
+  .impactDay span {
+    font-size: 11px;
+  }
+  .receiveTools {
+    margin-bottom: 6px;
+  }
+  .receiveGrid {
+    margin-top: 6px;
+  }
+  .moveRow {
+    padding-block: 6px;
+  }
+  .receiveTools h2 {
+    font-size: 22px;
+  }
+  .receiveNav .jumpGap {
+    border: 0;
+    min-height: 44px;
+    padding: 2px;
+    text-decoration: underline;
+    background: #f0f5f3;
+  }
+}
+.rescueWeek {
+  background: var(--green);
+  color: white;
+  margin-bottom: 12px;
+}
+.strategy,
+.trade,
+.projection,
+.projection > b,
+.moveRow .dayActions,
+.strategy button {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.strategy {
+  margin-bottom: 12px;
+}
+.strategy button {
+  min-height: 48px;
+  justify-content: center;
+}
+.strategy b {
+  font: 800 21px "Barlow Condensed";
+}
+.strategy [aria-pressed="true"],
+.pinDay[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.strategy [aria-pressed="true"] b {
+  color: #ff8744;
+}
+.trade {
+  padding: 12px 16px;
+  background: #e4f4ed;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.trade span {
+  font-weight: 700;
+  color: var(--green);
+}
+.trade span + span {
+  color: #993800;
+}
+.reserveList {
+  margin-bottom: 20px;
+}
+.projection {
+  padding: 10px;
+  border-bottom: 1px solid #adbab6;
+  font-size: 14px;
+}
+.projection.used {
+  background: #e4f4ed;
+  border-inline-start: 4px solid var(--green);
+}
+.projection .bag {
+  width: 54px;
+  flex-shrink: 0;
+}
+.projection > b {
+  margin-inline-start: auto;
+  white-space: nowrap;
+  gap: 5px;
+  font-size: 16px;
+}
+.projection strong {
+  font-size: 16px;
+}
+.receiveGrid .moveRow .pinDay {
+  width: auto;
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 14px;
+}
+@media (max-width: 940px) {
+  .projection {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .projection .bag {
+    width: 38px;
+  }
+  .moveRow .dayActions {
+    gap: 6px;
+  }
+  .receiveGrid .moveRow .pinDay {
+    padding: 4px 8px;
+  }
+}
+@media (max-width: 700px) {
+  .strategy button {
+    flex: 1;
+    font-size: 14px;
+    gap: 6px;
+    padding: 4px;
+  }
+  .strategy {
+    gap: 6px;
+  }
+  .strategy b {
+    font-size: 18px;
+  }
+  .trade {
+    font-size: 13px;
+    padding: 8px;
+  }
+  .projection {
+    padding: 6px 2px;
+    font-size: 12px;
+  }
+  .projection strong,
+  .projection > b {
+    font-size: 14px;
+  }
+  .reserveList {
+    margin-bottom: 8px;
+  }
+  .receiveGrid {
+    row-gap: 4px;
+  }
+  .receive h2 {
+    margin-bottom: 4px;
+  }
+}
+.dayActions:empty {
+  display: none;
+}
+.receiveGrid .moveRow .pinDay[aria-pressed="false"] {
+  color: var(--ink);
+  background: white;
+}
+.receiveGrid .moveRow .pinDay[aria-pressed="true"] {
+  color: white;
+  background: var(--ink);
+}
+@media (max-width: 940px) {
+  .moveRow .dayActions {
+    grid-column: span 2;
+    justify-content: flex-end;
+  }
+}

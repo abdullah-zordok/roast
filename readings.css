@@ -1,0 +1,377 @@
+.compareManual {
+  background: var(--green);
+  color: white;
+  display: flex;
+  margin-block: 10px;
+}
+.readMode,
+.readingLead,
+.sharedGaps,
+.pathHeading,
+.pathPanel dl {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.readMode {
+  margin: 14px 0;
+  gap: 0;
+}
+.readMode button {
+  border-radius: 0;
+  min-height: 46px;
+}
+.readMode button[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.readingPanel {
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 26px;
+}
+.readingLead {
+  background:
+    radial-gradient(#ffffff16 0.9px, transparent 1px) 0 0/13px 13px,
+    var(--green);
+  color: white;
+  padding: 16px 22px;
+  justify-content: space-between;
+  border: 2px solid var(--ink);
+}
+.readingLead p {
+  margin: 0;
+  font-size: 15px;
+}
+.gapSummary {
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 14px;
+}
+.gapSummary span {
+  grid-column: 1/-1;
+  font-size: 14px;
+}
+.gapSummary > bdi {
+  font:
+    800 36px "Barlow Condensed",
+    "Cairo Variable";
+  color: #ff934f;
+  white-space: nowrap;
+}
+.dualReadings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.pathPanel {
+  border: 1px solid var(--ink);
+  min-width: 0;
+}
+.pathHeading {
+  font-size: 17px;
+  border-bottom: 1px solid var(--ink);
+}
+.pathHeading b {
+  font: 800 29px "Barlow Condensed";
+  padding: 6px 17px;
+  background: var(--orange);
+  color: var(--ink);
+}
+.pathPanel + article .pathHeading b {
+  background: var(--green);
+  color: white;
+}
+.pathHeading span {
+  margin-inline-start: auto;
+  padding-inline-end: 12px;
+  font-size: 15px;
+}
+.pathPanel dl {
+  margin: 0;
+  justify-content: space-between;
+  padding: 10px 16px;
+  background: #eff5f2;
+}
+.pathPanel dd {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 800;
+}
+.pathPanel dt {
+  font-size: 14px;
+}
+.pathPanel table {
+  width: calc(100% - 32px);
+  margin: auto;
+  border-collapse: collapse;
+  font-size: 16px;
+  text-align: center;
+}
+.pathPanel caption {
+  text-align: start;
+  padding: 10px 0 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+.pathPanel thead {
+  font-size: 14px;
+  border-bottom: 1px solid;
+}
+.pathPanel th,
+.pathPanel td {
+  padding: 5px 2px;
+}
+.pathPanel tbody tr + tr {
+  border-top: 1px solid #d6dfdb;
+}
+.pathPanel .peak {
+  background: #e4f4ed;
+  font-weight: 800;
+  color: var(--green);
+}
+.pathPanel .absent {
+  color: #59605c;
+  font-size: 14px;
+}
+.barHead {
+  width: 34%;
+}
+.barHead span {
+  display: inline-block;
+  width: 33%;
+}
+.barHead span:first-child {
+  text-align: left;
+}
+.barHead span:last-child {
+  text-align: right;
+}
+.balanceLine {
+  position: relative;
+  height: 14px;
+  background: #dce6e1;
+}
+.balanceLine:after {
+  content: "";
+  position: absolute;
+  height: 20px;
+  width: 2px;
+  top: -3px;
+  left: calc(50% - 1px);
+  background: var(--ink);
+}
+.balanceLine i {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--orange);
+  min-width: 2px;
+}
+.pathPanel + article .balanceLine i {
+  background: var(--green);
+}
+.absent .balanceLine {
+  background: repeating-linear-gradient(115deg, #eee 0 3px, white 3px 6px);
+}
+.absent .balanceLine:after {
+  display: none;
+}
+.peakText {
+  padding: 8px 16px;
+  margin: 4px 0 0;
+  font-weight: 800;
+  font-size: 15px;
+  border-top: 1px solid;
+}
+.sharedGaps {
+  margin-top: 12px;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: white;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.sharedGaps span {
+  white-space: nowrap;
+  font-size: 15px;
+}
+.sharedGaps bdi {
+  font-weight: 800;
+  color: #ffa36e;
+}
+.compareGrid.manualDetails {
+  display: block;
+}
+@media (max-width: 960px) {
+  .dualReadings {
+    grid-template-columns: 100%;
+  }
+  .gapSummary {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .readingLead {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+@media (max-width: 610px) {
+  .readMode button {
+    flex: 1;
+    font-size: 15px;
+    padding: 4px;
+  }
+  .readingLead {
+    padding: 10px 12px;
+  }
+  .readingLead p,
+  .gapSummary span {
+    font-size: 13px;
+  }
+  .gapSummary {
+    font-size: 15px;
+  }
+  .gapSummary > bdi {
+    font-size: 28px;
+  }
+  .pathHeading {
+    gap: 6px;
+    font-size: 14px;
+    flex-wrap: wrap;
+  }
+  .pathHeading b {
+    font-size: 24px;
+    padding: 5px 12px;
+  }
+  .pathHeading span {
+    font-size: 13px;
+    padding-inline-end: 6px;
+  }
+  .pathPanel table {
+    width: calc(100% - 14px);
+    font-size: 14px;
+  }
+  .pathPanel caption,
+  .pathPanel thead,
+  .pathPanel .absent {
+    font-size: 12px;
+  }
+  .pathPanel dl {
+    padding: 8px;
+    gap: 6px;
+  }
+  .pathPanel dt {
+    font-size: 12px;
+  }
+  .pathPanel dd {
+    font-size: 16px;
+  }
+  .peakText {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .sharedGaps {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 6px;
+  }
+  .sharedGaps strong {
+    grid-column: 1/-1;
+  }
+  .dualReadings {
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .barHead {
+    width: 26%;
+  }
+}
+.jointPour,
+.jointPour > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.jointPour {
+  background: #eaf4f0;
+  border: 2px solid var(--ink);
+  border-top: 0;
+  padding: 10px 18px;
+}
+.pickPour {
+  background: white;
+  font-size: 15px;
+  min-height: 44px;
+}
+.pickPour[aria-pressed="true"] {
+  background: var(--ink);
+  color: white;
+}
+.jointData > div {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  min-width: 78px;
+}
+.jointData span {
+  font-weight: 700;
+  font-size: 14px;
+}
+.jointData bdi {
+  font-size: 19px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+.jointData > div + div {
+  border-inline-start: 1px solid #acc5bb;
+  padding-inline-start: 12px;
+}
+.jointData > div:last-child bdi {
+  color: #983500;
+}
+.lastSeen {
+  padding: 6px 14px;
+  margin: 0;
+  font-size: 14px;
+}
+@media (max-width: 960px) {
+  .jointPour {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .jointPour button {
+    flex: 1;
+  }
+}
+@media (max-width: 610px) {
+  .jointPour {
+    padding: 8px;
+  }
+  .jointPour > div {
+    gap: 4px;
+  }
+  .pickPour {
+    font-size: 13px;
+    padding: 4px 2px;
+  }
+  .jointData > div {
+    min-width: 0;
+    flex: 1;
+  }
+  .jointData span {
+    font-size: 12px;
+  }
+  .jointData bdi {
+    font-size: 15px;
+  }
+  .jointData > div + div {
+    padding-inline-start: 4px;
+  }
+  .jointData > div:last-child {
+    flex: 1.3;
+  }
+}

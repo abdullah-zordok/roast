@@ -1,0 +1,378 @@
+body:has(.shelf) nav a[href="/shelf"] {
+  border-bottom: 3px solid var(--orange);
+}
+main > .pad:has(.shelf) {
+  padding-block: 32px 56px;
+}
+.shelfHead,
+.shelfRow,
+.siloFooter,
+.useRow,
+.linkBag,
+.shortage,
+.doseBox,
+.shelfTabs {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+.shelfHead {
+  margin-bottom: 26px;
+}
+.shelfHead h1 {
+  margin: 0;
+  font-size: clamp(38px, 5vw, 64px);
+}
+.shelfHead .btn,
+.fromReceipt,
+.startBag.btn {
+  background: var(--orange);
+  color: var(--ink);
+}
+.shelfHead .btn:hover,
+.fromReceipt:hover,
+.startBag:hover {
+  background: var(--green);
+  color: white;
+}
+.shelfPanel,
+.shelfEmpty {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 2px solid var(--ink);
+}
+.shelfEmpty {
+  padding: 42px;
+  align-items: center;
+  background: var(--orange);
+}
+.shelfEmpty small {
+  border-color: var(--ink);
+}
+.shelfEmpty .bag {
+  width: min(230px, 75%);
+  margin: auto;
+  transform: rotate(-8deg);
+}
+.silo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  color: white;
+  background:
+    radial-gradient(#ffffff26 0.9px, transparent 1px) 0 0/13px 13px,
+    var(--green);
+}
+.silo .stampRow,
+.siloFooter {
+  width: 100%;
+  padding: 20px 24px;
+}
+.siloFooter {
+  background: var(--ink);
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+.gauge {
+  display: block;
+  width: min(100%, 476px);
+  filter: drop-shadow(6px 12px 6px #0003);
+}
+.gauge text {
+  font-family: "Barlow Condensed", sans-serif;
+  font-weight: 800;
+}
+.shelfDetail {
+  align-self: center;
+  padding: clamp(20px, 3vw, 46px);
+}
+.shelfDetail h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 54px);
+}
+.shelfDetail h2 span {
+  font-size: 0.45em;
+  font-weight: 700;
+}
+.shelfDetail p {
+  margin: 6px 0 18px;
+}
+.totals {
+  border-top: 2px solid;
+  padding: 16px 0;
+  display: flex;
+  gap: 12%;
+  align-items: end;
+}
+.totals div,
+.useRow div {
+  display: grid;
+}
+.totals strong {
+  font-size: clamp(34px, 3.6vw, 55px);
+  font-weight: 950;
+  line-height: 1.3;
+}
+.shelfDetail meter {
+  display: block;
+  appearance: none;
+  width: 100%;
+  height: 16px;
+  border: none;
+  margin-bottom: 8px;
+}
+.shelfDetail meter::-webkit-meter-bar {
+  background: #ddd;
+  border: none;
+  border-radius: 0;
+  height: 16px;
+}
+.shelfDetail meter::-webkit-meter-optimum-value {
+  background: #084535;
+}
+.shelfDetail .shelfRow {
+  font-size: 14px;
+}
+.doseBox {
+  border-top: 1px dashed;
+  padding-top: 16px;
+  margin: 18px 0;
+  justify-content: flex-start;
+  gap: 9%;
+}
+.doseBox label {
+  max-width: 47%;
+  margin: 0;
+}
+.doseBox input {
+  width: 100%;
+  max-width: 165px;
+}
+.doseBox strong {
+  font-size: 19px;
+}
+.shelfDetail .row button {
+  min-height: 55px;
+  padding-inline: 14px;
+  gap: 9px;
+  font-size: 16px;
+}
+.shelfTabs {
+  justify-content: start;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.shortage {
+  margin-bottom: 15px;
+  background: #eee;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+.useRow {
+  padding: 16px 0;
+  border-top: 1px solid;
+}
+.useRow span,
+.reversed {
+  font-size: 14px;
+}
+.reversed {
+  color: var(--green);
+}
+.logHead {
+  margin: 18px 0;
+}
+.logHead h3 {
+  margin: 0;
+}
+.linkBag {
+  background: var(--green);
+  color: white;
+  padding: 15px;
+  margin: 16px 0;
+  flex-wrap: wrap;
+}
+.linkBag select,
+.linkBag button:not(.under),
+.retry {
+  color: var(--ink);
+}
+.linkBag label {
+  max-width: 100%;
+  margin: 0;
+}
+.linkBag select {
+  max-width: 100%;
+}
+.retry {
+  margin-inline: 12px;
+}
+.fromReceipt,
+.onShelf {
+  margin-bottom: 24px;
+}
+.bagForm {
+  width: min(94%, 485px);
+  max-height: 92dvh;
+}
+.bagForm h2 {
+  font-size: 34px;
+}
+.bagForm label {
+  display: block;
+  margin: 0 0 18px;
+  min-width: 0;
+}
+.bagForm .pair {
+  grid-template-columns: 35% 1fr;
+  gap: 12px;
+  margin: 0;
+}
+.bagForm .pair select {
+  padding-inline: 5px;
+}
+.bagForm [role="alert"] {
+  color: #982500;
+}
+@media (max-width: 1150px) {
+  nav {
+    gap: 10px;
+    font-size: 14px;
+  }
+  .shelfDetail .row button {
+    font-size: 14px;
+    padding-inline: 10px;
+  }
+}
+@media (max-width: 850px) {
+  .shelfPanel {
+    grid-template-columns: 100%;
+  }
+  .gauge {
+    width: min(80%, 325px);
+  }
+  .silo .stampRow,
+  .siloFooter {
+    padding: 12px 16px;
+    font-size: 14px;
+  }
+  .silo .stampRow {
+    font-size: 20px;
+  }
+  .shelfDetail small {
+    display: none;
+  }
+  .shelfEmpty {
+    padding: 24px;
+    grid-template-columns: 1fr;
+  }
+  .shelfEmpty .bag {
+    width: 145px;
+    grid-row: 1;
+    margin-bottom: 20px;
+  }
+}
+@media (max-width: 500px) {
+  main > .pad:has(.shelf) {
+    padding-block: 19px 32px;
+  }
+  .shelfHead {
+    margin-bottom: 16px;
+    gap: 4px;
+  }
+  .shelfHead .btn {
+    min-height: 46px;
+    gap: 4px;
+    font-size: 14px;
+    padding: 6px 11px;
+  }
+  .shelfHead h1 {
+    font-size: 35px;
+  }
+  .shelfTabs {
+    gap: 6px;
+  }
+  .shelfTabs button {
+    font-size: 13px;
+    padding: 5px 7px;
+  }
+  .siloFooter {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .shelfDetail {
+    padding: 16px;
+  }
+  .shelfDetail p {
+    margin: 3px 0 10px;
+  }
+  .totals {
+    padding: 10px 0;
+  }
+  .shelfDetail .shelfRow {
+    font-size: 12px;
+  }
+  .shelfDetail .row button {
+    padding-inline: 8px;
+    gap: 4px;
+    font-size: 14px;
+    min-height: 48px;
+  }
+  .doseBox {
+    margin: 12px 0;
+    gap: 7%;
+    font-size: 14px;
+    padding-top: 10px;
+  }
+  .useRow {
+    flex-wrap: wrap;
+  }
+  .bagForm {
+    padding: 18px;
+  }
+}
+@media (min-width: 851px) {
+  main > .pad:has(.shelf) {
+    padding-top: 24px;
+  }
+  .shelfHead {
+    margin-bottom: 18px;
+  }
+  .shelfDetail {
+    padding: 26px 36px;
+  }
+  .gauge {
+    width: min(96%, 424px);
+  }
+  .silo .stampRow,
+  .siloFooter {
+    padding-block: 14px;
+  }
+}
+@media (max-width: 500px) {
+  .silo .stampRow,
+  .siloFooter {
+    padding-block: 9px;
+  }
+  .gauge {
+    width: 74%;
+  }
+}
+.journal .shelfState {
+  color: var(--green);
+  font-weight: 800;
+}
+@media (min-width: 991px) and (max-width: 1060px) {
+  nav {
+    font-size: 13px;
+    gap: 8px;
+  }
+  .bar .lang {
+    padding: 0;
+  }
+  .bar .cart {
+    padding: 6px 10px;
+  }
+}
