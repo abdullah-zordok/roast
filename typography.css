@@ -1,0 +1,211 @@
+/* Keep the printed display face for lot codes and the storefront. */
+main > .pad {
+  padding-block: clamp(24px, 3.6vw, 54px) clamp(40px, 5vw, 72px);
+}
+.pad > h1, .product h1 {
+  font-size: clamp(34px, 4.2vw, 60px);
+  font-weight: 900;
+  line-height: 1.22;
+  margin-block-end: 16px;
+  text-wrap: balance;
+}
+.pad :is(h1, h2, h3):lang(en) { letter-spacing: -0.025em; }
+.pad :is(h1, h2, h3):lang(ar) { line-height: 1.38; }
+.pad .under {
+  text-decoration-thickness: 1px;
+  text-underline-offset: .28em;
+  font-weight: 750;
+}
+.pad small { margin-bottom: 10px; }
+.pad :is(label,legend) { font-weight: 750; }
+.pad :is(input,select,output,.line strong,.rating button,.cupChoice b) {
+  font-variant-numeric: tabular-nums;
+}
+.pad .cards h3 { margin-block: 14px 6px; font-size: clamp(21px,1.65vw,25px); }
+.pad .cards p, .buy p, .journal article p { color: #394843; }
+.pad .cards p { margin-bottom: 5px; }
+.pad .product { margin-top: 18px; }
+.product .lotOrigin {
+  display: block;
+  color: var(--green);
+  font-size: .52em;
+  font-weight: 750;
+  letter-spacing: normal;
+  margin-bottom: 2px;
+}
+.product .lotOrigin:lang(en) { margin-bottom: 6px; }
+.product h1:has(.lotOrigin) { margin-bottom: 8px; }
+.product h1:has(.lotOrigin) + p {
+  font-size: clamp(17px,1.3vw,20px);
+  font-weight: 700;
+  margin: 0 0 5px;
+}
+.product .green { margin-top: 12px; }
+.pad .buy { margin-top: 24px; }
+.pad .buy h3 { font-size: 21px; margin: 12px 0 4px; }
+.pad .buy p { margin: 0 0 16px; }
+.pad .brew { margin-top: 24px; }
+.pad .settings > h3:has(output) {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 16px;
+  font-weight: 750;
+  font-size: 19px;
+  margin-block: 10px 16px;
+}
+.settings output {
+  font-size: clamp(25px,2.25vw,32px);
+  color: var(--green);
+  font-weight: 900;
+}
+.settings .row :is(input,select) { font-size: 18px; }
+.pad .step { line-height: 1.5; padding-block: 14px; }
+.pad .step bdi { font-weight: 700; }
+.pad .timer .timeHead { margin-bottom: 16px; }
+.timer .display span { color: #e3e1df; font-weight: 600; }
+.timer .display bdi, .timer .upnext bdi { font-weight: 700; color: white; }
+.timer .upnext { color: #dedbd9; }
+.timer .upnext bdi { font-size: 1.13em; margin-inline: .25em; }
+.timer .splitWater td { font-size: 18px; }
+.timer .splitWater th { color: #edece9; font-weight: 700; }
+.timer .meterTitle span { color: #e3e1df; }
+.timer .logPour b { font: 700 1.12em/1.55 "Cairo Variable", sans-serif; }
+.timer .dial strong, .timer .pour strong { letter-spacing: -.025em; }
+.cupping .cupChoice strong { font-weight: 850; }
+.cupping .cupChoice em { line-height: 1.5; }
+.cupping .cupChoice b { line-height: 1.6; font-weight: 800; }
+.cupping .cupPanel p { color: #384b45; line-height: 1.65; }
+.cupping .rating strong { font-weight: 800; }
+.cupping .flightTitle small { margin-bottom: 6px; }
+.cupping .sharedBrew { gap: 12px; }
+.cupping .sharedBrew label { margin: 0; }
+.cupping .sharedBrew select { padding-block: 4px; }
+@media (max-width: 700px) {
+  main > .pad:has(.product) { padding-top: 10px; }
+  .pad .product { margin-top: 10px; gap: 18px; }
+  .pad .product .paper { padding-block: 18px; }
+  .pad .product small { margin-bottom: 8px; font-size: 17px; }
+  .product h1:has(.lotOrigin) { font-size: clamp(36px,9.5vw,46px); }
+  .pad .product .green { margin-top: 6px; }
+  .pad .brew { margin-top: 14px; }
+  .pad .linkBag { gap: 8px; padding: 12px; margin-block: 10px 16px; }
+  .pad .linkBag .under { min-height: 38px; }
+  .pad .settings > h3:has(output) { margin-block: 6px 14px; }
+  .pad .timer .timeHead { margin-bottom: 12px; }
+  .cupping .cupChoice strong { font-size: clamp(14px,3.85vw,18px); }
+  .cupping .cupChoice b { font-size: 14px; }
+  .cupping .sharedBrew { gap: 8px; padding: 10px; }
+  .cupping .sharedBrew label { font-size: 14px; }
+  .cupping .cupPanel p { font-size: 15px; }
+  .cupping .tasteNotes button { font-size: 14px; }
+  .cupping .rating { margin-block: 12px; }
+  .cupping .flightTitle h1 { font-size: clamp(25px,7.4vw,32px); }
+}
+/* Keep all header controls in flow, including at larger text sizes. */
+#labs-cloud { position: static; inset: auto; z-index: auto; }
+header .bar { flex-wrap: wrap; gap: 8px; padding-block: 8px; }
+header .bar .row { margin-inline-start: auto; flex-wrap: wrap; }
+header .bar button { min-height: 44px; }
+@media (min-width: 991px) {
+  header nav { flex: 1; flex-wrap: wrap; justify-content: center; row-gap: 4px; }
+}
+@media (max-width: 990px) {
+  header nav.open {
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    align-items: stretch;
+    gap: 4px;
+  }
+  header nav a { min-height: 44px; }
+  main :is(input, textarea, select) { scroll-margin-block: 24px; }
+}
+@media (max-width: 600px) {
+  .cupping .tasteNotes button { font-size: clamp(13px, 3.6vw, 14px); }
+}
+@media (max-width: 380px) {
+  header .bar .row { column-gap: 3px; }
+}
+
+/* Keep keyboard focus distinct from the pressed state on the dark timer. */
+.timer :is(.actions button, .mode):focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.timer .actions button:enabled:active {
+  box-shadow: inset 0 0 0 3px var(--ink);
+}
+header nav a:focus-visible {
+  outline-color: var(--green);
+}
+@media (max-width: 990px) {
+  header nav.open a:is(:focus-visible, :active) {
+    background: #e7f4ef;
+    color: var(--green);
+    outline-offset: -3px;
+    border-radius: 5px;
+  }
+}
+@media (max-width: 990px) and (prefers-reduced-motion: no-preference) {
+  header nav.open { animation: revealMenu 130ms ease-out; }
+  @keyframes revealMenu {
+    from { opacity: .8; }
+    to { opacity: 1; }
+  }
+}
+
+/* Brew guide and one-hand timer share a single step and countdown row. */
+.timer .timerRecipe { text-align: start; line-height: 1.45; }
+.timerRecipe span + span::before { content: " · "; }
+.timerRecipe > div { color: #e0e0e0; font-size: 15px; font-weight: 600; }
+.timer .timeHead .mode { flex-shrink: 0; }
+.timer .timerCue {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: start;
+  background: #292826;
+  border-inline-start: 4px solid #ff732b;
+  border-radius: 5px;
+  margin-block: 16px 10px;
+  padding: 12px 16px;
+}
+.timer .timerCue h3, .hand .timer:has(.scalePanel) .timerCue h3 {
+  font-size: clamp(18px, 1.6vw, 23px);
+  margin: 0;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+.timerCue h3 span, .timerCue .upnext { display: block; font-size: 14px; font-weight: 700; }
+.timerCue h3 span { color: #ff955e; }
+.timer .timerCue .upnext {
+  text-align: end;
+  flex: none;
+  margin: 0;
+  line-height: 1.45;
+}
+.timer .timerCue .upnext bdi { display: block; font-size: 23px; margin: 0; }
+.timer :is(.backWeek,.backTaste) {
+  color: white;
+  background: transparent;
+  border: 1px solid #83817f;
+  min-height: 44px;
+  margin-block: 4px;
+  font-size: 15px;
+}
+.hand .timer:has(.scalePanel) .display { margin-block: auto 0; }
+.hand .timer:has(.scalePanel) .timerCue { margin-block: 22px auto; }
+.hand .timer:has(.scalePanel) .timerCue + button { margin-top: 12px; }
+@media (max-width: 600px) {
+  .timer .timerCue { padding: 10px; gap: 6px; }
+  .pad .linkBag:not(:has([aria-live])) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    border-radius: 5px;
+  }
+  .pad .linkBag label { min-width: 0; }
+  .pad .linkBag .under { display: flex; align-items: center; }
+  .pad .linkBag .pickBag { width: 100%; }
+}

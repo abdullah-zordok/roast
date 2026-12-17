@@ -1,6 +1,7 @@
+import { BookOpen } from "lucide-react";
 import { matchingBrew } from "./readingComparison";
 import { ScaleReport } from "./ScaleView";
-import { useState } from "react";
+import { useState, useLayoutEffect, useRef } from "react";
 import {
   beans,
   methods,
@@ -107,6 +108,21 @@ export function Journal({
   en: boolean;
 }) {
   const [removed, undo] = useState<Entry | null>(null);
+  const [removedIndex, rememberIndex] = useState(0);
+  const [ratedStamp, notifyRated] = useState(0);
+  const pendingFocus = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    if (pendingFocus.current === null) return;
+    document.getElementById("rate-" + pendingFocus.current)?.focus();
+    pendingFocus.current = null;
+  });
+  function focusRating(id: number) {
+    pendingFocus.current = id;
+  }
+  function closeRating(id: number) {
+    edit(null);
+    focusRating(id);
+  }
   const [editing, edit] = useState<Entry | null>(null);
   return (
     <section className="journal">
@@ -122,21 +138,32 @@ export function Journal({
         )}
       </p>
       {!list.length && (
-        <h3>{t("لم تُكمل تحضيرًا بعد.|No finished brews yet.")}</h3>
+        <h3 className="collectionEmpty">
+          <BookOpen aria-hidden="true" />
+          {t("لم تُكمل تحضيرًا بعد.|No finished brews yet.")}
+        </h3>
       )}
       {removed && (
-        <button
-          onClick={() => {
-            set(
-              [...list, removed]
-                .sort((a, b) => b.stamp - a.stamp)
-                .slice(0, 100),
-            );
-            undo(null);
-          }}
-        >
-          {t("تراجع عن الحذف|Undo deletion")}
-        </button>
+        <div className="restoreBar" key={removed.stamp}>
+          <span role="status">
+            {t("حُذفت المحاولة|Brew removed")} · {t(beans[removed.r.id].name)} ·{" "}
+            {new Date(removed.stamp).toLocaleString(en ? "en-GB" : "ar-EG")}
+          </span>
+          <button
+            autoFocus
+            onClick={() => {
+              if (!list.some((x) => x.stamp === removed.stamp)) {
+                const next = [...list];
+                next.splice(removedIndex, 0, removed);
+                set(next.slice(0, 100));
+              }
+              undo(null);
+              focusRating(removed.stamp);
+            }}
+          >
+            {t("تراجع عن الحذف|Undo deletion")}
+          </button>
+        </div>
       )}
       {list.map((e) => {
         const r = e.r;
@@ -163,19 +190,6 @@ export function Journal({
                   {plan(r).total} {t("غ ماء|g water")}
                 </bdi>
               </p>
-              {e.readings && <ScaleReport r={r} values={e.readings} t={t} />}
-              {e.readings && Object.keys(e.readings).length > 0 && (
-                <button
-                  className="compareManual"
-                  onClick={() => compare(e.stamp, true, matching?.stamp)}
-                >
-                  {t(
-                    matching
-                      ? "قارن قراءات بنفس الأهداف|Compare readings with matching targets"
-                      : "قارن قراءات الميزان|Compare scale readings",
-                  )}
-                </button>
-              )}
               {usage && (
                 <p className="shelfState">
                   {t(
@@ -196,18 +210,26 @@ export function Journal({
                 {t("كرّر أو عدّل الوصفة|Repeat or adjust")}
               </button>
             </div>
-            <div>
+            <div className="entryRating">
               {editing?.stamp === e.stamp ? (
                 <form
+                  onKeyDown={(ev) => {
+                    if (ev.key === "Escape" && !ev.nativeEvent.isComposing) {
+                      ev.preventDefault();
+                      closeRating(e.stamp);
+                    }
+                  }}
                   onSubmit={(ev) => {
                     ev.preventDefault();
                     set(list.map((x) => (x === e ? editing : x)));
-                    edit(null);
+                    notifyRated(e.stamp);
+                    closeRating(e.stamp);
                   }}
                 >
                   <label>
                     {t("تقييم الكوب|Cup rating")}
                     <select
+                      autoFocus
                       dir="ltr"
                       value={editing.score}
                       onChange={(ev) =>
@@ -226,6 +248,7 @@ export function Journal({
                     <textarea
                       dir="auto"
                       maxLength={500}
+                      aria-describedby="noteCount"
                       rows={3}
                       value={editing.notes}
                       onChange={(ev) =>
@@ -233,11 +256,14 @@ export function Journal({
                       }
                     />
                   </label>
+                  <div id="noteCount">
+                    <bdi dir="ltr">{editing.notes.length} / 500</bdi>
+                  </div>
                   <div className="row">
                     <button className="green">
                       {t("حفظ التقييم|Save rating")}
                     </button>
-                    <button type="button" onClick={() => edit(null)}>
+                    <button type="button" onClick={() => closeRating(e.stamp)}>
                       {t("إلغاء|Cancel")}
                     </button>
                   </div>
@@ -247,13 +273,26 @@ export function Journal({
                   <strong dir="ltr">
                     {e.score ? "★ " + e.score + " / 5" : t("بلا تقييم|Unrated")}
                   </strong>
+                  {ratedStamp === e.stamp && (
+                    <span className="ratingSaved" role="status">
+                      {t("تم تحديث التقييم|Rating updated")}
+                    </span>
+                  )}
                   <p dir="auto">{e.notes}</p>
                   <div className="row">
-                    <button onClick={() => edit(e)}>
+                    <button
+                      id={"rate-" + e.stamp}
+                      onClick={() => {
+                        notifyRated(0);
+                        edit(e);
+                      }}
+                    >
                       {t("التقييم والملاحظات|Rating and notes")}
                     </button>
                     <button
                       onClick={() => {
+                        rememberIndex(list.indexOf(e));
+                        notifyRated(0);
                         undo(e);
                         set(list.filter((x) => x !== e));
                       }}
@@ -264,6 +303,23 @@ export function Journal({
                 </>
               )}
             </div>
+            {e.readings && (
+              <div className="entryReadings">
+                <ScaleReport r={r} values={e.readings} t={t} />
+                {e.readings && Object.keys(e.readings).length > 0 && (
+                  <button
+                    className="compareManual"
+                    onClick={() => compare(e.stamp, true, matching?.stamp)}
+                  >
+                    {t(
+                      matching
+                        ? "قارن قراءات بنفس الأهداف|Compare readings with matching targets"
+                        : "قارن قراءات الميزان|Compare scale readings",
+                    )}
+                  </button>
+                )}
+              </div>
+            )}
           </article>
         );
       })}

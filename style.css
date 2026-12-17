@@ -51,9 +51,17 @@ button:disabled {
   opacity: 0.58;
   cursor: not-allowed;
 }
-button:active,
-.btn:active {
-  transform: translateY(2px);
+@media (prefers-reduced-motion: no-preference) {
+  button:enabled:active,
+  .btn:active {
+    transform: translateY(2px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  button:enabled:active,
+  .btn:active {
+    box-shadow: inset 0 0 0 2px currentColor;
+  }
 }
 :focus-visible {
   outline: 3px solid #008579;

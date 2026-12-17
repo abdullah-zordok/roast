@@ -30,13 +30,15 @@ import { Merchandise, Builder, Gear } from "./ShopView";
 import { empty, readOrder, orderPrice, shippingFee } from "./shop";
 import { Journal, Schedule } from "./Journal";
 import { restore, record, isEntry, type Entry } from "./domain";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
   ArrowLeft,
   ArrowRight,
+  Trash2,
   ShoppingBag,
+  SearchX,
   Timer,
   RotateCcw,
   Play,
@@ -56,6 +58,8 @@ import "./round2.css";
 import "./store.css";
 import "./shelf.css";
 import "./box.css";
+import "./typography.css";
+import "./collections.css";
 import { BoxLine, BoxView } from "./BoxView";
 import { readBox, stockBox, samples, totals, type Trio } from "./box";
 import { defaultRecipe } from "./shelf";
@@ -242,6 +246,20 @@ function App() {
     [en, language] = useState(saved.en),
     [lines, cart] = useState(saved.lines),
     [receipt, issue] = useState(saved.receipt);
+  const cartFocus = useRef<string | null>(null);
+  useLayoutEffect(() => {
+    if (cartFocus.current) {
+      document.getElementById(cartFocus.current)?.focus();
+      cartFocus.current = null;
+    }
+  }, [lines]);
+  const [removedLine, setRemovedLine] = useState<{
+    line: Line;
+    index: number;
+  } | null>(null);
+  useEffect(() => {
+    if (path !== "/cart") setRemovedLine(null);
+  }, [path]);
   const [scale, measure] = useState(saved.scale);
   const [finishedId, result] = useState(0);
   const [book, write] = useState(saved.book),
@@ -268,6 +286,40 @@ function App() {
   const [filters, filter] = useState([-1, -1, -1, -1, 0]),
     [weight, weigh] = useState(250),
     [grind, mill] = useState(0);
+  const cloudSlot = useRef<HTMLDivElement>(null);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  useLayoutEffect(() => {
+    // Keep the shared workspace control out of the scrolling form area.
+    const host = document.getElementById("labs-cloud");
+    const root = host?.shadowRoot;
+    if (!host || !root || !cloudSlot.current) return;
+    if (host.parentElement !== cloudSlot.current) cloudSlot.current.append(host);
+    const launch = root.querySelector<HTMLButtonElement>("#launch");
+    if (launch) {
+      launch.title = en ? "Cloud save" : "الحفظ السحابي";
+      launch.setAttribute("aria-label", launch.title);
+      launch.setAttribute("aria-haspopup", "dialog");
+    }
+    if (!root.getElementById("roast-controls")) {
+      const title = root.querySelector("h2");
+      if (title) {
+        title.id = "cloudTitle";
+        root.querySelector("dialog")?.setAttribute("aria-labelledby", title.id);
+      }
+      const style = document.createElement("style");
+      style.id = "roast-controls";
+      style.textContent = `
+        button { min-height:44px; overflow-wrap:anywhere }
+        #launch { display:grid; place-items:center; width:44px; border-radius:50%;
+          opacity:1; color:inherit; box-shadow:none; border-color:currentColor }
+        button:focus-visible { outline:3px solid #11614a; outline-offset:2px }
+        dialog { box-sizing:border-box; width:min(390px,100vw - 24px); max-width:none;
+          max-height:calc(100dvh - 24px); overflow:auto; overscroll-behavior:contain; padding:16px }
+      `;
+      root.append(style);
+    }
+  }, [en]);
+
   const [menu, toggle] = useState(false),
     [error, fail] = useState(false),
     [share, copy] = useState(""),
@@ -900,7 +952,8 @@ function App() {
       {list.length ? (
         cards(list)
       ) : (
-        <p>
+        <p className="collectionEmpty">
+          <SearchX aria-hidden="true" />
           {t(
             "لا توجد نتائج. جرّب تغيير أحد الفلاتر.|No results. Try changing a filter.",
           )}
@@ -1042,9 +1095,7 @@ function App() {
           <div>
             <small>LOT / 0{id + 1}</small>
             <h1>
-              {t(x.country)}
-              <br />
-              {t(x.name)}
+              <span className="lotOrigin">{t(x.country)}</span> {t(x.name)}
             </h1>
             <p>
               {t(x.notes)} · {t(roasts[x.roast])}
@@ -1109,7 +1160,13 @@ function App() {
   const panel = (
     <div className="timer">
       <div className="timeHead">
-        <span>{t(methods[r.tool])}</span>
+          <div className="timerRecipe">
+            <span>{t(methods[r.tool])}</span>
+            {oneHand && <span>{t(beans[r.id].name)}</span>}
+            <div>
+              {t("الجرعة |Dose ")}{bad ? "—" : g(r.dose)} · <bdi dir="ltr">1 : {r.ratio}</bdi>
+            </div>
+          </div>
         <button
           className="mode"
           disabled={bad || (!ongoing && short && !done)}
@@ -1169,29 +1226,24 @@ function App() {
           </span>
         </div>
       </div>
-      <h3>
-        {done
-          ? t("اكتمل التحضير|Brew complete")
-          : bad
-            ? "—"
-            : t(instructions[current])}
-      </h3>
-      {oneHand && (
-        <p>
-          {t(beans[r.id].name)} · {g(r.dose)} ·{" "}
-          <bdi dir="ltr">1 : {r.ratio}</bdi> · {g(p.total)}
-        </p>
-      )}
-      {!done && (
-        <p className="upnext">
-          {p.steps[current + 1]
-            ? t("الخطوة التالية خلال |Next step in ")
-            : t("النهاية خلال |Finish in ")}
-          <bdi dir="ltr">
-            {format((p.steps[current + 1]?.at ?? p.end) - seconds)}
-          </bdi>
-        </p>
-      )}
+      <div className="timerCue">
+        <h3 aria-live="polite">
+          {!done && !bad && (
+            <span>{t("الخطوة |Step ")}<bdi dir="ltr">{current + 1} / {p.steps.length}</bdi></span>
+          )}
+          {done ? t("اكتمل التحضير|Brew complete") : bad ? "—" : t(instructions[current])}
+        </h3>
+        {!done && !bad && (
+          <p className="upnext">
+            {p.steps[current + 1]
+              ? t("الخطوة التالية خلال |Next step in ")
+              : t("النهاية خلال |Finish in ")}
+            <bdi dir="ltr">
+              {format((p.steps[current + 1]?.at ?? p.end) - seconds)}
+            </bdi>
+          </p>
+        )}
+      </div>
       {slots.length > 0 && (
         <button
           className="viewResult backWeek"
@@ -1536,160 +1588,220 @@ function App() {
                 : "مراجعة الطلب|Review order",
           )}
         </h1>
+        {editing && removedLine && (
+          <div
+            className="restoreBar basketUndo"
+            key={JSON.stringify(removedLine)}
+          >
+            <span role="status">
+              {t("حُذف من السلة|Removed from cart")} ·{" "}
+              {t(beans[removedLine.line.id].name)} ·{" "}
+              {g(removedLine.line.weight)} · {t(grinds[removedLine.line.grind])}
+            </span>
+            <button
+              autoFocus
+              onClick={() => {
+                const { index, line } = removedLine;
+                const restored = [...lines];
+                restored.splice(index, 0, line);
+                cart(restored);
+                setRemovedLine(null);
+                cartFocus.current = "item-" + index;
+              }}
+            >
+              {t("تراجع عن الحذف|Undo deletion")}
+            </button>
+          </div>
+        )}
         {!sum ? (
           <>
-            <p>{t("لا توجد عناصر|No items yet")}</p>
-            {link("/beans", "تصفح المحاصيل|Browse coffees", "btn")}
-          </>
-        ) : (
-          <>
-            {complete && receiptItems().length > 0 && (
-              <button className="openReceiving" onClick={() => go("/receive")}>
-                {t("راجع تغطية الأسبوع|Review week coverage")}
-              </button>
-            )}
-            <BoxLine {...boxProps} box={trio} editing={editing} />
-            {complete && trio && (
-              <button
-                className="openTaste receiptTaste"
-                onClick={() => {
-                  if (ongoing) {
-                    go(url(r));
-                    return;
-                  }
-                  const stocked = stockBox(trio, invoice, bags);
-                  const trioBags = samples(trio, invoice).map((x) =>
-                    stocked.find((b) => b.source === x.source)!,
-                  );
-                  if (
-                    session &&
-                    !session.cups.every((c) =>
-                      trioBags.some((b) => b.uid === c.uid),
-                    ) &&
-                    !confirm(
-                      t(
-                        "استبدال جلسة التذوّق الحالية؟|Replace the current tasting session?",
-                      ),
-                    )
-                  )
-                    return;
-                  if (
-                    !session ||
-                    !session.cups.every((c) =>
-                      trioBags.some((b) => b.uid === c.uid),
-                    )
-                  )
-                    setSession(startSession(trioBags));
-                  save(stocked);
-                  go("/taste");
-                }}
-              >
-                {t(
-                  ongoing
-                    ? "ارجع للمؤقت|Return to timer"
-                    : remaining
-                      ? "أضف الأكياس وابدأ جلسة تذوّق|Stock bags and start tasting"
-                      : "تذوّق الصندوق|Taste the box",
-                )}
-              </button>
-            )}
-            {complete && trio && remaining > 0 && (
-              <button
-                className="btn stockBox"
-                onClick={() => {
-                  save(stockBox(trio, invoice, bags));
-                  go("/shelf");
-                }}
-              >
-                {t(
-                  "أضف أكياس التذوّق للرف بتاريخ اليوم|Stock tasting bags with today’s date",
-                )}{" "}
-                ({num(remaining)})
-              </button>
-            )}
-            {complete && <AddPouch {...shelfProps} items={receiptItems()} />}
-            <Merchandise
-              {...shopProps}
-              order={goods}
-              editing={editing}
-              complete={complete}
-              brew={brew}
-            />
-            {items.map((l, i) => (
-              <article key={i} className="line">
-                <Bag id={l.id} />
-                <div>
-                  <h3>{t(beans[l.id].name)}</h3>
-                  {g(l.weight)} · {t(grinds[l.grind])}
-                  <br />
-                  <button className="under" onClick={() => brew(l)}>
-                    {t("افتح الوصفة|Open recipe")}
-                  </button>
-                </div>
-                <div className="row">
-                  {editing && (
-                    <button
-                      aria-label={t("إنقاص|Decrease")}
-                      onClick={() =>
-                        cart(
-                          lines
-                            .map((x) =>
-                              x === l ? { ...x, qty: x.qty - 1 } : x,
-                            )
-                            .filter((x) => x.qty),
-                        )
-                      }
-                    >
-                      <Minus />
-                    </button>
-                  )}
-                  {num(l.qty)}
-                  {editing && (
-                    <button
-                      aria-label={t("زيادة|Increase")}
-                      disabled={l.qty >= 99}
-                      onClick={() => cart(add(lines, { ...l, qty: 1 }))}
-                    >
-                      <Plus />
-                    </button>
-                  )}
-                </div>
-                <strong>{money(price(l.id, l.weight) * l.qty)}</strong>
-              </article>
-            ))}
-            <p>
-              {t("الشحن|Shipping")} · {money(shipping)}
-            </p>
-            <h3>
-              {t("الإجمالي|Total")} · {money(sum + shipping)}
-            </h3>
-            <div className="row">
-              {editing
-                ? link("/checkout", "متابعة الطلب|Checkout", "btn")
-                : !complete && (
-                    <>
-                      <button
-                        className="btn"
-                        onClick={() => {
-                          invoiceId(crypto.randomUUID());
-                          issue(lines);
-                          finish(order);
-                          receive(box);
-                          commit(null);
-                          set(empty);
-                          cart([]);
-                          go("/receipt");
-                        }}
-                      >
-                        <Check />
-                        {t("تأكيد تجريبي بلا دفع|Confirm demo without payment")}
-                      </button>
-                      {link("/cart", "السلة|Cart", "under")}
-                    </>
-                  )}
-              {link("/beans", "تصفح المحاصيل|Browse coffees", "under")}
+            <div className="collectionEmpty">
+              <ShoppingBag aria-hidden="true" />
+              <h3>{t("لا توجد عناصر|No items yet")}</h3>
+              {link("/beans", "تصفح المحاصيل|Browse coffees", "btn")}
             </div>
           </>
+        ) : (
+          <div className="basketLayout">
+            <div className="basketItems">
+              {complete && receiptItems().length > 0 && (
+                <button
+                  className="openReceiving"
+                  onClick={() => go("/receive")}
+                >
+                  {t("راجع تغطية الأسبوع|Review week coverage")}
+                </button>
+              )}
+              <BoxLine {...boxProps} box={trio} editing={editing} />
+              {complete && trio && (
+                <button
+                  className="openTaste receiptTaste"
+                  onClick={() => {
+                    if (ongoing) {
+                      go(url(r));
+                      return;
+                    }
+                    const stocked = stockBox(trio, invoice, bags);
+                    const trioBags = samples(trio, invoice).map((x) =>
+                      stocked.find((b) => b.source === x.source)!,
+                    );
+                    if (
+                      session &&
+                      !session.cups.every((c) =>
+                        trioBags.some((b) => b.uid === c.uid),
+                      ) &&
+                      !confirm(
+                        t(
+                          "استبدال جلسة التذوّق الحالية؟|Replace the current tasting session?",
+                        ),
+                      )
+                    )
+                      return;
+                    if (
+                      !session ||
+                      !session.cups.every((c) =>
+                        trioBags.some((b) => b.uid === c.uid),
+                      )
+                    )
+                      setSession(startSession(trioBags));
+                    save(stocked);
+                    go("/taste");
+                  }}
+                >
+                  {t(
+                    ongoing
+                      ? "ارجع للمؤقت|Return to timer"
+                      : remaining
+                        ? "أضف الأكياس وابدأ جلسة تذوّق|Stock bags and start tasting"
+                        : "تذوّق الصندوق|Taste the box",
+                  )}
+                </button>
+              )}
+              {complete && trio && remaining > 0 && (
+                <button
+                  className="btn stockBox"
+                  onClick={() => {
+                    save(stockBox(trio, invoice, bags));
+                    go("/shelf");
+                  }}
+                >
+                  {t(
+                    "أضف أكياس التذوّق للرف بتاريخ اليوم|Stock tasting bags with today’s date",
+                  )}{" "}
+                  ({num(remaining)})
+                </button>
+              )}
+              {complete && <AddPouch {...shelfProps} items={receiptItems()} />}
+              <Merchandise
+                {...shopProps}
+                order={goods}
+                editing={editing}
+                complete={complete}
+                brew={brew}
+              />
+              {items.map((l, i) => (
+                <article
+                  key={[l.id, l.weight, l.grind].join("-")}
+                  className="line"
+                >
+                  <Bag id={l.id} />
+                  <div id={"sku-" + i}>
+                    <h3 tabIndex={-1} id={"item-" + i}>
+                      {t(beans[l.id].name)}
+                    </h3>
+                    {g(l.weight)} · {t(grinds[l.grind])}
+                    <br />
+                    <button className="under" onClick={() => brew(l)}>
+                      {t("افتح الوصفة|Open recipe")}
+                    </button>
+                  </div>
+                  <div className="row">
+                    {editing && (
+                      <button
+                        id={"minus-" + i}
+                        aria-label={
+                          l.qty === 1
+                            ? t("إزالة البند|Remove item")
+                            : t("إنقاص|Decrease")
+                        }
+                        aria-describedby={"sku-" + i}
+                        className={l.qty === 1 ? "removeLine" : undefined}
+                        onClick={() => {
+                          if (l.qty === 1) {
+                            setRemovedLine({ line: l, index: i });
+                            cart(lines.filter((x) => x !== l));
+                          } else
+                            cart(
+                              lines.map((x) =>
+                                x === l ? { ...l, qty: l.qty - 1 } : x,
+                              ),
+                            );
+                        }}
+                      >
+                        {l.qty === 1 ? (
+                          <Trash2 aria-hidden="true" />
+                        ) : (
+                          <Minus />
+                        )}
+                      </button>
+                    )}
+                    {!editing && t("الكمية|Qty")}{" "}
+                    <span aria-live="polite">{num(l.qty)}</span>
+                    {editing && (
+                      <button
+                        aria-label={t("زيادة|Increase")}
+                        aria-describedby={"sku-" + i}
+                        disabled={l.qty >= 99}
+                        onClick={() => {
+                          if (l.qty === 98) cartFocus.current = "minus-" + i;
+                          cart(add(lines, { ...l, qty: 1 }));
+                        }}
+                      >
+                        <Plus />
+                      </button>
+                    )}
+                  </div>
+                  <strong>{money(price(l.id, l.weight) * l.qty)}</strong>
+                </article>
+              ))}
+            </div>
+            <div className="basketTotals">
+              <p>
+                {t("الشحن|Shipping")} · {money(shipping)}
+              </p>
+              <h3 aria-live="polite" aria-atomic="true">
+                {t("الإجمالي|Total")} · {money(sum + shipping)}
+              </h3>
+              <div className="row">
+                {editing
+                  ? link("/checkout", "متابعة الطلب|Checkout", "btn")
+                  : !complete && (
+                      <>
+                        <button
+                          className="btn"
+                          onClick={() => {
+                            invoiceId(crypto.randomUUID());
+                            issue(lines);
+                            finish(order);
+                            receive(box);
+                            commit(null);
+                            set(empty);
+                            cart([]);
+                            go("/receipt");
+                          }}
+                        >
+                          <Check />
+                          {t(
+                            "تأكيد تجريبي بلا دفع|Confirm demo without payment",
+                          )}
+                        </button>
+                        {link("/cart", "السلة|Cart", "under")}
+                      </>
+                    )}
+                {link("/beans", "تصفح المحاصيل|Browse coffees", "under")}
+              </div>
+            </div>
+          </div>
         )}
       </>
     );
@@ -1697,10 +1809,15 @@ function App() {
   const id = path.match(/^\/(beans|origins)\/([0-8])$/);
   return (
     <>
-      <header>
+      <header onKeyDown={(event) => {
+        if (menu && event.key === "Escape") {
+          toggle(false);
+          menuButton.current?.focus();
+        }
+      }}>
         <div className="wrap bar">
           {logo}
-          <nav className={menu ? "open" : ""} onClick={() => toggle(false)}>
+          <nav id="site-menu" className={menu ? "open" : ""} onClick={() => toggle(false)}>
             {link("/beans", "المحاصيل|Coffees")}
             {link("/box", "صندوق التذوّق|Tasting box")}
             {link("/gear", "الأدوات|Gear")}
@@ -1711,7 +1828,8 @@ function App() {
             {link("/journal", "دفتر التحضير|Journal")}
           </nav>
           <div className="row">
-            <button className="lang" onClick={() => language(!en)}>
+            <div ref={cloudSlot} />
+            <button className="lang" aria-label={en ? "عربي" : "English"} onClick={() => language(!en)}>
               <Globe size={18} />
               {en ? "عربي" : "EN"}
             </button>
@@ -1727,10 +1845,17 @@ function App() {
               )
             </button>
             <button
+              ref={menuButton}
+              aria-controls="site-menu"
               className="menu"
               aria-label={t("القائمة|Menu")}
               aria-expanded={menu}
-              onClick={() => toggle(!menu)}
+              onClick={() => {
+                toggle(!menu);
+                if (!menu) requestAnimationFrame(() =>
+                  document.querySelector<HTMLAnchorElement>("#site-menu a")?.focus()
+                );
+              }}
             >
               {menu ? <X /> : <Menu />}
             </button>
