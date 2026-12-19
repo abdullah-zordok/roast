@@ -1,0 +1,160 @@
+.attempts-page {
+  max-width: 900px;
+  margin-inline: auto;
+  display: grid;
+  gap: 1rem;
+}
+.attempts-page label {
+  display: grid;
+  gap: 0.4rem;
+}
+.attempts-page label select,
+.attempts-page label input {
+  min-width: 0;
+  max-width: 100%;
+}
+.attempt-draft {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1rem;
+  border: 1px solid currentColor;
+}
+.attempt-draft button {
+  justify-self: start;
+}
+.attempts-page > *,
+.attempts-page label,
+.attempt-draft {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.attempts-page select {
+  width: 100%;
+}
+.attempts-page .values {
+  overflow: auto;
+}
+.attempts-page table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.attempts-page :is(td, th) {
+  border-bottom: 1px solid #b8c8c4;
+  padding: 10px 5px;
+  text-align: start;
+}
+.attempts-page thead {
+  background: var(--green);
+  color: white;
+}
+.attempt-draft {
+  border-radius: 8px;
+  border-color: #96ada5;
+  border-inline-start: 5px solid var(--green);
+}
+.attempts-page button {
+  min-height: 44px;
+}
+.attempts-page h2,
+.attempts-page h1 {
+  margin: 0;
+}
+.attempts-page .runSummary {
+  background: var(--ink);
+  color: white;
+  font-weight: 750;
+  padding: 14px;
+  border-radius: 6px;
+}
+@media (max-width: 600px) {
+  .attempts-page {
+    grid-template-columns: 100%;
+  }
+  .attempts-page h1 {
+    font-size: 32px;
+  }
+  .attempts-page table {
+    table-layout: fixed;
+    font-size: 14px;
+  }
+  .attempts-page .orange {
+    width: 100%;
+  }
+}
+.blindChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.blindChoices button {
+  width: 100%;
+  padding: 8px;
+}
+.blindChoices button:nth-child(-n + 2) {
+  font-size: 36px;
+  min-height: 96px;
+}
+.blindChoices button[aria-pressed="true"] {
+  background: var(--green);
+  color: white;
+}
+.attempts-page summary {
+  cursor: pointer;
+  padding: 12px 0;
+  font-weight: 800;
+}
+.attempts-page .row label {
+  min-width: 0;
+}
+.attempts-page .actualSeconds {
+  max-width: 160px;
+}
+.attempts-page .dialActions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 10px;
+}
+.attempts-page h2 {
+  font-size: clamp(22px, 3vw, 32px);
+  line-height: 1.35;
+}
+.attempts-page .values td {
+  text-align: center;
+}
+.attempts-page .values thead th:not(:first-child) {
+  text-align: center;
+}
+.attempts-page .values tr:nth-child(even) {
+  background: #eef6f3;
+}
+.attempts-page .values tbody th {
+  width: 40%;
+}
+.attempts-page .values bdi {
+  display: inline-block;
+}
+.attempts-page .runSummary bdi {
+  display: inline-block;
+}
+.attempts-page bdi {
+  white-space: nowrap;
+}
+.attempts-page .runSummary bdi {
+  white-space: normal;
+}
+@media (max-width: 600px) {
+  .attempts-page {
+    gap: 12px;
+  }
+  .attempts-page td,
+  .attempts-page th {
+    padding: 9px 3px;
+  }
+  .attempts-page .values th:first-child {
+    width: 40%;
+  }
+  .attempts-page .under {
+    font-size: 14px;
+  }
+}

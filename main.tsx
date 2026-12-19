@@ -21,6 +21,24 @@ import {
 } from "./tasting";
 import "./tasting.css";
 import { Compare } from "./Compare";
+import {
+  emptyLab,
+  refreshRuns,
+  readLab,
+  stock,
+  finishTrial,
+  type Trial,
+} from "./calibration";
+import { useMemo } from "react";
+function Attempts(props: Parameters<typeof import("./Attempts").Attempts>[0]) {
+  const [page, loaded] = useState<typeof import("./Attempts")>();
+  const [failed, lost] = useState(false);
+  useEffect(() => {
+    import("./Attempts").then(loaded, () => lost(true));
+  }, []);
+  if (failed) return <button onClick={() => location.reload()}>{props.t("إعادة التحميل|Reload")}</button>;
+  return page ? <page.Attempts {...props}/> : <p role="status">{props.t("تحميل المحاولات…|Loading attempts…")}</p>;
+}
 import { readFavorites, type Favorite } from "./comparison";
 import "./compare.css";
 import { Shelf, Again, AddPouch } from "./ShelfView";
@@ -103,6 +121,7 @@ function serializeWrite(task: () => void) {
   return Promise.resolve().then(task);
 }
 const initial = {
+  lab: emptyLab,
   scale: null as { stamp: number; values: Readings } | null,
   lotChange: null as Reassignment | null,
   assignments: [] as Reassignment[],
@@ -153,6 +172,7 @@ function read() {
     )
       return {
         ...v,
+        lab: readLab(v.lab),
         scale:
           v.scale && v.scale.stamp === v.stamp && v.stamp
             ? { stamp: v.stamp, values: cleanReadings(v.r, v.scale.values) }
@@ -211,6 +231,8 @@ function parse() {
   return valid(r) ? clean(r) : null;
 }
 function App() {
+  const [lab, setLab] = useState(saved.lab);
+  const [labError, notice] = useState(false);
   const [lotChange, recordChange] = useState(saved.lotChange);
   const [assignments, log] = useState(saved.assignments);
   const [slots, setSlots] = useState(saved.slots);
@@ -266,7 +288,14 @@ function App() {
     [stamp, mark] = useState(saved.stamp),
     [custom, customize] = useState(false),
     [assistStamp, assist] = useState(0),
-    [oneHand, focusMode] = useState(false);
+    [oneHand, focusMode] = useState(
+      !!saved.stamp &&
+        saved.lab.trial?.stamp === saved.stamp &&
+        path === "/brew",
+    );
+  useEffect(() => {
+    setLab((old) => refreshRuns(old, book));
+  }, [book]);
   const [r, recipe] = useState(
       (!saved.stamp && path === "/brew" && parse()) || saved.r,
     ),
@@ -400,7 +429,13 @@ function App() {
     return ok;
   };
   const picked = bags.find((b) => b.uid === selected && b.recipe.id === r.id);
-  const short = !!picked && balance(picked) < r.dose;
+  const localDay = today();
+  const availableDose = useMemo(() => {
+    if (!picked) return 0;
+    const row = stock(bags, slots, r, r.tool + 1, stamp).find(x => x.b.uid === picked.uid);
+    return row?.compatible ? row.grams : 0;
+  }, [bags, slots, r, stamp, picked, localDay]);
+  const short = !!picked && availableDose < r.dose;
   const shelfProps = {
     bags,
     save,
@@ -413,9 +448,47 @@ function App() {
       go("/cart");
     },
   };
+  function launchTrial(next: Recipe, trial: Omit<Trial, "stamp">) {
+    if (starting.current || ongoing || stale.current || error) return;
+    try {
+      if (localStorage.getItem(key) !== previous) return stopStale();
+    } catch {
+      fail(true);
+      return;
+    }
+    if (
+      !stock(bags, slots, next, trial.grind).some(
+        (x) => x.ok && x.b.uid === trial.uid,
+      )
+    ) {
+      notice(true);
+      return;
+    }
+    starting.current = true;
+    const n = Date.now();
+    let id = n;
+    while (
+      book.some((e) => e.stamp === id) ||
+      bags.some((b) => b.uses.some((u) => u.stamp === id)) ||
+      lab.runs.some((x) => x.stamp === id)
+    )
+      id--;
+    brew(next, trial.uid);
+    notice(false);
+    setLab((old) => ({ ...old, trial: { ...trial, stamp: id } }));
+    time(n);
+    mark(id);
+    track({ uid: trial.uid, stamp: id });
+    tick(run(zero, n));
+    focusMode(true);
+    requestAnimationFrame(() => {
+      starting.current = false;
+    });
+  }
   function tick(next: typeof zero) {
     setClock(next);
     if (next === zero) {
+      setLab((old) => (old.trial ? { ...old, trial: undefined } : old));
       measure(null);
       result(0);
       assist(0);
@@ -435,6 +508,7 @@ function App() {
     document.documentElement.lang = en ? "en" : "ar";
     if (replacing || stale.current) return;
     const next = JSON.stringify({
+      lab,
       scale,
       favorites,
       pair,
@@ -478,6 +552,7 @@ function App() {
       fail(false);
     }).catch(() => fail(true));
   }, [
+    lab,
     scale,
     favorites,
     pair,
@@ -517,12 +592,52 @@ function App() {
   useEffect(() => {
     if (done && stamp) {
       const finished = Date.now();
-      if (
+      if (lab.trial?.stamp === stamp) {
+        const x = lab.trial;
+        try {
+          if (stale.current || localStorage.getItem(key) !== previous) {
+            stopStale();
+            return;
+          }
+        } catch {
+          fail(true);
+          return;
+        }
+        const next = finishTrial(bags, slots, x, r, finished);
+        if (
+          next === bags ||
+          tracking?.uid !== x.uid ||
+          book.some((e) => e.stamp === stamp)
+        ) {
+          notice(true);
+          tick(zero);
+          focusMode(false);
+          return;
+        }
+        save(next);
+        setLab((old) => ({
+          ...old,
+          trial: undefined,
+          runs: [
+            { ...x, entry: { stamp, r, score: 0, notes: "", readings } },
+            ...old.runs,
+          ],
+        }));
+      } else if (
         tracking &&
         tracking.stamp === stamp &&
         !book.some((e) => e.stamp === stamp)
       ) {
-        save((list) => consume(list, tracking, stamp, r, finished));
+        const ready = stock(bags, slots, r, r.tool + 1, stamp)
+          .some(x => x.b.uid === tracking.uid && x.ok);
+        const next = ready ? consume(bags, tracking, stamp, r, finished) : bags;
+        if(next === bags){
+          notice(true);
+          tick(zero);
+          focusMode(false);
+          return;
+        }
+        save(next);
       }
       result(stamp);
       measure(null);
@@ -532,7 +647,7 @@ function App() {
       if (compareRef) setPair([compareRef, "j" + stamp]);
       write((old) => record(old, { stamp, r, score: 0, notes: "", readings }));
     }
-  }, [done, playing, stamp, r, p.end]);
+  }, [done, playing, stamp, r, p.end, retry]);
   useEffect(() => {
     if (path !== "/brew") {
       focusMode(false);
@@ -1169,7 +1284,7 @@ function App() {
           </div>
         <button
           className="mode"
-          disabled={bad || (!ongoing && short && !done)}
+          disabled={!oneHand && (bad || (!ongoing && short && !done))}
           onClick={() => (oneHand ? closeHand() : focusMode(true))}
         >
           {t(
@@ -1303,6 +1418,8 @@ function App() {
           }}
         />
       ) : null}
+      {oneHand && short && !ongoing && !done &&
+        <p role="status">{t("المتاح بعد الحجوزات |Free after reservations ")}{g(availableDose)} · {t("ارجع للدليل لتغيير الكيس|Exit focus to change bag")}</p>}
       <div className="row actions">
         {done ? (
           <button className="orange" onClick={() => go("/journal")}>
@@ -1316,7 +1433,10 @@ function App() {
               const n = Date.now();
               time(n);
               if (!stamp) {
-                if (short) return;
+                if (picked && !stock(bags, slots, r, r.tool + 1).some(x=>x.b.uid===picked.uid && x.ok)) {
+                  notice(true);
+                  return;
+                }
                 mark(n);
                 track(picked ? { uid: picked.uid, stamp: n } : null);
               }
@@ -1386,13 +1506,13 @@ function App() {
                 t("الرصيد الحالي |Current balance ") + g(balance(picked))
               ) : short ? (
                 <>
-                  <b>{t("الرصيد غير كافٍ|Not enough coffee")}</b>{" "}
-                  {balance(picked) > 0 && (
+                  <b>{t("المتاح المتوافق بعد الحجوزات |Compatible free stock ")}{g(availableDose)}</b>{" "}
+                  {availableDose > 0 && (
                     <button
-                      onClick={() => edit({ ...r, dose: balance(picked) })}
+                      onClick={() => edit({ ...r, dose: availableDose })}
                     >
                       {t("استخدم |Use ")}
-                      {g(balance(picked))}
+                      {g(availableDose)}
                     </button>
                   )}{" "}
                   <Again {...shelfProps} b={picked} />
@@ -1826,6 +1946,7 @@ function App() {
             {link("/brew", "دليل التحضير|Brew guide")}
             {link("/shelf", "رف البن|Bean shelf")}
             {link("/journal", "دفتر التحضير|Journal")}
+            {link("/attempts", "محاولات المحصول|Coffee attempts")}
           </nav>
           <div className="row">
             <div ref={cloudSlot} />
@@ -1888,6 +2009,14 @@ function App() {
             {t("تحميل آخر نسخة|Load latest")}
           </button>
         </dialog>
+      )}
+      {labError && (
+        <aside role="alert">
+          {t(
+            "تعذر تخصيص الجرعة. راجع الرصيد والحجوزات. لم تخصم جرعة جديدة.|Dose unavailable. Check shelf reservations. No new deduction.",
+          )}
+          <button onClick={() => notice(false)}>OK</button>
+        </aside>
       )}
       {error && (
         <aside>
@@ -2050,7 +2179,7 @@ function App() {
                     !b ||
                     today() !== x.day ||
                     completed(x, b) ||
-                    balance(b) < x.r.dose
+                    !stock(bags, slots, x.r, x.r.tool + 1, x.day).some(row => row.b.uid===x.uid && row.ok)
                   )
                     return;
                   starting.current = true;
@@ -2089,9 +2218,12 @@ function App() {
                 resume={() => go(url(r))}
                 repeat={brew}
                 runCup={(s, b) => {
-                  if (ongoing || balance(b) < s.dose) return;
+                    if (ongoing) return;
                   const next = cupRecipe(s, b),
                     n = Date.now();
+                    if(!stock(bags, slots, next, next.tool+1).some(row=>row.b.uid===b.uid&&row.ok)){
+                      notice(true);return;
+                    }
                   brew(next, b.uid);
                   setSession(updateCup(s, { stamp: n }));
                   time(n);
@@ -2100,6 +2232,15 @@ function App() {
                   tick(run(zero, n));
                 }}
               />
+            ) : ["/attempts", "/dial-in", "/flight", "/house-recipes"].includes(
+                path,
+              ) ? (
+                <Attempts
+                  key={path + location.search}
+                  {...{ book, bags, t, en, go, lab, setLab, path, slots, save }}
+                  start={launchTrial}
+                  busy={ongoing || error || conflict}
+                />
             ) : path === "/compare" ? (
               <Compare
                 en={en}
@@ -2148,6 +2289,11 @@ function App() {
               />
             ) : path === "/journal" ? (
               <>
+                {link(
+                  "/attempts",
+                  "معايرة الوصفة ومحاولات المحصول|Dial in & compare attempts",
+                  "under",
+                )}
                 <Journal
                   compare={(stamp?: number, manual = false, other?: number) => {
                     if (stamp)
@@ -2342,7 +2488,11 @@ async function replaceWorkspace(state: typeof initial | null) {
     if (state)
       localStorage.setItem(
         key,
-        JSON.stringify({ ...initial, ...snapshot(state) }),
+        JSON.stringify({
+          ...initial,
+          ...snapshot(state),
+          lab: raw ? readLab(JSON.parse(raw).lab) : emptyLab,
+        }),
       );
     else localStorage.removeItem(key);
     queued = null;
