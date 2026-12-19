@@ -1,21 +1,7 @@
-.weekly > .openSupply {
-  background: var(--orange);
-  color: var(--ink);
-  margin-bottom: 14px;
-}
-@media (min-width: 1000px) {
-  .weekly > .openSupply {
-    float: inline-end;
-    margin-top: -64px;
-    position: relative;
-  }
-  .weekly > .reserve {
-    clear: both;
-  }
-}
 main > .pad:has(.supply) {
   padding-block: 26px;
 }
+.supplyTools,
 .supplyHead,
 .listDates,
 .supplyHero,
@@ -292,9 +278,11 @@ main > .pad:has(.supply) {
   }
 }
 @media (max-width: 700px) {
-  .weekly > .openSupply {
+  .supplyTools {
+    display: block;
+  }
+  .supplyTools .openReceiving {
     width: 100%;
-    margin-bottom: 10px;
   }
   main > .pad:has(.supply) {
     padding-block: 16px;

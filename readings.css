@@ -1,9 +1,3 @@
-.compareManual {
-  background: var(--green);
-  color: white;
-  display: flex;
-  margin-block: 10px;
-}
 .readMode,
 .readingLead,
 .sharedGaps,

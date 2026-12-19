@@ -1,12 +1,3 @@
-.compareLots,
-.undoLot button {
-  background: var(--green);
-  color: white;
-}
-.dayPreview .row {
-  flex-wrap: wrap;
-}
-.undoLot,
 .recipeBand,
 .swapPick,
 .swapFoot,
@@ -15,13 +6,6 @@
   align-items: center;
   gap: 14px;
   justify-content: space-between;
-}
-.undoLot {
-  background: #e4f4ed;
-  border-inline-start: 4px solid var(--green);
-  padding: 12px;
-  margin-top: 10px;
-  flex-wrap: wrap;
 }
 main > .pad:has(.lotSwitch) {
   padding-block: 24px;
@@ -298,8 +282,7 @@ main > .pad:has(.lotSwitch) {
     gap: 6px;
     font-size: 13px;
   }
-  .checkSwitch.btn,
-  .compareLots {
+  .checkSwitch.btn {
     width: 100%;
   }
   .excluded > div {

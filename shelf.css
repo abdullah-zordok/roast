@@ -1,3 +1,32 @@
+.openReceiving {
+  background: var(--green);
+  color: white;
+  display: flex;
+  margin-block: 12px;
+}
+.weekLinks {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.weekLinks .openTaste {
+  margin: 0;
+}
+.openWeek {
+  background: var(--orange);
+  color: var(--ink);
+}
+@media (max-width: 700px) {
+  .weekLinks {
+    gap: 6px;
+  }
+  .weekLinks button {
+    font-size: 14px;
+    flex: 1;
+    padding-inline: 4px;
+  }
+}
 body:has(.shelf) nav a[href="/shelf"] {
   border-bottom: 3px solid var(--orange);
 }

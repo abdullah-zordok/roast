@@ -1,17 +1,12 @@
 import { mountCloud } from "./cloud/client.ts";
 import { Scale } from "./ScaleView";
 import { cleanReadings, type Readings } from "./scale";
-import { SwitchView, type ApplySwitch } from "./SwitchView";
+import type { ApplySwitch } from "./SwitchView";
 import { readSwitch, previewSwitch, undoSwitch } from "./substitute";
-import { ReceiveView } from "./ReceiveView";
 import { type Reassignment, receiptUnits, readChanges } from "./receiving";
-import { SupplyView } from "./SupplyView";
 import { mergeLines } from "./supply";
-import { WeekView } from "./WeekView";
 import { readWeek, completed, type Slot } from "./week";
 import { today } from "./shelf";
-import "./week.css";
-import { Tasting } from "./TastingView";
 import {
   cupRecipe,
   readSession,
@@ -20,7 +15,6 @@ import {
   type Session,
 } from "./tasting";
 import "./tasting.css";
-import { Compare } from "./Compare";
 import {
   emptyLab,
   refreshRuns,
@@ -29,16 +23,6 @@ import {
   finishTrial,
   type Trial,
 } from "./calibration";
-import { useMemo } from "react";
-function Attempts(props: Parameters<typeof import("./Attempts").Attempts>[0]) {
-  const [page, loaded] = useState<typeof import("./Attempts")>();
-  const [failed, lost] = useState(false);
-  useEffect(() => {
-    import("./Attempts").then(loaded, () => lost(true));
-  }, []);
-  if (failed) return <button onClick={() => location.reload()}>{props.t("إعادة التحميل|Reload")}</button>;
-  return page ? <page.Attempts {...props}/> : <p role="status">{props.t("تحميل المحاولات…|Loading attempts…")}</p>;
-}
 import { readFavorites, type Favorite } from "./comparison";
 import "./compare.css";
 import { Shelf, Again, AddPouch } from "./ShelfView";
@@ -46,9 +30,15 @@ import { quote } from "./shop";
 import { balance, loadPouches, consume, type Pouch, type Track } from "./shelf";
 import { Merchandise, Builder, Gear } from "./ShopView";
 import { empty, readOrder, orderPrice, shippingFee } from "./shop";
-import { Journal, Schedule } from "./Journal";
 import { restore, record, isEntry, type Entry } from "./domain";
-import { useState, useEffect, useLayoutEffect, useRef } from "react";
+import {
+  useState,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  type ComponentType,
+} from "react";
 import { flushSync } from "react-dom";
 import { createRoot } from "react-dom/client";
 import {
@@ -104,6 +94,48 @@ import {
   type Recipe,
   type Line,
 } from "./domain";
+// Keep the clock and workspace in App. Only fetch a screen when it mounts.
+function onDemand<P extends { t: (label: string) => string }>(
+  load: () => Promise<ComponentType<P>>,
+) {
+  let ready: ComponentType<P> | undefined;
+  return function Screen(props: P) {
+    const [View, show] = useState(() => ready);
+    const [failed, fail] = useState(false);
+    useEffect(() => {
+      if (View) return;
+      let mounted = true;
+      load().then(
+        (page) => {
+          ready = page;
+          if (mounted) show(() => page);
+        },
+        () => { if (mounted) fail(true); },
+      );
+      return () => { mounted = false; };
+    }, [View]);
+    if (View) return <View {...props} />;
+    if (failed) return (
+      <div role="alert">
+        <p>{props.t("تعذّر تحميل الصفحة.|This page could not load.")}</p>
+        <button onClick={() => location.reload()}>
+          {props.t("إعادة التحميل|Reload")}
+        </button>
+      </div>
+    );
+    return <p role="status">{props.t("جارٍ التحميل…|Loading…")}</p>;
+  };
+}
+const Attempts = onDemand(() => import("./Attempts").then(m => m.Attempts));
+const WeekView = onDemand(() => import("./WeekView").then(m => m.WeekView));
+const SwitchView = onDemand(() => import("./SwitchView").then(m => m.SwitchView));
+const ReceiveView = onDemand(() => import("./ReceiveView").then(m => m.ReceiveView));
+const SupplyView = onDemand(() => import("./SupplyView").then(m => m.SupplyView));
+const Tasting = onDemand(() => import("./TastingView").then(m => m.Tasting));
+const Compare = onDemand(() => import("./Compare").then(m => m.Compare));
+const Journal = onDemand(() => import("./Journal").then(m => m.Journal));
+const Schedule = onDemand(() => import("./Journal").then(m => m.Schedule));
+
 const key = "roast.v1";
 let replacing = false;
 let unreadable = false;
@@ -799,7 +831,8 @@ function App() {
       </fieldset>
     );
   }
-  const quiz = (
+  const finder = path === "/" || path === "/match";
+  const quiz = finder && (
     <>
       {picks("أداة التحضير|Brewing method", methods, tool, method, true)}
       {picks("النكهة المفضلة|Favorite flavor", flavors, taste, flavor)}
@@ -833,12 +866,15 @@ function App() {
       </div>
     );
   }
-  const b = beans[slide],
-    pick = beans[rank(tool, taste, acid, body)[0].id];
-  const matchPreview = (
+  const hits = useMemo(
+    () => finder ? rank(tool, taste, acid, body) : [],
+    [finder, tool, taste, acid, body],
+  );
+  const b = beans[slide], best = hits[0];
+  const matchPreview = finder && (
     <a
       className="instant"
-      href={"/beans/" + beans.indexOf(pick)}
+      href={"/beans/" + best.id}
       onClick={(e) => {
         e.preventDefault();
         go(e.currentTarget.pathname);
@@ -846,7 +882,7 @@ function App() {
     >
       <span aria-live="polite">
         {t("ترشيحك الآن · |Your match · ")}
-        {t(pick.name)}
+        {t(beans[best.id].name)}
       </span>
       {arrow}
     </a>
@@ -863,7 +899,7 @@ function App() {
       flushSync(() => choose(index));
     });
   }
-  const home = (
+  const home = path === "/" && (
     <>
       <section className="hero">
         <div className="wrap split">
@@ -1010,7 +1046,7 @@ function App() {
       </section>
     </>
   );
-  const list = beans
+  const list = path === "/beans" && beans
     .map((_, i) => i)
     .filter((i) => {
       const [f, o, h, m, stock] = filters,
@@ -1023,7 +1059,7 @@ function App() {
         (!stock || available(i, 250))
       );
     });
-  const library = (
+  const library = list && (
     <>
       <h1>{t("المحاصيل|Coffee library")}</h1>
       <div className="row filters">
@@ -1076,9 +1112,7 @@ function App() {
       )}
     </>
   );
-  const hits = rank(tool, taste, acid, body),
-    best = hits[0];
-  const match = (
+  const match = path === "/match" && (
     <>
       <h1>{t("اختر قهوتك|Find your coffee")}</h1>
       {matchPreview}
@@ -1272,7 +1306,7 @@ function App() {
     ],
   ][r.tool];
   const target = p.steps[current].target;
-  const panel = (
+  const panel = path === "/brew" && (
     <div className="timer">
       <div className="timeHead">
           <div className="timerRecipe">
@@ -1471,7 +1505,7 @@ function App() {
       </div>
     </div>
   );
-  const calculator = (
+  const calculator = path === "/brew" && (
     <>
       <h1>{t("دليل التحضير|Brew guide")}</h1>
       <div className="row">

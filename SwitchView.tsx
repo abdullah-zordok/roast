@@ -5,6 +5,7 @@ import { balance, today } from "./shelf";
 import type { SupplyInput } from "./supply";
 import { replacements, previewSwitch } from "./substitute";
 import type { Reassignment } from "./receiving";
+import "./week.css";
 import "./switch.css";
 export type ApplySwitch = (
   record: Reassignment,

@@ -19,6 +19,7 @@ import { allowed, maxDose, replaceDays, shift, type Slot } from "./week";
 import { ArrowRight, ArrowLeft } from "lucide-react";
 import { Bag } from "./Art";
 import { windowRows, type Active } from "./receiving";
+import "./week.css";
 type Props = {
   inputData: SupplyInput;
   lotChange: Reassignment | null;

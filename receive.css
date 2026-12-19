@@ -1,10 +1,3 @@
-.openReceiving {
-  background: var(--green);
-  color: white;
-  display: flex;
-  margin-block: 12px;
-}
-.supplyTools,
 .receiveHeading,
 .receiveNav,
 .impact,
@@ -227,12 +220,6 @@ main > .pad:has(.receive) {
   }
 }
 @media (max-width: 700px) {
-  .supplyTools {
-    display: block;
-  }
-  .supplyTools .openReceiving {
-    width: 100%;
-  }
   main > .pad:has(.receive) {
     padding-block: 16px;
   }
@@ -402,11 +389,6 @@ main > .pad:has(.receive) {
     text-decoration: underline;
     background: #f0f5f3;
   }
-}
-.rescueWeek {
-  background: var(--green);
-  color: white;
-  margin-bottom: 12px;
 }
 .strategy,
 .trade,
