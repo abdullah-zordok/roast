@@ -1,5 +1,6 @@
 import test from "node:test";
 import "./batches.mjs";
+import "./experiment.mjs";
 import assert from "node:assert/strict";
 import {
   base,

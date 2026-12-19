@@ -86,6 +86,7 @@ export function Attempts(props: Props) {
       <div className="row">
         {link("/journal", "دفتر التحضير|Brew journal")}
         {link("/flight", "تذوّق كوبين|Blind tasting")}
+        {link("/brew-notes/experiment", "تجربة وصفة A/B|A/B recipe experiment")}
         {link("/house-recipes", "وصفات البيت|House recipes")}
         {dialMode && link("/attempts", "المحاولات|Attempts")}
       </div>

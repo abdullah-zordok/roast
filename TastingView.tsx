@@ -1,4 +1,5 @@
 import { useId } from "react";
+import "./tasting.css";
 import { beans, flavors, methods, type Recipe } from "./domain";
 import { type Pouch, balance } from "./shelf";
 import {
@@ -136,6 +137,9 @@ export function Tasting({
       <div>
         <small>ROAST / CUPPING</small>
         <h1>{t("جلسة التذوّق|Tasting session")}</h1>
+        <button className="under" onClick={() => go("/brew-notes/experiment")}>
+          {t("تجربة وصفة A/B|A/B recipe experiment")}
+        </button>
       </div>
       <div className="flightProgress" role="status">
         {t("تقييم الأكواب|Cups rated")} <bdi>{count} / 3</bdi>

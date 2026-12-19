@@ -199,6 +199,13 @@ header nav a:focus-visible {
 .hand .timer:has(.scalePanel) .timerCue + button { margin-top: 12px; }
 @media (max-width: 600px) {
   .timer .timerCue { padding: 10px; gap: 6px; }
+  .pad:has(.brewTools) > h1 { font-size: 28px; }
+  .pad:has(.brewTools) .brew { margin-top: 4px; }
+  .brew .settings > .row label { margin-bottom: 0; }
+  .pad .brew .settings > h3:has(output) { margin-block: 5px 8px; }
+  .brew > .timer .dial { width: min(42%, 122px); }
+  .brew > .timer .timerCue { padding-block: 7px; margin-block: 8px; }
+  .brew > .timer .actions button { min-height: 50px; }
   .pad .linkBag:not(:has([aria-live])) {
     display: grid;
     grid-template-columns: 1fr auto;

@@ -1,5 +1,4 @@
 import { mountCloud } from "./cloud/client.ts";
-import { Scale } from "./ScaleView";
 import { cleanReadings, type Readings } from "./scale";
 import type { ApplySwitch } from "./SwitchView";
 import { readSwitch, previewSwitch, undoSwitch } from "./substitute";
@@ -14,7 +13,6 @@ import {
   updateCup,
   type Session,
 } from "./tasting";
-import "./tasting.css";
 import {
   emptyLab,
   refreshRuns,
@@ -38,7 +36,7 @@ import {
   type ComponentType,
 } from "react";
 import { flushSync } from "react-dom";
-import { createRoot } from "react-dom/client";
+import { createRoot, hydrateRoot } from "react-dom/client";
 import {
   ArrowLeft,
   ArrowRight,
@@ -123,6 +121,9 @@ function onDemand<P extends { t: (label: string) => string }>(
     return <p role="status">{props.t("جارٍ التحميل…|Loading…")}</p>;
   };
 }
+const loadScale = () => import("./ScaleView").then(m => m.Scale);
+const Scale = onDemand(loadScale);
+const ExperimentView = onDemand(() => import("./ExperimentView").then(m => m.ExperimentView));
 const BrewBatches = onDemand(() => import("./BrewBatches").then(m => m.BrewBatches));
 const Shelf = onDemand(() => import("./ShelfView").then(m => m.Shelf));
 const Again = onDemand(() => import("./ShelfView").then(m => m.Again));
@@ -144,12 +145,13 @@ const Schedule = onDemand(() => import("./Journal").then(m => m.Schedule));
 
 const key = "roast.v1";
 const batchKey = "roast.batches.v1";
+const experimentKey = "roast.experiment.v1";
 let replacing = false;
 let unreadable = false;
 let previous: string | null = null;
 let queued: string | null = null;
 const pendingKey = key + ".pending";
-window.addEventListener("pagehide", () => {
+if (typeof window !== "undefined") window.addEventListener("pagehide", () => {
   if (!replacing && queued !== null && !unreadable)
     try {
       sessionStorage.setItem(pendingKey, JSON.stringify({ previous, queued }));
@@ -248,7 +250,7 @@ function read() {
   } catch {}
   return initial;
 }
-const saved = read();
+const saved = typeof window === "undefined" ? initial : read();
 function clean({ id, dose, tool, ratio, schedule }: Recipe) {
   return { id, dose, tool, ratio, ...(schedule ? { schedule } : {}) };
 }
@@ -269,7 +271,10 @@ function parse() {
   ) as Recipe;
   return valid(r) ? clean(r) : null;
 }
-function App() {
+export function App() {
+  useEffect(() => {
+    document.getElementById("root")?.dispatchEvent(new Event("roast-ready"));
+  }, []);
   const [lab, setLab] = useState(saved.lab);
   const [labError, notice] = useState(false);
   const [lotChange, recordChange] = useState(saved.lotChange);
@@ -303,7 +308,7 @@ function App() {
     [lastBox, receive] = useState(saved.lastBox);
   const [order, set] = useState(saved.order),
     [lastOrder, finish] = useState(saved.lastOrder);
-  const [path, setPath] = useState(location.pathname),
+  const [path, setPath] = useState(typeof window === "undefined" ? "/" : location.pathname),
     [en, language] = useState(saved.en),
     [lines, cart] = useState(saved.lines),
     [receipt, issue] = useState(saved.receipt);
@@ -688,6 +693,7 @@ function App() {
     }
   }, [done, playing, stamp, r, p.end, retry]);
   useEffect(() => {
+    if (path === "/brew") void loadScale().catch(() => {});
     if (path !== "/brew") {
       focusMode(false);
       customize(false);
@@ -927,13 +933,18 @@ function App() {
             </div>
             <div className="row">
               {link("/beans/" + slide, "اكتشف المحصول|Explore coffee", "btn")}
-              <button
+              <a
                 className="quickBrew"
-                onClick={() => brew(defaultRecipe(slide, 0))}
+                href={url(defaultRecipe(slide, 0))}
+                onClick={(event) => {
+                  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+                  event.preventDefault();
+                  brew(defaultRecipe(slide, 0));
+                }}
               >
                 <Timer size={19} />
                 {t("حضّرها|Brew it")}
-              </button>
+              </a>
             </div>
             <div className="homeLinks">
               {link(
@@ -1515,8 +1526,9 @@ function App() {
   const calculator = path === "/brew" && (
     <>
       <h1>{t("دليل التحضير|Brew guide")}</h1>
-      <div className="row">
+      <div className="row brewTools">
         {link("/brew-batches", "دفعات الضيافة|Brew for guests", "under")}
+        {link("/brew-notes/experiment", "تجربة A/B|A/B experiment", "under")}
         {link("/beans/" + r.id, t(beans[r.id].name), "under")}
         {link("/journal", "دفتر التحضير|Journal", "under")}
         {link("/compare", "قارن الوصفات|Compare recipes", "under")}
@@ -1993,7 +2005,7 @@ function App() {
             {link("/attempts", "محاولات المحصول|Coffee attempts")}
           </nav>
           <div className="row">
-            <div ref={cloudSlot} />
+            <div className="cloudSlot" ref={cloudSlot} />
             <button className="lang" aria-label={en ? "عربي" : "English"} onClick={() => language(!en)}>
               <Globe size={18} />
               {en ? "عربي" : "EN"}
@@ -2276,6 +2288,13 @@ function App() {
                   tick(run(zero, n));
                 }}
               />
+            ) : path === "/brew-notes/experiment" ? (
+              <ExperimentView
+                {...{ t, g, num, go, favorites, session, bags, book }}
+                houses={lab.houses}
+                recipe={r}
+                storageKey={experimentKey}
+              />
             ) : ["/attempts", "/dial-in", "/flight", "/house-recipes"].includes(
                 path,
               ) ? (
@@ -2407,6 +2426,7 @@ function App() {
                   }
                   queued = null;
                   localStorage.removeItem(batchKey);
+                  localStorage.removeItem(experimentKey);
                   localStorage.removeItem(key);
                   location.assign("/");
                 }).catch(() => fail(true));
@@ -2440,7 +2460,12 @@ function App() {
     </>
   );
 }
-createRoot(document.getElementById("root")!).render(<App />);
+if (typeof document !== "undefined") {
+  const root = document.getElementById("root")!;
+  if (root.hasAttribute("data-home") && !previous && saved === initial)
+    hydrateRoot(root, <App />);
+  else createRoot(root).render(<App />);
+}
 
 // Only durable ROAST data is eligible for explicit saves. A running clock,
 // its partial measurements and local undo/navigation state never leave this tab.
@@ -2550,6 +2575,7 @@ async function replaceWorkspace(state: typeof initial | null) {
       );
     else {
       localStorage.removeItem(batchKey);
+      localStorage.removeItem(experimentKey);
       localStorage.removeItem(key);
     }
     queued = null;
@@ -2557,7 +2583,7 @@ async function replaceWorkspace(state: typeof initial | null) {
     history.replaceState(null, "", location.pathname);
   });
 }
-mountCloud({
+if (typeof document !== "undefined") mountCloud({
   capture: async () => {
     await serializeWrite(() => {});
     const raw = localStorage.getItem(key);

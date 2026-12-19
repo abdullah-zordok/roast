@@ -13,9 +13,10 @@
         تعذّر التحميل، أعد المحاولة / Retry
       </button>
     </div>
+    <!-- guest-home -->
     <script>
       setTimeout(() => {
-        const retry = document.querySelector("#root>button[hidden]");
+        const retry = document.querySelector("#root>button[hidden],#home-retry");
         if (retry) retry.hidden = false;
       }, 5000);
     </script>

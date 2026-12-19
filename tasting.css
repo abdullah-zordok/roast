@@ -1,11 +1,3 @@
-.openTaste {
-  background: var(--green);
-  color: white;
-  margin-bottom: 16px;
-}
-.receiptTaste {
-  display: flex;
-}
 main > .pad:has(.cupping) {
   padding-block: 32px;
 }

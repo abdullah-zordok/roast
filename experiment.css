@@ -1,0 +1,309 @@
+.experiment {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.experiment :is(h1, h2, h3, dl, dd, p) {
+  margin: 0;
+}
+.expHead,
+.expCoffee,
+.expFoot,
+.expResult,
+.expAlert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.expHead h1 {
+  font-size: clamp(32px, 4.1vw, 58px);
+}
+.expHead h1:focus {
+  outline: none;
+}
+.expHead h1 bdi {
+  font-family: "Barlow Condensed", sans-serif;
+  letter-spacing: 0;
+}
+.expSteps,
+.expAxes,
+.expScores,
+.expPair,
+.expSetup {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.expSteps {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+}
+.expSteps li {
+  border-bottom: 4px solid #dbe1de;
+  padding-block: 7px;
+  font-weight: 800;
+  color: #43544d;
+}
+.expSteps li[aria-current] {
+  border-color: var(--orange);
+  color: var(--ink);
+}
+.expSetup,
+.expPair {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+.expSetup {
+  margin-bottom: 22px;
+  align-items: start;
+}
+.expSetup label {
+  display: block;
+}
+.expSetup select {
+  text-overflow: ellipsis;
+  padding-inline: 12px;
+}
+.expAxes {
+  margin-bottom: 10px;
+}
+.expAxes button,
+.expScores button,
+.expNotes button {
+  padding: 6px;
+}
+.expSetup p,
+.expFoot p {
+  color: #44544e;
+  font-size: 15px;
+}
+.expCoffee {
+  margin-block: 12px;
+  font-size: 15px;
+}
+.expCoffee strong {
+  font-size: 20px;
+  font-weight: 900;
+}
+.expPair article {
+  border: 2px solid;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.expPair h3 {
+  background: var(--ink);
+  color: white;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 21px;
+  padding: 12px 20px;
+}
+.expPair h3 bdi {
+  font:
+    800 30px/1 "Barlow Condensed",
+    sans-serif;
+}
+.expPair article + article h3 {
+  background: var(--orange);
+  color: var(--ink);
+}
+.expPair dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 18px 12px;
+  gap: 6px;
+}
+.expPair dl div {
+  text-align: center;
+  padding-block: 8px;
+  border-radius: 6px;
+}
+.expPair dd {
+  font-size: clamp(18px, 1.6vw, 24px);
+  font-weight: 850;
+}
+.expChanged {
+  background: #e7f4ef;
+  color: var(--green);
+  font-weight: 800;
+}
+.expScores {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin: 0 18px 12px;
+}
+.expScores button {
+  font-size: 20px;
+}
+.expNotes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0 18px 18px;
+}
+.expNotes button {
+  flex: auto;
+  font-size: 15px;
+  min-height: 44px;
+  border-radius: 24px;
+}
+.expFoot {
+  margin-top: 20px;
+}
+.expFoot p {
+  flex: 1 1 300px;
+}
+.expBody .expFoot button {
+  flex: none;
+  flex-direction: row;
+  padding: 9px 17px;
+}
+.expResult {
+  background: var(--green);
+  color: white;
+  padding: 20px 26px;
+  border-radius: 8px;
+  margin-bottom: 24px;
+}
+.expResult h2 {
+  font-size: clamp(24px, 2.2vw, 32px);
+}
+.expResult bdi {
+  font-weight: 850;
+}
+.expScore {
+  border-top: 1px dashed #89938f;
+  padding: 12px 18px;
+}
+.expScore strong {
+  font-size: 20px;
+}
+.expAlert {
+  border-inline-start: 5px solid var(--orange);
+  padding: 15px;
+  margin-block: 12px;
+  background: #eef2f0;
+}
+@media (max-width: 990px) {
+  .expPair {
+    gap: 14px;
+  }
+  .expPair dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .expAxes,
+  .expScores {
+    gap: 6px;
+  }
+  .expAxes button {
+    font-size: 14px;
+  }
+  .expFoot {
+    align-items: stretch;
+  }
+}
+@media (max-width: 700px) {
+  .expHead {
+    gap: 4px;
+  }
+  .expHead h1 {
+    font-size: clamp(24px, 6.6vw, 32px);
+  }
+  .expHead button.under {
+    font-size: 14px;
+  }
+  .expSteps {
+    margin: 8px 0 14px;
+    gap: 6px;
+    font-size: 14px;
+  }
+  .expSteps li {
+    padding-block: 5px;
+  }
+  .expSetup {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+  .expSetup label {
+    margin-bottom: 4px;
+  }
+  .expAxes {
+    margin-bottom: 4px;
+  }
+  .expCoffee {
+    gap: 0;
+    font-size: 14px;
+  }
+  .expCoffee strong {
+    font-size: 17px;
+  }
+  .expPair {
+    gap: 8px;
+  }
+  .expPair h3 {
+    font-size: 16px;
+    padding: 9px;
+    gap: 6px;
+  }
+  .expPair h3 bdi {
+    font-size: 23px;
+  }
+  .expPair h3 svg {
+    width: 20px;
+  }
+  .expPair dl {
+    padding: 6px;
+    gap: 2px;
+    font-size: 14px;
+  }
+  .expPair dl div {
+    padding: 3px 0;
+  }
+  .expPair dd {
+    font-size: 16px;
+  }
+  .expPair:has(.expScores) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .expPair:has(.expScores) dl {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .expScores,
+  .expNotes {
+    margin: 4px 8px 9px;
+  }
+  .expNotes button {
+    font-size: 14px;
+  }
+  .expResult {
+    padding: 14px;
+    margin-bottom: 14px;
+  }
+  .expScore {
+    padding: 9px;
+    font-size: 14px;
+  }
+  .expScore strong {
+    font-size: 16px;
+  }
+  .expFoot {
+    margin-top: 12px;
+    gap: 10px;
+  }
+  .expFoot .row {
+    width: 100%;
+    gap: 6px;
+  }
+  .expBody .expFoot button {
+    flex: auto;
+    padding-inline: 8px;
+  }
+  .expFoot p,
+  .expSetup p {
+    font-size: 14px;
+  }
+}
