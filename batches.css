@@ -1,0 +1,252 @@
+.batchPage {
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.batchPage :is(h1, h2, p, dl, dd) {
+  margin: 0;
+}
+.batchHead,
+.batchProgress,
+.batchWarning {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.batchHead {
+  margin-bottom: 24px;
+}
+.batchPage h1 {
+  font-size: clamp(30px, 4.5vw, 62px);
+}
+.batchPage h2 {
+  font-size: clamp(21px, 2.2vw, 30px);
+}
+.batchWarning {
+  padding: 16px;
+  border-inline-start: 5px solid var(--orange);
+  margin-block: 16px;
+  background: #f2f3f3;
+}
+.batchGrid,
+.batchList li {
+  display: grid;
+  align-items: center;
+  gap: 16px;
+}
+.batchGrid {
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: clamp(22px, 4vw, 60px);
+}
+.batchGrid > * {
+  min-width: 0;
+}
+.batchControls {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+.batchControls legend {
+  font-size: 19px;
+  padding: 0;
+}
+.batchControls select {
+  text-overflow: ellipsis;
+  padding-inline: 10px;
+  border-radius: 6px;
+}
+.batchRecipe,
+.batchStock {
+  display: grid;
+  gap: 3px;
+}
+.batchRecipe {
+  border-inline-start: 4px solid var(--orange);
+  margin: 18px 0;
+  padding-inline-start: 14px;
+}
+.batchRecipe strong {
+  font-weight: 900;
+  font-size: 18px;
+}
+.batchFields,
+.batchTicket dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.batchPage p {
+  color: #44504b;
+  font-size: 15px;
+  margin-top: 12px;
+}
+.batchTicket {
+  padding: clamp(20px, 2.1vw, 32px);
+  background: var(--ink);
+  color: white;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: inset 0 5px var(--orange);
+}
+.batchTicket h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.batchTicket svg {
+  color: var(--orange);
+  flex: none;
+}
+.batchTicket dl {
+  margin-top: 18px;
+}
+.batchTicket dt,
+.batchTicket p {
+  color: #dadbd8;
+}
+.batchTicket dd {
+  font-size: clamp(24px, 2.25vw, 33px);
+  font-weight: 900;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+.batchStock {
+  border-top: 1px dashed #83837f;
+  margin-top: 18px;
+  padding-top: 16px;
+}
+.batchStock .under {
+  color: white;
+  justify-self: start;
+}
+.batchStock .under:focus-visible {
+  outline-color: var(--orange);
+}
+.batchProgress {
+  margin-top: 32px;
+}
+.batchPage progress {
+  display: block;
+  width: 100%;
+  accent-color: var(--green);
+  height: 12px;
+  margin-top: 10px;
+}
+.batchList {
+  padding: 0;
+  list-style: none;
+}
+.batchList li {
+  grid-template-columns: 1fr 1.5fr minmax(146px, auto) minmax(150px, auto);
+  border-top: 1px solid #b1b8b5;
+  padding: 16px 0;
+}
+.batchCount {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+}
+.batchCount strong {
+  font-size: 19px;
+  font-weight: 900;
+}
+.batchAmounts {
+  font-weight: 750;
+}
+.batchAmounts span + span::before {
+  content: " · ";
+}
+.batchMark {
+  background: var(--orange);
+}
+.isServed .batchMark {
+  background: var(--green);
+  color: white;
+}
+.isServed .batchCount {
+  color: var(--green);
+}
+.batchMark:hover {
+  box-shadow: inset 0 0 0 2px var(--ink);
+}
+@media (max-width: 980px) {
+  .batchGrid {
+    grid-template-columns: 1fr;
+  }
+  .batchTicket dd {
+    font-size: 30px;
+  }
+  .batchList li {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .batchList button {
+    padding-inline: 7px;
+  }
+}
+@media (max-width: 550px) {
+  .batchHead {
+    margin-bottom: 14px;
+  }
+  .batchHead .under {
+    font-size: 14px;
+  }
+  .batchPage h1 {
+    font-size: clamp(24px, 6.7vw, 32px);
+  }
+  .batchFields,
+  .batchTicket dl {
+    gap: 6px;
+  }
+  .batchFields label {
+    font-size: 15px;
+  }
+  .batchRecipe {
+    margin-block: 12px;
+  }
+  .batchTicket {
+    padding: 18px 14px 14px;
+  }
+  .batchTicket dl {
+    margin-top: 10px;
+    grid-template-columns: 1fr 1.18fr 1fr;
+  }
+  .batchTicket dt {
+    font-size: 14px;
+  }
+  .batchTicket dd {
+    font-size: clamp(18px, 5.4vw, 27px);
+  }
+  .batchStock {
+    margin-top: 10px;
+    padding-top: 10px;
+    font-size: 15px;
+  }
+  .batchProgress {
+    margin-top: 22px;
+  }
+  .batchPage p {
+    font-size: 14px;
+    margin-top: 8px;
+  }
+  .batchCount {
+    display: grid;
+    gap: 0;
+  }
+  .batchList button {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .batchAmounts {
+    display: grid;
+    text-align: end;
+  }
+  .batchAmounts span + span::before {
+    content: none;
+  }
+}

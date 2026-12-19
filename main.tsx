@@ -25,10 +25,8 @@ import {
 } from "./calibration";
 import { readFavorites, type Favorite } from "./comparison";
 import "./compare.css";
-import { Shelf, Again, AddPouch } from "./ShelfView";
 import { quote } from "./shop";
 import { balance, loadPouches, consume, type Pouch, type Track } from "./shelf";
-import { Merchandise, Builder, Gear } from "./ShopView";
 import { empty, readOrder, orderPrice, shippingFee } from "./shop";
 import { restore, record, isEntry, type Entry } from "./domain";
 import {
@@ -68,7 +66,6 @@ import "./shelf.css";
 import "./box.css";
 import "./typography.css";
 import "./collections.css";
-import { BoxLine, BoxView } from "./BoxView";
 import { readBox, stockBox, samples, totals, type Trio } from "./box";
 import { defaultRecipe } from "./shelf";
 import { Bag, Seed, Tool } from "./Art";
@@ -126,6 +123,15 @@ function onDemand<P extends { t: (label: string) => string }>(
     return <p role="status">{props.t("جارٍ التحميل…|Loading…")}</p>;
   };
 }
+const BrewBatches = onDemand(() => import("./BrewBatches").then(m => m.BrewBatches));
+const Shelf = onDemand(() => import("./ShelfView").then(m => m.Shelf));
+const Again = onDemand(() => import("./ShelfView").then(m => m.Again));
+const AddPouch = onDemand(() => import("./ShelfView").then(m => m.AddPouch));
+const Merchandise = onDemand(() => import("./ShopView").then(m => m.Merchandise));
+const Builder = onDemand(() => import("./ShopView").then(m => m.Builder));
+const Gear = onDemand(() => import("./ShopView").then(m => m.Gear));
+const BoxLine = onDemand(() => import("./BoxView").then(m => m.BoxLine));
+const BoxView = onDemand(() => import("./BoxView").then(m => m.BoxView));
 const Attempts = onDemand(() => import("./Attempts").then(m => m.Attempts));
 const WeekView = onDemand(() => import("./WeekView").then(m => m.WeekView));
 const SwitchView = onDemand(() => import("./SwitchView").then(m => m.SwitchView));
@@ -137,6 +143,7 @@ const Journal = onDemand(() => import("./Journal").then(m => m.Journal));
 const Schedule = onDemand(() => import("./Journal").then(m => m.Schedule));
 
 const key = "roast.v1";
+const batchKey = "roast.batches.v1";
 let replacing = false;
 let unreadable = false;
 let previous: string | null = null;
@@ -1509,6 +1516,7 @@ function App() {
     <>
       <h1>{t("دليل التحضير|Brew guide")}</h1>
       <div className="row">
+        {link("/brew-batches", "دفعات الضيافة|Brew for guests", "under")}
         {link("/beans/" + r.id, t(beans[r.id].name), "under")}
         {link("/journal", "دفتر التحضير|Journal", "under")}
         {link("/compare", "قارن الوصفات|Compare recipes", "under")}
@@ -1846,13 +1854,15 @@ function App() {
                 </button>
               )}
               {complete && <AddPouch {...shelfProps} items={receiptItems()} />}
-              <Merchandise
-                {...shopProps}
-                order={goods}
-                editing={editing}
-                complete={complete}
-                brew={brew}
-              />
+              {(goods.kit || goods.loose.length > 0) && (
+                <Merchandise
+                  {...shopProps}
+                  order={goods}
+                  editing={editing}
+                  complete={complete}
+                  brew={brew}
+                />
+              )}
               {items.map((l, i) => (
                 <article
                   key={[l.id, l.weight, l.grind].join("-")}
@@ -2348,7 +2358,10 @@ function App() {
                   t={t}
                   repeat={brew}
                 />
-                {link("/brew", "دليل التحضير|Brew guide", "under")}
+                <div className="row">
+                  {link("/brew", "دليل التحضير|Brew guide", "under")}
+                  {link("/brew-batches", "دفعات الضيافة|Brew for guests", "under")}
+                </div>
               </>
             ) : path === "/match" ? (
               match
@@ -2356,6 +2369,12 @@ function App() {
               library
             ) : id ? (
               detail(+id[2], id[1] === "origins")
+            ) : path === "/brew-batches" ? (
+              <BrewBatches
+                t={t} num={num} g={g} current={r} favorites={favorites}
+                houses={lab.houses} input={weekInput} ongoing={ongoing}
+                brew={brew} go={go} storageKey={batchKey}
+              />
             ) : path === "/brew" ? (
               calculator
             ) : ["/cart", "/checkout", "/receipt"].includes(path) ? (
@@ -2387,6 +2406,7 @@ function App() {
                     return;
                   }
                   queued = null;
+                  localStorage.removeItem(batchKey);
                   localStorage.removeItem(key);
                   location.assign("/");
                 }).catch(() => fail(true));
@@ -2528,7 +2548,10 @@ async function replaceWorkspace(state: typeof initial | null) {
           lab: raw ? readLab(JSON.parse(raw).lab) : emptyLab,
         }),
       );
-    else localStorage.removeItem(key);
+    else {
+      localStorage.removeItem(batchKey);
+      localStorage.removeItem(key);
+    }
     queued = null;
     replacing = true;
     history.replaceState(null, "", location.pathname);
