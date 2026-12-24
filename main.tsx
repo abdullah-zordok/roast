@@ -493,11 +493,20 @@ export function App() {
   };
   const picked = bags.find((b) => b.uid === selected && b.recipe.id === r.id);
   const localDay = today();
-  const availableDose = useMemo(() => {
-    if (!picked) return 0;
-    const row = stock(bags, slots, r, r.tool + 1, stamp).find(x => x.b.uid === picked.uid);
-    return row?.compatible ? row.grams : 0;
-  }, [bags, slots, r, stamp, picked, localDay]);
+  const pickedStock = useMemo(
+    () => picked && stock(bags, slots, r, r.tool + 1, stamp).find(x => x.b.uid === picked.uid),
+    [bags, slots, r, stamp, picked, localDay],
+  );
+  const availableDose = pickedStock?.compatible ? pickedStock.grams : 0;
+  // Why the bag shows coffee that this brew cannot use.
+  const heldBack = !picked
+    ? ""
+    : pickedStock && !pickedStock.compatible
+      ? t("طحنة الكيس لا تناسب هذه الأداة|This grind does not suit the method")
+      : balance(picked) > availableDose
+        ? t("محجوز لجدول الأسبوع |Reserved for your week plan ") +
+          g(balance(picked) - availableDose)
+        : "";
   const short = !!picked && availableDose < r.dose;
   const shelfProps = {
     bags,
@@ -1739,6 +1748,7 @@ export function App() {
               ) : short ? (
                 <>
                   <b>{t("المتاح المتوافق بعد الحجوزات |Compatible free stock ")}{g(availableDose)}</b>{" "}
+                  {heldBack && <span className="heldBack">{heldBack} </span>}
                   {availableDose > 0 && (
                     <button
                       onClick={() => edit({ ...r, dose: availableDose })}

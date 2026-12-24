@@ -193,6 +193,11 @@ export async function testWeek(browser, base, errors) {
       if (width === 1440 && lang === "en") {
         await hit(".weekHead button");
         await hit(".startBag");
+        // The whole bag is reserved for the week, and the page says so.
+        await el(".heldBack").waitFor();
+        assert.match(await el(".heldBack").innerText(), /Reserved for your week plan 55/);
+        assert.ok(await el(".actions .orange").isDisabled());
+        await el(".pickBag").selectOption("b1");
         await hit(".actions .orange");
         await p.waitForFunction(
           () =>
@@ -210,8 +215,9 @@ export async function testWeek(browser, base, errors) {
           () => JSON.parse(localStorage.getItem("roast.v1")).book.length === 2,
         );
         await hit(".backWeek");
-        await el(".resolve").waitFor();
+        // An extra brew never takes a planned day or its coffee.
         await el(".present.planned").waitFor();
+        assert.equal(await p.locator(".resolve").count(), 0);
         assert.equal(await p.locator(".day.done").count(), 0);
         const tomorrow = (await data()).slots.map((x) => x.day).sort()[1];
         await p.clock.setFixedTime(new Date(tomorrow + "T00:00:01+03:00"));

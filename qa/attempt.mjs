@@ -87,8 +87,12 @@ try {
       console.log(await p.locator("main").innerText());
     } else {
       await hit(".rescueWeek");
-      const count = async (n) =>
-        assert.equal(await p.locator(".impactDay.proposed").count(), n);
+      // The plan is computed after the press, so wait for it.
+      const count = (n) =>
+        p.waitForFunction(
+          (n) => document.querySelectorAll(".impactDay.proposed").length === n,
+          n,
+        );
       await count(1);
       async function contrast() {
         const ratio = await el(".pinDay").evaluate((e) => {
