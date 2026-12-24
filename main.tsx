@@ -48,11 +48,15 @@ import {
   Play,
   Pause,
   Globe,
+  Bell,
   Check,
+  ChevronDown,
   Link2,
   Minus,
   Plus,
   Menu,
+  Sun,
+  Vibrate,
   X,
 } from "lucide-react";
 import "@fontsource-variable/cairo";
@@ -64,10 +68,17 @@ import "./shelf.css";
 import "./box.css";
 import "./typography.css";
 import "./collections.css";
+import "./front.css";
 import { readBox, stockBox, samples, totals, type Trio } from "./box";
 import { defaultRecipe } from "./shelf";
 import { Bag, Seed, Tool } from "./Art";
 import { count } from "./digits";
+import { labs } from "./routes";
+import { Dripper } from "./Dripper";
+import { RateNow } from "./RateNow";
+import { CheckoutForm, checkoutId } from "./CheckoutForm";
+import { cities, deliveries, nobody } from "./checkout";
+import { alertsKey, useBrewAids } from "./useBrewAids";
 import {
   beans,
   methods,
@@ -82,6 +93,7 @@ import {
   rank,
   price,
   add,
+  quickAdd,
   plan,
   elapsed,
   run,
@@ -394,6 +406,12 @@ export function App() {
     }
   }, [en]);
 
+  const [labsOpen, showLabs] = useState(false),
+    labsButton = useRef<HTMLButtonElement>(null);
+  // Checkout details are for this page view only. They are deliberately kept
+  // out of localStorage and the cloud snapshot.
+  const [contact, setContact] = useState(nobody);
+  const [added, announce] = useState(-1);
   const [menu, toggle] = useState(false),
     [error, fail] = useState(false),
     [share, copy] = useState(""),
@@ -544,6 +562,13 @@ export function App() {
   const readings = scale && scale.stamp === stamp ? scale.values : {};
   const completedEntry = done && book.find((e) => e.stamp === finishedId);
   const current = p.steps.filter((s) => s.at <= seconds).length - 1;
+  useEffect(() => {
+    if (finishedId)
+      document
+        .querySelector(".rateNow")
+        ?.scrollIntoView({ block: "nearest" });
+  }, [finishedId]);
+  const aids = useBrewAids(playing, { stamp, step: current, done });
   const format = (s: number) =>
     [Math.floor(s / 60), s % 60]
       .map((x) => String(x).padStart(2, "0"))
@@ -717,6 +742,8 @@ export function App() {
     history.pushState(null, "", to);
     setPath(location.pathname);
     toggle(false);
+    showLabs(false);
+    announce(-1);
     copy("");
     warn(false);
     input(String(r.dose));
@@ -749,6 +776,8 @@ export function App() {
     const back = () => {
       setPath(location.pathname);
       toggle(false);
+      showLabs(false);
+      announce(-1);
       copy("");
       warn(false);
       if (location.pathname === "/brew") {
@@ -782,6 +811,20 @@ export function App() {
       document.querySelector<HTMLButtonElement>(".custom")?.focus(),
     );
   }
+  // On phones the running timer moves above the recipe, so bring it into view.
+  function showTimer() {
+    requestAnimationFrame(() => {
+      const card = document.querySelector(".brew > .timer"),
+        actions = card?.querySelector(".actions");
+      if (
+        card &&
+        actions &&
+        (card.getBoundingClientRect().top < 0 ||
+          actions.getBoundingClientRect().bottom > innerHeight)
+      )
+        card.scrollIntoView({ block: "start" });
+    });
+  }
   function closeHand() {
     focusMode(false);
     requestAnimationFrame(() =>
@@ -806,6 +849,23 @@ export function App() {
       </a>
     );
   }
+  const navLink = (to: string, title: string) => (
+    <a
+      href={to}
+      aria-current={
+        path === to || (to !== "/brew" && path.startsWith(to + "/"))
+          ? "page"
+          : undefined
+      }
+      onClick={(e) => {
+        if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+        e.preventDefault();
+        go(to);
+      }}
+    >
+      {t(title)}
+    </a>
+  );
   const logo = (
     <a
       className="logo"
@@ -989,6 +1049,65 @@ export function App() {
               </button>
             </div>
           </div>
+        </div>
+      </section>
+      <section className="wrap shopFront" aria-labelledby="shop-title">
+        <div className="shopHead">
+          <h2 id="shop-title">{t("تسوّق المحاصيل|Shop coffees")}</h2>
+          <p>
+            {t("كيس |")}
+            {g(250)}
+            {t(" حبوب كاملة. الأوزان والطحنات الأخرى في صفحة كل محصول.| whole-bean bags. Other sizes and grinds are on each coffee’s page.")}
+          </p>
+          {link("/beans", "كل المحاصيل|All coffees", "under")}
+        </div>
+        <div className="shopGrid">
+          {beans.map((x, i) => {
+            if (!available(i, 250)) return null;
+            const inCart = lines
+              .filter((l) => l.id === i)
+              .reduce((n, l) => n + l.qty, 0);
+            return (
+              <article key={i}>
+                <a
+                  href={"/beans/" + i}
+                  onClick={(e) => {
+                    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+                    e.preventDefault();
+                    go("/beans/" + i);
+                  }}
+                >
+                  <div className="paper">
+                    <Bag id={i} />
+                  </div>
+                  <h3 id={"shop-" + i}>
+                    <span>{t(x.country)}</span> {t(x.name)}
+                  </h3>
+                </a>
+                <p>{t(x.notes)}</p>
+                <div className="shopBuy">
+                  <strong>{money(price(i, 250))}</strong>
+                  <button
+                    className={inCart ? "inCart" : undefined}
+                    aria-describedby={"shop-" + i}
+                    onClick={() => {
+                      cart(quickAdd(lines, defaultRecipe(i, 0)));
+                      announce(i);
+                    }}
+                  >
+                    <Plus size={18} aria-hidden="true" />
+                    {t("أضف للسلة|Add to cart")}
+                    {inCart > 0 && (
+                      <b>
+                        <span className="srOnly">{t("في السلة|In cart")} </span>
+                        {num(inCart)}
+                      </b>
+                    )}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </section>
       <div className="kitBanner">
@@ -1327,7 +1446,7 @@ export function App() {
   ][r.tool];
   const target = p.steps[current].target;
   const panel = path === "/brew" && (
-    <div className="timer">
+    <div className={"timer" + (done ? " finished" : "")}>
       <div className="timeHead">
           <div className="timerRecipe">
             <span>{t(methods[r.tool])}</span>
@@ -1377,6 +1496,13 @@ export function App() {
             <bdi dir="ltr">{format(p.end - seconds)}</bdi>
           </span>
         </div>
+        <Dripper
+          r={r}
+          seconds={elapsed(clock, now) / 1000}
+          step={current}
+          started={!!stamp}
+          done={done}
+        />
         <div className="pour" aria-live="polite">
           <span>{t("هدف الميزان التراكمي|Scale target")}</span>
           <strong>
@@ -1413,6 +1539,107 @@ export function App() {
           </p>
         )}
       </div>
+      {done && completedEntry && (
+        <RateNow
+          entry={completedEntry}
+          t={t}
+          save={(patch) =>
+            write((old) =>
+              old.map((e) =>
+                e.stamp === completedEntry.stamp ? { ...e, ...patch } : e,
+              ),
+            )
+          }
+        />
+      )}
+      {oneHand && short && !ongoing && !done &&
+        <p role="status">{t("المتاح بعد الحجوزات |Free after reservations ")}{g(availableDose)} · {t("ارجع للدليل لتغيير الكيس|Exit focus to change bag")}</p>}
+      <div className="row actions">
+        {done ? (
+          <button className="orange" onClick={() => go("/journal")}>
+            {t(
+              completedEntry
+                ? "افتح دفتر التحضير|Open journal"
+                : "قيّم الكوب في الدفتر|Rate in journal",
+            )}
+          </button>
+        ) : (
+          <button
+            className="orange"
+            disabled={bad || (!ongoing && short && !done)}
+            onClick={() => {
+              const n = Date.now();
+              time(n);
+              if (!stamp) {
+                if (picked && !stock(bags, slots, r, r.tool + 1).some(x=>x.b.uid===picked.uid && x.ok)) {
+                  notice(true);
+                  return;
+                }
+                mark(n);
+                track(picked ? { uid: picked.uid, stamp: n } : null);
+              }
+              tick(playing ? pause(clock, n) : run(clock, n));
+              if (!playing) showTimer();
+            }}
+          >
+            {playing ? <Pause /> : <Play />}
+            {t(
+              playing
+                ? "إيقاف مؤقت|Pause"
+                : stamp
+                  ? "استئناف|Resume"
+                  : "ابدأ المؤقت|Start timer",
+            )}
+          </button>
+        )}
+        <button
+          className="reset"
+          onClick={() => {
+            if (
+              !ongoing ||
+              confirm(
+                t("إلغاء التحضير دون تسجيله؟|Cancel brew without saving?"),
+              )
+            )
+              tick(zero);
+          }}
+        >
+          <RotateCcw />
+          {t(ongoing ? "إلغاء التحضير|Cancel brew" : "إعادة|Reset")}
+        </button>
+      </div>
+      {!done && (
+        <div className="brewAids">
+          <button
+            type="button"
+            aria-pressed={aids.alerts.sound}
+            onClick={() => aids.toggle("sound")}
+          >
+            <Bell size={18} aria-hidden="true" />
+            {t("صوت لكل صبّة|Sound at each pour")}
+          </button>
+          {"vibrate" in navigator && (
+            <button
+              type="button"
+              aria-pressed={aids.alerts.vibrate}
+              onClick={() => aids.toggle("vibrate")}
+            >
+              <Vibrate size={18} aria-hidden="true" />
+              {t("اهتزاز|Vibration")}
+            </button>
+          )}
+          {playing && aids.awake !== "off" && (
+            <span role="status">
+              <Sun size={16} aria-hidden="true" />
+              {t(
+                aids.awake === "on"
+                  ? "الشاشة تبقى مضاءة|Screen stays on"
+                  : "متصفحك قد يطفئ الشاشة|Your browser may dim the screen",
+              )}
+            </span>
+          )}
+        </div>
+      )}
       {slots.length > 0 && (
         <button
           className="viewResult backWeek"
@@ -1472,57 +1699,6 @@ export function App() {
           }}
         />
       ) : null}
-      {oneHand && short && !ongoing && !done &&
-        <p role="status">{t("المتاح بعد الحجوزات |Free after reservations ")}{g(availableDose)} · {t("ارجع للدليل لتغيير الكيس|Exit focus to change bag")}</p>}
-      <div className="row actions">
-        {done ? (
-          <button className="orange" onClick={() => go("/journal")}>
-            {t("قيّم الكوب في الدفتر|Rate in journal")}
-          </button>
-        ) : (
-          <button
-            className="orange"
-            disabled={bad || (!ongoing && short && !done)}
-            onClick={() => {
-              const n = Date.now();
-              time(n);
-              if (!stamp) {
-                if (picked && !stock(bags, slots, r, r.tool + 1).some(x=>x.b.uid===picked.uid && x.ok)) {
-                  notice(true);
-                  return;
-                }
-                mark(n);
-                track(picked ? { uid: picked.uid, stamp: n } : null);
-              }
-              tick(playing ? pause(clock, n) : run(clock, n));
-            }}
-          >
-            {playing ? <Pause /> : <Play />}
-            {t(
-              playing
-                ? "إيقاف مؤقت|Pause"
-                : stamp
-                  ? "استئناف|Resume"
-                  : "ابدأ المؤقت|Start timer",
-            )}
-          </button>
-        )}
-        <button
-          className="reset"
-          onClick={() => {
-            if (
-              !ongoing ||
-              confirm(
-                t("إلغاء التحضير دون تسجيله؟|Cancel brew without saving?"),
-              )
-            )
-              tick(zero);
-          }}
-        >
-          <RotateCcw />
-          {t(ongoing ? "إلغاء التحضير|Cancel brew" : "إعادة|Reset")}
-        </button>
-      </div>
     </div>
   );
   const calculator = path === "/brew" && (
@@ -1583,7 +1759,7 @@ export function App() {
           {link("/shelf", "رف البن|Bean shelf", "under")}
         </div>
       )}
-      <div className="split brew">
+      <div className={"split brew" + (ongoing || done ? " live" : "")}>
         <div className="settings">
           {picks(
             "الأداة|Method",
@@ -1761,7 +1937,7 @@ export function App() {
               ? "إيصال تجريبي|Demo receipt"
               : editing
                 ? "سلّتك|Your cart"
-                : "مراجعة الطلب|Review order",
+                : "إتمام الطلب|Checkout",
           )}
         </h1>
         {editing && removedLine && (
@@ -1800,6 +1976,39 @@ export function App() {
         ) : (
           <div className="basketLayout">
             <div className="basketItems">
+              {kind === "/checkout" && (
+                <CheckoutForm
+                  t={t}
+                  contact={contact}
+                  change={setContact}
+                  confirm={(details) => {
+                    setContact(details);
+                    invoiceId(crypto.randomUUID());
+                    issue(lines);
+                    finish(order);
+                    receive(box);
+                    commit(null);
+                    set(empty);
+                    cart([]);
+                    go("/receipt");
+                  }}
+                />
+              )}
+              {complete && contact.phone && (
+                <div className="receiptTo">
+                  <h2>{t("يُسلَّم إلى|Deliver to")}</h2>
+                  <p>
+                    <bdi>{contact.name}</bdi> · <bdi dir="ltr">{contact.phone}</bdi>
+                    <br />
+                    {t(cities[contact.city])} · {t(deliveries[contact.delivery].name)}
+                  </p>
+                  <small>
+                    {t(
+                      "للعرض فقط. ما انحفظت، وتختفي عند تحديث الصفحة.|Shown for the demo. Not saved, and gone when you reload.",
+                    )}
+                  </small>
+                </div>
+              )}
               {complete && receiptItems().length > 0 && (
                 <button
                   className="openReceiving"
@@ -1957,16 +2166,8 @@ export function App() {
                       <>
                         <button
                           className="btn"
-                          onClick={() => {
-                            invoiceId(crypto.randomUUID());
-                            issue(lines);
-                            finish(order);
-                            receive(box);
-                            commit(null);
-                            set(empty);
-                            cart([]);
-                            go("/receipt");
-                          }}
+                          type="submit"
+                          form={checkoutId}
                         >
                           <Check />
                           {t(
@@ -1991,20 +2192,51 @@ export function App() {
         if (menu && event.key === "Escape") {
           toggle(false);
           menuButton.current?.focus();
+        } else if (labsOpen && event.key === "Escape") {
+          showLabs(false);
+          labsButton.current?.focus();
         }
       }}>
         <div className="wrap bar">
           {logo}
           <nav id="site-menu" className={menu ? "open" : ""} onClick={() => toggle(false)}>
-            {link("/beans", "المحاصيل|Coffees")}
-            {link("/box", "صندوق التذوّق|Tasting box")}
-            {link("/gear", "الأدوات|Gear")}
-            {link("/kit", "جهّز ركنك|Build a kit")}
-            {link("/match", "اختر قهوتك|Coffee finder")}
-            {link("/brew", "دليل التحضير|Brew guide")}
-            {link("/shelf", "رف البن|Bean shelf")}
-            {link("/journal", "دفتر التحضير|Journal")}
-            {link("/attempts", "محاولات المحصول|Coffee attempts")}
+            {navLink("/beans", "المحاصيل|Coffees")}
+            {navLink("/box", "صندوق التذوّق|Tasting box")}
+            {navLink("/gear", "الأدوات|Gear")}
+            {navLink("/brew", "دليل التحضير|Brew guide")}
+            <div
+              className={"labs" + (labsOpen ? " open" : "")}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) showLabs(false);
+              }}
+            >
+              <button
+                type="button"
+                ref={labsButton}
+                aria-expanded={labsOpen}
+                aria-controls="labs-menu"
+                data-current={labs.some((x) =>
+                  x.links.some(([to]) => to === path),
+                )}
+                onClick={(e) => {
+                  e.stopPropagation();
+                  showLabs(!labsOpen);
+                }}
+              >
+                {t("مختبر القهوة|Coffee lab")}
+                <ChevronDown size={18} aria-hidden="true" />
+              </button>
+              <div id="labs-menu">
+                {labs.map((x) => (
+                  <div key={x.title} role="group" aria-label={t(x.title)}>
+                    <b aria-hidden="true">{t(x.title)}</b>
+                    {x.links.map(([to, title]) => (
+                      <span key={to}>{navLink(to, title)}</span>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
           </nav>
           <div className="row">
             <div className="cloudSlot" ref={cloudSlot} />
@@ -2410,6 +2642,25 @@ export function App() {
           </section>
         )}
       </main>
+      <div className={"addedBar" + (added < 0 ? "" : " shown")}>
+        <span role="status">
+          {added >= 0 && (
+            <>
+              <Check size={18} aria-hidden="true" />{" "}
+              {t("انضاف للسلة: |Added to cart: ")}
+              {t(beans[added].name)}
+            </>
+          )}
+        </span>
+        {added >= 0 && (
+          <>
+            {link("/cart", "افتح السلة|Open cart")}
+            <button aria-label={t("إغلاق|Close")} onClick={() => announce(-1)}>
+              <X size={20} />
+            </button>
+          </>
+        )}
+      </div>
       <footer>
         <div className="wrap bar">
           {logo}
@@ -2429,6 +2680,7 @@ export function App() {
                   queued = null;
                   localStorage.removeItem(batchKey);
                   localStorage.removeItem(experimentKey);
+                  localStorage.removeItem(alertsKey);
                   localStorage.removeItem(key);
                   location.assign("/");
                 }).catch(() => fail(true));
@@ -2578,6 +2830,7 @@ async function replaceWorkspace(state: typeof initial | null) {
     else {
       localStorage.removeItem(batchKey);
       localStorage.removeItem(experimentKey);
+      localStorage.removeItem(alertsKey);
       localStorage.removeItem(key);
     }
     queued = null;

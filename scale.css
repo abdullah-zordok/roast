@@ -158,8 +158,8 @@
   flex-wrap: nowrap;
 }
 .hand .timer:has(.scalePanel) .dial {
-  width: min(45%, 200px);
-  flex: none;
+  width: 100%;
+  max-width: 200px;
 }
 .hand .timer:has(.scalePanel) .dial strong {
   font-size: clamp(30px, 8vw, 47px);
@@ -219,7 +219,7 @@
     margin-block: 0;
   }
   .hand .timer:has(.meterEdit) .dial {
-    width: 125px;
+    width: min(100%, 125px);
   }
   .hand .timer:has(.meterEdit) p:not(.upnext) {
     display: none;
@@ -316,7 +316,7 @@
   margin: 4px auto;
 }
 .hand .timer:has(.splitWater) .dial {
-  width: min(36%, 175px);
+  width: min(100%, 175px);
 }
 .hand .timer:has(.splitWater) .dial strong {
   font-size: clamp(26px, 7vw, 39px);

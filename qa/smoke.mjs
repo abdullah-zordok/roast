@@ -1,3 +1,4 @@
+import { checkout } from "./steps.mjs";
 import { testReceive } from "./receive.mjs";
 import { testSupply } from "./supply.mjs";
 import { testWeek } from "./week.mjs";
@@ -93,7 +94,7 @@ try {
     await click(".green");
     await page.reload();
     await shot("brew");
-    assert.equal(await page.locator("output").innerText(), "٣٢٠ غ");
+    assert.equal(await page.locator("output").innerText(), "320 غ");
     await page.locator(".settings input").first().fill("-1");
     assert.ok(await page.locator(".orange").isDisabled());
     await page.locator(".settings input").first().fill("20");
@@ -106,13 +107,13 @@ try {
     page.once("dialog", (d) => d.accept());
     await click(".timer .reset");
     await btn("متوسطة للتقطير");
-    await btn("١٬٠٠٠ غ");
+    await btn("1,000 غ");
     assert.ok(await page.locator(".buy .btn").isDisabled());
-    await btn("٢٥٠ غ");
+    await btn("250 غ");
     await click(".buy .btn");
     await shot("cart");
     await click("main .btn");
-    await click("main .btn");
+    await checkout(page);
     await shot("receipt");
     await page.reload();
     await click(".line .under");
@@ -161,7 +162,7 @@ try {
     await click(".editor .btn");
     await page.reload();
     assert.ok(page.url().includes("schedule="));
-    assert.ok((await page.locator(".step").first().innerText()).includes("٦٤"));
+    assert.ok((await page.locator(".step").first().innerText()).includes("64"));
     await click(".mode");
     await shot("hand");
     await click(".orange");
@@ -236,7 +237,7 @@ try {
       assert.ok(!shared.includes("notes"));
       await click(".buy .btn");
       await click("main .btn");
-      await click("main .btn");
+      await checkout(page);
       await page.reload();
       await click(".line .under");
       assert.equal(page.url(), shared);
@@ -264,9 +265,9 @@ try {
       await page.locator(".line .under").last().click();
       await click(".buy .btn");
       assert.equal(await page.locator(".line").count(), 2);
-      assert.ok((await page.locator(".line").last().innerText()).includes("٢"));
+      assert.ok((await page.locator(".line").last().innerText()).includes("2"));
       await click("main .btn");
-      await click("main .btn");
+      await checkout(page);
       await page.reload();
       await page.locator(".line .under").last().click();
       assert.equal(await page.locator("select").inputValue(), "17");

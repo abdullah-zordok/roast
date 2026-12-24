@@ -1,3 +1,4 @@
+import { checkout } from "./steps.mjs";
 import assert from "node:assert/strict";
 export async function testTasting(browser, base, errors) {
   for (const width of [390, 1440, 768, 360])
@@ -43,7 +44,7 @@ export async function testTasting(browser, base, errors) {
       await hit(".flightEmpty button:last-child");
       await hit(".addTrio");
       await hit('a[href="/checkout"]');
-      await hit("main button.btn");
+      await checkout(p);
       await el(".receiptTaste").waitFor();
       const old = await data();
       await p.evaluate(() => {

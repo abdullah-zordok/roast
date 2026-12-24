@@ -1,3 +1,4 @@
+import { checkout } from "./steps.mjs";
 import assert from "node:assert/strict";
 export async function testBox(browser, base, errors) {
   for (const width of [1440, 390, 768, 360])
@@ -78,7 +79,7 @@ export async function testBox(browser, base, errors) {
       await hit(".addTrio");
       assert.equal(await p.locator(".boxLine").count(), 1);
       await hit('a[href="/checkout"]');
-      await hit("main button.btn");
+      await checkout(p);
       await p.locator(".stockBox").waitFor();
       if (width === 1440 && lang === "ar") await shot("result", true);
       await hit(".stockBox");

@@ -1,0 +1,570 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Header: four shop links and one group for everything else */
+header nav a[aria-current="page"],
+.labs > button[data-current="true"] {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 7px;
+}
+body header nav a[href] {
+  border-bottom: 0;
+}
+.labs {
+  position: relative;
+}
+header .labs > button {
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 0 4px;
+  gap: 4px;
+}
+.labs > button svg {
+  transition: transform 0.15s;
+}
+.labs.open > button svg {
+  transform: rotate(180deg);
+}
+#labs-menu > div {
+  display: grid;
+  align-content: start;
+}
+#labs-menu b {
+  color: #54605b;
+  font-size: 14px;
+}
+#labs-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+@media (min-width: 991px) {
+  header nav {
+    font-size: 16px;
+    gap: clamp(18px, 2.4vw, 36px);
+    flex-wrap: nowrap;
+  }
+  #labs-menu {
+    display: none;
+    position: absolute;
+    z-index: 6;
+    top: calc(100% + 12px);
+    inset-inline-end: -120px;
+    grid-template-columns: repeat(3, max-content);
+    gap: 34px;
+    padding: 20px 26px;
+    background: white;
+    border: 2px solid;
+    box-shadow: 0 14px 28px #0002;
+  }
+  .labs.open #labs-menu {
+    display: grid;
+  }
+}
+@media (max-width: 990px) {
+  header .labs > button {
+    display: none;
+  }
+  #labs-menu {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    margin-top: 8px;
+    padding-top: 14px;
+    border-top: 1px solid #bcc6c1;
+    white-space: normal;
+  }
+  #labs-menu {
+    padding-inline: 9px;
+  }
+  #labs-menu a {
+    padding: 4px 0;
+    line-height: 1.4;
+  }
+  #labs-menu > div:last-child {
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+  }
+  #labs-menu > div:last-child b {
+    grid-column: 1 / -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .labs > button svg {
+    transition: none;
+  }
+}
+
+/* Shop grid on the home page */
+.shopFront {
+  padding-block: clamp(26px, 3.4vw, 46px) clamp(36px, 5vw, 70px);
+}
+.shopHead {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 4px 24px;
+  margin-bottom: 26px;
+}
+.shopHead h2 {
+  margin: 0;
+  font-size: clamp(30px, 3.6vw, 48px);
+  line-height: 1.3;
+}
+.shopHead p {
+  margin: 0;
+  color: #394843;
+}
+.shopHead .under {
+  grid-area: 1 / 2 / 3 / 3;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.shopGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 22px;
+}
+.shopGrid article {
+  display: flex;
+  flex-direction: column;
+}
+.shopGrid .paper {
+  padding: 20px 14px;
+}
+.shopGrid .bag {
+  max-width: 158px;
+}
+.shopGrid a:hover .bag {
+  transform: rotate(-5deg);
+}
+.shopGrid h3 {
+  margin: 14px 0 2px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+.shopGrid h3 span {
+  display: block;
+  color: #54605b;
+  font-size: 15px;
+  font-weight: 700;
+}
+.shopGrid p {
+  margin: 0 0 14px;
+  color: #394843;
+  font-size: 15px;
+  line-height: 1.5;
+}
+.shopBuy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: auto;
+}
+.shopBuy strong {
+  font-size: 19px;
+  color: var(--green);
+  white-space: nowrap;
+}
+.shopBuy button {
+  gap: 5px;
+  padding: 6px 12px;
+  background: var(--ink);
+  color: white;
+  font-size: 15px;
+  white-space: nowrap;
+}
+.shopBuy button:hover {
+  background: var(--green);
+}
+.shopBuy button b {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 5px;
+  border-radius: 12px;
+  background: var(--orange);
+  color: var(--ink);
+  line-height: 1;
+}
+@media (max-width: 1100px) {
+  .shopBuy button {
+    flex: 1 0 100%;
+  }
+}
+@media (max-width: 800px) {
+  .shopGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 14px;
+  }
+}
+@media (max-width: 700px) {
+  .shopHead {
+    grid-template-columns: 100%;
+    margin-bottom: 18px;
+  }
+  .shopHead .under {
+    grid-area: auto;
+  }
+  .shopGrid .paper {
+    padding: 14px 8px;
+  }
+  .shopGrid .bag {
+    max-width: 118px;
+  }
+  .shopGrid h3 {
+    font-size: 18px;
+  }
+}
+
+/* Confirmation after adding from the grid */
+.addedBar.shown {
+  position: sticky;
+  z-index: 4;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 8px 16px max(8px, env(safe-area-inset-bottom));
+  background: var(--green);
+  color: white;
+  font-weight: 800;
+}
+.addedBar span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.addedBar a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+}
+.addedBar button {
+  min-width: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: white;
+}
+.addedBar :focus-visible {
+  outline-color: white;
+  outline-offset: -2px;
+}
+
+/* Brew timer: clock, brewer and scale target side by side */
+.timer .display {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.62fr) minmax(0, 1.1fr);
+  gap: 12px;
+  align-items: center;
+}
+.timer .dial,
+.brew > .timer .dial {
+  width: 100%;
+  max-width: 205px;
+  margin-inline: auto;
+}
+.timer .pour bdi {
+  white-space: nowrap;
+}
+.dripper {
+  display: block;
+  width: 100%;
+  max-height: 205px;
+}
+.timer .actions {
+  gap: 10px;
+}
+.timer .actions .reset {
+  flex: 0 1 auto;
+}
+.brewAids {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.timer .brewAids button {
+  min-height: 44px;
+  padding: 4px 12px;
+  gap: 6px;
+  border: 1px solid #83817f;
+  background: transparent;
+  color: white;
+  font-size: 14px;
+}
+.timer .brewAids button[aria-pressed="true"] {
+  border-color: #ff955e;
+  background: #392316;
+  color: #ffb48f;
+}
+.brewAids span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #dedbd9;
+}
+.timer :is(.brewAids button, .stars button, textarea):focus-visible {
+  outline: 3px solid white;
+  outline-offset: 2px;
+}
+.rateNow {
+  margin-block: 4px 14px;
+  text-align: start;
+}
+.timer .rateNow h3 {
+  margin: 0 0 6px;
+  font-size: 20px;
+}
+.stars {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.timer .stars button,
+.timer .stars button[aria-pressed="true"] {
+  flex: 1;
+  max-width: 64px;
+  min-height: 48px;
+  padding: 4px;
+  border: 1px solid #83817f;
+  background: transparent;
+  color: #a9a6a3;
+}
+.timer .stars .lit,
+.timer .stars .lit[aria-pressed="true"] {
+  border-color: #ff955e;
+  color: #ff732b;
+}
+.stars .lit svg {
+  fill: currentColor;
+}
+.rateNow label {
+  display: block;
+  margin: 0;
+}
+.rateNow textarea {
+  display: block;
+  width: 100%;
+  min-height: 64px;
+  margin-top: 4px;
+  padding: 8px 12px;
+  border: 1px solid #83817f;
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+  resize: vertical;
+}
+.rateNow p {
+  margin: 6px 0 0;
+  color: #dedbd9;
+  font-size: 14px;
+}
+/* The rating takes over once the clock has stopped. */
+.timer.finished .dial {
+  max-width: 124px;
+}
+.timer.finished .dial strong {
+  font-size: 28px;
+}
+.timer.finished .dial span {
+  font-size: 13px;
+  line-height: 1.4;
+}
+.timer.finished .dripper {
+  max-height: 124px;
+}
+.timer.finished .pour strong {
+  font-size: 42px;
+}
+.timer.finished .timeHead {
+  margin-bottom: 8px;
+}
+@media (max-width: 850px) {
+  /* While brewing, the clock comes before the recipe it is running. */
+  .brew.live > .timer {
+    order: -3;
+    margin-top: 8px;
+    scroll-margin-top: 8px;
+  }
+  .timer .actions button {
+    min-height: 52px;
+  }
+  .dripper {
+    max-height: 150px;
+  }
+}
+.hand .display {
+  width: 100%;
+}
+.hand .dial,
+.hand .timer .dial {
+  width: 100%;
+  max-width: 230px;
+}
+.hand .timer .dial strong {
+  font-size: clamp(34px, 9vw, 52px);
+}
+.hand .timer .pour strong {
+  font-size: clamp(42px, 12vw, 74px);
+}
+.hand .dripper {
+  max-height: 34dvh;
+}
+.hand .timer:has(:is(.splitWater, .meterEdit)) :is(.dial, .dripper) {
+  max-width: 140px;
+  max-height: 140px;
+}
+.hand .timer .actions {
+  z-index: 1;
+}
+
+/* Demo checkout */
+.checkoutForm {
+  margin-bottom: 26px;
+}
+.checkoutForm h2,
+.receiptTo h2 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+.demoNote {
+  display: flex;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 12px 14px;
+  background: #fff1e8;
+  border-inline-start: 4px solid var(--orange);
+  font-size: 15px;
+  font-weight: 600;
+}
+.demoNote svg {
+  flex: none;
+  margin-top: 3px;
+}
+.field {
+  min-width: 0;
+  margin-bottom: 16px;
+}
+.checkoutForm .field label {
+  display: block;
+  margin: 0;
+}
+.field :is(input, select) {
+  font-size: 17px;
+}
+.field input[dir="ltr"]:lang(ar) {
+  text-align: right;
+}
+.field [aria-invalid="true"] {
+  border-color: #b32600;
+  box-shadow: inset 0 0 0 1px #b32600;
+}
+.fieldError {
+  margin: 5px 0 0;
+  color: #9b2600;
+  font-size: 15px;
+}
+.fieldPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 16px;
+}
+.deliveryChoice {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+}
+.deliveryChoice legend {
+  margin-bottom: 6px;
+}
+.deliveryChoice label {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 14px;
+  border: 1.6px solid #9aa5a0;
+  border-radius: 5px;
+  font-size: 15px;
+  cursor: pointer;
+}
+.deliveryChoice label:has(:checked) {
+  border-color: var(--green);
+  background: #ebf5ef;
+}
+.deliveryChoice label:has(:focus-visible) {
+  outline: 3px solid #008579;
+  outline-offset: 2px;
+}
+.deliveryChoice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 2px 0 0;
+  accent-color: var(--green);
+}
+.deliveryChoice input:focus-visible {
+  outline: none;
+}
+.deliveryChoice b {
+  display: block;
+}
+.deliveryChoice label span {
+  font-weight: 600;
+}
+.deliveryChoice p {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #394843;
+  font-size: 14px;
+}
+.receiptTo {
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  background: #ebf5ef;
+}
+.receiptTo p {
+  margin: 0 0 6px;
+}
+.pad .receiptTo small {
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  direction: inherit;
+  color: #394843;
+  font: 600 14px/1.6 "Cairo Variable", sans-serif;
+  letter-spacing: 0;
+}
+@media (max-width: 560px) {
+  .fieldPair,
+  .deliveryChoice {
+    grid-template-columns: 100%;
+  }
+}

@@ -2,7 +2,7 @@
 
 ROAST | Coffee storefront, brew timer and tasting journal
 
-ديمو عربي وإنجليزي مستقل لمحمصة ودليل تحضير. افتح الصفحة الرئيسية واضغط «اختر قهوتك». حدّد التقطير ونكهة فاكهية، اعرض الترشيح، افتح الكيس واضغط «حضّر الآن». جرعة ٢٠ غ بنسبة ١ إلى ١٦ تعطي ٣٢٠ غ ماء. ابدأ المؤقت أو أضف الكيس للسلة مباشرة. كل الأسعار والطلبات والعينات تجريبية.
+ديمو عربي وإنجليزي مستقل لمحمصة ودليل تحضير. افتح الصفحة الرئيسية واضغط «اختر قهوتك». حدّد التقطير ونكهة فاكهية، اعرض الترشيح، افتح الكيس واضغط «حضّر الآن». جرعة 20 غ بنسبة 1 إلى 16 تعطي 320 غ ماء. ابدأ المؤقت أو أضف الكيس للسلة مباشرة. كل الأسعار والطلبات والعينات تجريبية.
 
 ## Quick start
 
@@ -18,6 +18,12 @@ npm run dev
 Open the local URL printed by the development server. The production build is in `dist/`.
 
 This portfolio demo runs in the browser. Use sample data only.
+
+The checkout form is a demo. Name, phone and city stay in page memory: they are not written to local storage, not part of the cloud snapshot and gone on reload. Shipping costs the same for both delivery choices.
+
+While the brew timer runs, the page asks for a screen wake lock where the browser supports it. Sound and vibration at each pour are off until someone turns them on. The choice is saved on the device under `roast.alerts.v1`. Vibration does not exist in Safari on iPhone.
+
+Both languages use the digits 0-9 on every screen. The scale reading and phone fields also accept Arabic digits.
 
 [Asset credits and licensing](ASSETS.md)
 

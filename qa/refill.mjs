@@ -1,3 +1,4 @@
+import { openTools } from "./steps.mjs";
 import { preview, createServer } from "vite";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -53,7 +54,7 @@ try {
     await p.goto(base);
     await el(".lang").waitFor();
     if (lang === "en") await hit(".lang");
-    if (await el(".menu").isVisible()) await hit(".menu");
+    await openTools(p);
     await hit('nav a[href="/shelf"]');
     await hit(".newPouch");
     await hit(".bagForm[open] .btn");

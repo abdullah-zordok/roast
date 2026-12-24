@@ -1,3 +1,4 @@
+import { checkout, openTools } from "./steps.mjs";
 import { preview, createServer } from "vite";
 import { chromium } from "playwright";
 import assert from "node:assert/strict";
@@ -53,7 +54,7 @@ try {
     await p.goto(base);
     await el(".lang").waitFor();
     if (lang === "en") await hit(".lang");
-    if (await el(".menu").isVisible()) await hit(".menu");
+    await openTools(p);
     await hit('a[href="/shelf"]:visible');
     for (const [grams, grind] of [
       [10, 1],
@@ -144,7 +145,7 @@ try {
         await shot("after");
       await hit(".fullyCovered button");
       await hit("main .btn");
-      await hit("main .btn");
+      await checkout(p);
       await el(".openReceiving").waitFor();
       await hit(".openReceiving");
       await hit(".toSupply");

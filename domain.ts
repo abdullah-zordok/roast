@@ -165,6 +165,15 @@ export function add(lines: Line[], item: Line) {
           : l,
       );
 }
+/** One 250 g whole-bean bag. Keeps the recipe of a line that is already there. */
+export function quickAdd(lines: Line[], r: Recipe) {
+  const line = lines.find(
+    (l) => l.id === r.id && l.weight === 250 && l.grind === 0,
+  );
+  return available(r.id, 250)
+    ? add(lines, { ...(line ?? { ...r, weight: 250, grind: 0 }), qty: 1 })
+    : lines;
+}
 export function rank(tool: number, taste: number, acid: number, body: number) {
   return beans
     .map((b, id) => ({

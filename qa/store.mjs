@@ -1,3 +1,4 @@
+import { checkout } from "./steps.mjs";
 import assert from "node:assert/strict";
 export async function testStore(browser, base, errors) {
   for (const width of [1440, 390, 768, 360]) {
@@ -107,7 +108,7 @@ export async function testStore(browser, base, errors) {
     assert.equal((await data()).order.kit.cups, 1);
     await shot(null);
     await click('main a[href="/checkout"]');
-    await click("main button.btn");
+    await checkout(page);
     await page.waitForSelector(".brewKit");
     await page.reload();
     await page.waitForSelector(".brewKit");
