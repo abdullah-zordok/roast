@@ -501,9 +501,9 @@ export function App() {
   // Why the bag shows coffee that this brew cannot use.
   const heldBack = !picked
     ? ""
-    : pickedStock && !pickedStock.compatible
+    : picked.grind && picked.grind !== r.tool + 1
       ? t("طحنة الكيس لا تناسب هذه الأداة|This grind does not suit the method")
-      : balance(picked) > availableDose
+      : pickedStock?.compatible && balance(picked) > availableDose
         ? t("محجوز لجدول الأسبوع |Reserved for your week plan ") +
           g(balance(picked) - availableDose)
         : "";
