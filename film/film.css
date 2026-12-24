@@ -1,0 +1,585 @@
+/* The front page film. The scroll drives one 3D fall; the text sits beside it. */
+.film {
+  --back: #ff5900;
+  --edge: max(5.5vw, calc((100vw - 1190px) / 2));
+  position: relative;
+  height: 1000vh;
+  background: var(--back);
+  color: white;
+}
+.f-stage {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: clip;
+  background: var(--back);
+}
+.f-stage canvas,
+.f-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.f-stage canvas {
+  opacity: 0;
+}
+.f-drawn canvas {
+  opacity: 1;
+}
+.f-drawn .f-poster {
+  visibility: hidden;
+}
+/* The poster is the film's first frame, cropped to a square as tall as the stage. */
+.f-poster {
+  inset: 0 auto auto 0;
+  width: 100vh;
+  left: calc(50% - 21vw - 50vh);
+  object-fit: contain;
+}
+[lang="en"] .f-poster {
+  left: calc(50% + 21vw - 50vh);
+}
+.f-number {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  align-items: start;
+  padding-top: 5vh;
+  font: 800 min(38vw, 62vh) / 0.78 "Barlow Condensed", sans-serif;
+  letter-spacing: -0.03em;
+  color: white;
+  opacity: 0;
+}
+.f-text {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+}
+.f-part {
+  position: absolute;
+  opacity: 0;
+  visibility: hidden;
+}
+.f-still {
+  display: none;
+}
+.film h1,
+.film h2 {
+  margin: 0;
+  font-weight: 900;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.film h1 {
+  font-size: clamp(46px, 7.4vw, 116px);
+}
+.film h2 {
+  font-size: clamp(34px, 4.2vw, 66px);
+}
+.film :is(h1, h2):lang(en) {
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+}
+.film p {
+  margin: 0;
+  font-size: clamp(17px, 1.45vw, 21px);
+  line-height: 1.75;
+  font-weight: 700;
+  text-wrap: pretty;
+}
+.film .row {
+  gap: 14px 26px;
+}
+.film .btn,
+.f-roast button {
+  min-height: 56px;
+  padding-inline: 28px;
+  border-color: var(--ink);
+  background: var(--ink);
+  color: white;
+  font-size: 18px;
+}
+.film .btn:hover {
+  background: black;
+}
+.film .under {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  font-weight: 800;
+}
+.film :focus-visible {
+  outline-color: white;
+}
+
+.f-open,
+.f-side {
+  top: 50%;
+  inset-inline-start: var(--edge);
+  width: min(42%, 540px);
+  display: grid;
+  gap: 20px;
+}
+/* `translate` is animated by the film, so centring uses `transform`. */
+.f-open,
+.f-side {
+  transform: translateY(-50%);
+}
+.f-open {
+  /* The header takes the top of the first screen. */
+  top: calc(50% - 41px);
+  color: var(--ink);
+  opacity: 1;
+  visibility: visible;
+}
+.f-open p {
+  max-width: 27em;
+}
+.f-open :focus-visible,
+.f-serve :focus-visible,
+.f-pour :focus-visible {
+  outline-color: var(--ink);
+}
+
+.f-roast {
+  inset-inline-start: var(--edge);
+  bottom: 13vh;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+}
+.film .f-stageName {
+  font-size: clamp(24px, 2.6vw, 38px);
+  line-height: 1.4;
+  text-shadow: 0 1px 18px #0006;
+}
+.f-held {
+  display: block;
+  font-size: 0.7em;
+}
+.f-stageName strong {
+  font-weight: 900;
+}
+/* From green to dark, a quarter of the bar each. A tap on a level roasts up to it. */
+.f-gauge {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: min(310px, 23vw);
+  padding: 0 0 13px;
+  border-radius: 5px;
+  background: #171614d1;
+  /* The needle's track is as wide as the bar and slides out of it. */
+  overflow: clip;
+}
+.f-gauge :focus-visible {
+  outline-offset: -3px;
+}
+.f-gauge span,
+.film .f-gauge button {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #d9d4d0;
+  font-size: 15px;
+  font-weight: 700;
+}
+.film .f-gauge button:hover {
+  color: white;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.film .f-gauge button[aria-pressed="true"] {
+  color: white;
+  font-weight: 900;
+}
+.f-gauge:before {
+  content: "";
+  position: absolute;
+  inset: auto 12px 11px;
+  height: 5px;
+  background: linear-gradient(to right, #8fae5f, #d9b45c 14%, #a8622c 30%, #8a4a22 50%, #57270f 75%, #1f0d06);
+  box-shadow: 0 0 0 1px #ffffff40;
+}
+[dir="rtl"] .f-gauge:before {
+  background: linear-gradient(to left, #8fae5f, #d9b45c 14%, #a8622c 30%, #8a4a22 50%, #57270f 75%, #1f0d06);
+}
+.f-gauge i {
+  --at: 0;
+  position: absolute;
+  inset: auto 12px 6px;
+  height: 15px;
+  transform: translateX(calc(var(--at) * 100%));
+  pointer-events: none;
+}
+[dir="rtl"] .f-gauge i {
+  transform: translateX(calc(var(--at) * -100%));
+}
+.f-gauge i:before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -2px;
+  width: 4px;
+  background: white;
+}
+.f-tools {
+  top: 18px;
+  inset-inline-end: var(--edge);
+  display: flex;
+  gap: 8px;
+}
+.f-tools :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1.6px solid var(--ink);
+  border-radius: 5px;
+  background: white;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 800;
+}
+.f-tools :is(a, button):hover,
+.f-tools button[aria-pressed="true"] {
+  background: var(--ink);
+  border-color: white;
+  color: white;
+}
+.film .f-roast .f-stop {
+  border-color: white;
+  background: white;
+  color: var(--ink);
+  min-width: 190px;
+}
+.film .f-roast .f-stop:disabled {
+  opacity: 1;
+  background: #171614b8;
+  border-color: transparent;
+  color: white;
+}
+
+.f-pour {
+  color: var(--ink);
+}
+.f-pour dl {
+  display: flex;
+  gap: clamp(26px, 4vw, 60px);
+  margin: 0;
+}
+.f-pour dt {
+  color: #54605b;
+  font-size: 16px;
+  font-weight: 700;
+}
+.f-pour dd {
+  margin: 0;
+  min-width: 2.1em;
+  font: 800 clamp(66px, 7.6vw, 124px) / 0.95 "Barlow Condensed", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+[dir="rtl"] .f-pour dd {
+  text-align: right;
+}
+
+.f-taste {
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.film .f-taste h2 {
+  display: grid;
+  font-size: clamp(56px, 10.5vw, 168px);
+  line-height: 1.12;
+}
+.f-taste h2:lang(en) {
+  line-height: 0.98;
+}
+.f-taste span {
+  font-size: clamp(18px, 1.6vw, 24px);
+  letter-spacing: 0;
+  line-height: 2;
+}
+.f-taste b {
+  font-weight: 900;
+}
+
+.f-serve {
+  color: var(--ink);
+  gap: 14px;
+}
+.f-serve h2 span {
+  display: block;
+  font-size: 0.5em;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0;
+}
+.f-serve .f-yours {
+  justify-self: start;
+  padding: 2px 14px;
+  background: var(--ink);
+  color: white;
+  border-radius: 5px;
+}
+.f-serve .row {
+  margin-top: 6px;
+}
+.f-price {
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid #ffffff59;
+  white-space: nowrap;
+}
+.f-serve .btn svg {
+  display: none;
+}
+.f-others {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 16px;
+}
+
+/* Phones: the picture and the words share the height instead of the width. */
+@media (max-aspect-ratio: 19/20) {
+  .film {
+    height: 860vh;
+  }
+  .f-poster,
+  [lang="en"] .f-poster {
+    width: 120.5vw;
+    height: 120.5vw;
+    left: -10.25vw;
+    top: calc(67vh - 60.25vw);
+  }
+  .f-open,
+  .f-side {
+    inset-inline: 5.5vw;
+    top: 26px;
+    width: auto;
+    transform: none;
+    gap: 12px;
+  }
+  .film h1 {
+    font-size: clamp(44px, 14.4vw, 96px);
+  }
+  .film h2 {
+    font-size: clamp(32px, 9.4vw, 64px);
+  }
+  .f-side:not(.f-serve) {
+    top: 30px;
+  }
+  .f-number {
+    font-size: min(60vw, 50vh);
+    padding-top: 12vh;
+  }
+  .f-roast {
+    inset: auto 0 clamp(22px, 5vh, 52px);
+    justify-items: center;
+  }
+  .f-held {
+    display: inline;
+    font-size: 1em;
+  }
+  .f-gauge {
+    width: min(89vw, 420px);
+  }
+  .f-tools {
+    top: 14px;
+    inset-inline-end: 5.5vw;
+  }
+  .f-low {
+    top: auto;
+    bottom: 18px;
+  }
+  .f-tools :is(a, button) {
+    justify-content: center;
+    width: 46px;
+    padding: 0;
+  }
+  .f-tools span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  /* Beans fall right behind these words. */
+  .film:not(.f-calm) [data-cue="grind"] {
+    background: #171614d9;
+    box-shadow: 0 0 0 14px #171614d9;
+    border-radius: 1px;
+  }
+  .f-serve {
+    top: auto;
+    bottom: 22px;
+    gap: 8px;
+  }
+  .film .f-taste h2 {
+    font-size: clamp(52px, 17vw, 120px);
+  }
+}
+/* Short phones: the last picture needs the room more than the extra links do. */
+@media (max-aspect-ratio: 19/20) and (max-height: 700px) {
+  .f-others,
+  .film:not(.f-calm) .f-stageName {
+    display: none;
+  }
+  .film .row {
+    gap: 6px 14px;
+  }
+  .film .f-open .btn {
+    padding-inline: 18px;
+    font-size: 16px;
+  }
+  .film .f-open .under {
+    font-size: 15px;
+  }
+  .f-roast {
+    bottom: 14px;
+    gap: 8px;
+  }
+  .f-serve {
+    bottom: 12px;
+    gap: 4px;
+  }
+}
+/* A phone on its side has no height to spare. */
+@media (max-height: 520px) and (min-aspect-ratio: 19/20) {
+  .film h1 {
+    font-size: 44px;
+  }
+  .film h2 {
+    font-size: 32px;
+  }
+  .f-open,
+  .f-side {
+    gap: 8px;
+  }
+  .film p {
+    font-size: 15px;
+    line-height: 1.55;
+  }
+  .f-pour dd {
+    font-size: 54px;
+  }
+  .film .btn,
+  .film .f-roast .f-stop {
+    min-height: 46px;
+  }
+  .f-roast {
+    bottom: 18px;
+    gap: 8px;
+  }
+  .f-gauge {
+    width: min(280px, 32vw);
+  }
+  .f-tools {
+    top: 10px;
+  }
+  .f-tools span {
+    display: none;
+  }
+  .f-others {
+    display: none;
+  }
+}
+
+/* Less motion, or no WebGL: the same story as still pictures. */
+.f-calm.film {
+  height: auto;
+}
+.f-calm .f-stage {
+  position: static;
+  height: auto;
+  overflow: visible;
+}
+.f-calm .f-text {
+  position: static;
+  height: auto;
+}
+.f-calm :is(.f-number, canvas, .f-taste, .f-tools, .f-stop) {
+  display: none;
+}
+.f-calm .f-part {
+  position: relative;
+  inset: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  width: auto;
+  align-content: center;
+  padding: 48px var(--edge);
+}
+.f-calm .f-open {
+  min-height: min(640px, 82vh);
+  padding-inline-end: 50%;
+}
+.f-calm .f-poster {
+  width: min(640px, 82vh);
+  height: min(640px, 82vh);
+  left: calc(26% - min(320px, 41vh));
+}
+[lang="en"] .f-calm .f-poster {
+  left: calc(74% - min(320px, 41vh));
+}
+.f-calm .f-side,
+.f-calm .f-roast {
+  --pic: min(42vw, 560px);
+  min-height: calc(var(--pic) * 0.75 + 60px);
+  padding-inline-end: calc(var(--edge) + var(--pic) + 3vw);
+}
+.f-calm .f-still {
+  display: block;
+  position: absolute;
+  top: calc(50% - var(--pic) * 0.375);
+  inset-inline-end: var(--edge);
+  width: var(--pic);
+  height: auto;
+}
+.f-calm .f-roast {
+  background: #7a2200;
+}
+.f-calm .f-gauge {
+  width: min(100%, 460px);
+}
+.f-calm [data-cue="grind"] {
+  background: var(--ink);
+}
+.f-calm .f-pour {
+  background: #f3f1ee;
+}
+@media (max-aspect-ratio: 19/20) {
+  .f-calm .f-open {
+    min-height: 0;
+    padding: 26px 5.5vw 92vw;
+  }
+  .f-calm .f-poster,
+  [lang="en"] .f-calm .f-poster {
+    width: 90vw;
+    height: 90vw;
+    left: 5vw;
+    top: 270px;
+  }
+  .f-calm .f-side,
+  .f-calm .f-roast {
+    min-height: 0;
+    padding: 34px 5.5vw;
+  }
+  .f-calm .f-still {
+    position: static;
+    width: 100%;
+  }
+}

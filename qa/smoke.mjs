@@ -7,6 +7,7 @@ import { testBox } from "./box.mjs";
 import { testCompare } from "./compare.mjs";
 import { testShelf } from "./shelf.mjs";
 import { testStore } from "./store.mjs";
+import { testFilm } from "./film.mjs";
 import { preview } from "vite";
 import { chromium } from "playwright";
 import { existsSync, writeFileSync } from "node:fs";
@@ -82,9 +83,7 @@ try {
     await shot("home");
     await page.waitForTimeout(300);
     metrics.push({ width, ...(await page.evaluate(() => window.metrics)) });
-    await btn("التالي");
-    await btn("السابق");
-    await click(".intro .under");
+    await click(".f-open .under");
     await click("#match fieldset:first-child button:first-child");
     await btn("فاكهية");
     await click("#match .btn");
@@ -296,23 +295,10 @@ try {
       await page.reload();
       await page.waitForSelector("aside");
     }
-    if (width === 1440) {
-      await page.emulateMedia({ reducedMotion: "no-preference" });
-      await page.goto(base);
-      await click(".controls button:last-child");
-      await page.waitForFunction(
-        () =>
-          document
-            .querySelector(".intro h1")
-            ?.textContent.includes("Colombia") ||
-          document.querySelector(".intro h1")?.textContent.includes("كولومبيا"),
-      );
-      await page.waitForTimeout(550);
-      await shot("second");
-    }
     await context.close();
   }
   await testStore(browser, base, errors);
+  await testFilm(browser, base, errors);
   console.log({ metrics, errors });
   writeFileSync(
     new URL("round15/regression/results.json", import.meta.url),

@@ -15,8 +15,7 @@
   opacity: 0.72;
   z-index: -1;
 }
-.print,
-.intro {
+.print {
   animation: ink 0.36s ease-out;
 }
 @keyframes ink {
@@ -330,17 +329,7 @@ textarea {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .intro {
-    view-transition-name: coffee-title;
-  }
-  .stage .art {
-    view-transition-name: coffee-pouch;
-  }
   ::view-transition-group(root) {
     animation: none;
-  }
-  ::view-transition-group(coffee-title),
-  ::view-transition-group(coffee-pouch) {
-    animation-duration: 0.35s;
   }
 }

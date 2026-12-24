@@ -71,7 +71,8 @@ import "./collections.css";
 import "./front.css";
 import { readBox, stockBox, samples, totals, type Trio } from "./box";
 import { defaultRecipe } from "./shelf";
-import { Bag, Seed, Tool } from "./Art";
+import { Bag, Tool } from "./Art";
+import { Film } from "./film/Film";
 import { count } from "./digits";
 import { labs } from "./routes";
 import { Dripper } from "./Dripper";
@@ -156,6 +157,8 @@ const Compare = onDemand(() => import("./Compare").then(m => m.Compare));
 const Journal = onDemand(() => import("./Journal").then(m => m.Journal));
 const Schedule = onDemand(() => import("./Journal").then(m => m.Schedule));
 
+// Each shelf tile takes the color of what the coffee tastes like: peach, cherry, hazelnut, berry...
+const tiles = ["#ffb27a", "#c4323a", "#d49a5b", "#8c2f5b", "#e8c48f", "#e79aa5", "#a9bf5a", "#b5703c", "#8d6a52"];
 const key = "roast.v1";
 const batchKey = "roast.batches.v1";
 const experimentKey = "roast.experiment.v1";
@@ -364,8 +367,10 @@ export function App() {
     [tracking, track] = useState(stamp ? saved.tracking : null),
     [selected, select] = useState(stamp ? (saved.tracking?.uid ?? "") : ""),
     [retry, attempt] = useState(0);
-  const [slide, choose] = useState(0),
-    [tool, method] = useState(saved.tool),
+  // The level roasted in the film, and the one the shop is narrowed to. -1 shows everything.
+  const [mine, setMine] = useState(-1),
+    [shelfRoast, setShelfRoast] = useState(-1);
+  const [tool, method] = useState(saved.tool),
     [taste, flavor] = useState(saved.taste),
     [acid, acidity] = useState(-1),
     [body, feel] = useState(-1);
@@ -954,7 +959,7 @@ export function App() {
     () => finder ? rank(tool, taste, acid, body) : [],
     [finder, tool, taste, acid, body],
   );
-  const b = beans[slide], best = hits[0];
+  const best = hits[0];
   const matchPreview = finder && (
     <a
       className="instant"
@@ -971,96 +976,18 @@ export function App() {
       {arrow}
     </a>
   );
-  function showCoffee(index: number) {
-    if (
-      !document.startViewTransition ||
-      matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      choose(index);
-      return;
-    }
-    document.startViewTransition(() => {
-      flushSync(() => choose(index));
-    });
-  }
   const home = path === "/" && (
     <>
-      <section className="hero">
-        <div className="wrap split">
-          <div className="intro" aria-live="polite" key={slide}>
-            <div className="stamp">
-              <i /> {t("محصول تجريبي|Sample coffee")}{" "}
-              <b dir="ltr">N° 0{slide + 1}</b>
-            </div>
-            <h1>
-              {t(b.country)}
-              <br />
-              {t(b.name)}
-            </h1>
-            <div className="notes">
-              {t(b.notes)} <span> / </span>
-              {t("تحميص |Roast · ")}
-              {t(roasts[b.roast])}
-            </div>
-            <div className="row">
-              {link("/beans/" + slide, "اكتشف المحصول|Explore coffee", "btn")}
-              <a
-                className="quickBrew"
-                href={url(defaultRecipe(slide, 0))}
-                onClick={(event) => {
-                  if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-                  event.preventDefault();
-                  brew(defaultRecipe(slide, 0));
-                }}
-              >
-                <Timer size={19} />
-                {t("حضّرها|Brew it")}
-              </a>
-            </div>
-            <div className="homeLinks">
-              {link(
-                "/box",
-                "صمّم صندوق تذوّق|Design a tasting box",
-                "flightLink",
-              )}
-              <a className="under" href="#match">
-                {t("اختر قهوتك|Find your coffee")} ↓
-              </a>
-            </div>
-          </div>
-          <div className="stage">
-            <div className="orbit" />
-            <div className="art">
-              <Bag id={slide} />
-            </div>
-            {[1, 2, 3, 4].map((n) => (
-              <div key={n} className={"seed s" + n}>
-                <Seed />
-              </div>
-            ))}
-            <div className="controls" dir="ltr">
-              <button
-                aria-label={t("السابق|Previous")}
-                onClick={() =>
-                  showCoffee((slide + beans.length - 1) % beans.length)
-                }
-              >
-                <ArrowLeft />
-              </button>
-              <b>
-                0{slide + 1} / 0{beans.length}
-              </b>
-              <button
-                aria-label={t("التالي|Next")}
-                onClick={() => showCoffee((slide + 1) % beans.length)}
-              >
-                <ArrowRight />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section className="wrap shopFront" aria-labelledby="shop-title">
+      <Film
+        {...{ en, t, money, link }}
+        onRoast={setMine}
+        inCart={(i) => lines.filter((l) => l.id === i).reduce((n, l) => n + l.qty, 0)}
+        add={(i) => {
+          cart(quickAdd(lines, defaultRecipe(i, 0)));
+          announce(i);
+        }}
+      />
+      <section className="wrap shopFront" id="shop" aria-labelledby="shop-title">
         <div className="shopHead">
           <h2 id="shop-title">{t("تسوّق المحاصيل|Shop coffees")}</h2>
           <p>
@@ -1070,9 +997,17 @@ export function App() {
           </p>
           {link("/beans", "كل المحاصيل|All coffees", "under")}
         </div>
+        <div className="shopRoast" role="group" aria-label={t("درجة التحميص|Roast level")}>
+          {["الكل|All", ...roasts].map((name, i) => (
+            <button key={name} aria-pressed={shelfRoast === i - 1} onClick={() => setShelfRoast(i - 1)}>
+              {t(name)}
+              {i > 0 && mine === i - 1 && <span>{t("تحميصتك|Your roast")}</span>}
+            </button>
+          ))}
+        </div>
         <div className="shopGrid">
           {beans.map((x, i) => {
-            if (!available(i, 250)) return null;
+            if (!available(i, 250) || (shelfRoast >= 0 && x.roast !== shelfRoast)) return null;
             const inCart = lines
               .filter((l) => l.id === i)
               .reduce((n, l) => n + l.qty, 0);
@@ -1086,14 +1021,19 @@ export function App() {
                     go("/beans/" + i);
                   }}
                 >
-                  <div className="paper">
-                    <Bag id={i} />
+                  <div className="paper" style={{ background: tiles[i] }}>
+                    <img src={"/film/bag-" + i + ".webp"} width="480" height="520" loading="lazy" alt="" />
                   </div>
                   <h3 id={"shop-" + i}>
                     <span>{t(x.country)}</span> {t(x.name)}
                   </h3>
                 </a>
-                <p>{t(x.notes)}</p>
+                <p>
+                  {t(x.notes)}
+                  <br />
+                  {t("تحميص |Roast: ")}
+                  {t(roasts[x.roast])}
+                </p>
                 <div className="shopBuy">
                   <strong>{money(price(i, 250))}</strong>
                   <button
@@ -1119,17 +1059,29 @@ export function App() {
           })}
         </div>
       </section>
-      <div className="kitBanner">
-        {link(
-          "/kit",
-          "جهّز ركن القهوة حسب ميزانيتك|Build a coffee bar on your budget",
-          "under",
-        )}{" "}
-        {link("/gear", "تصفّح الأدوات|Shop gear", "under")}
-      </div>
+      <section className="wrap extras" aria-label={t("أكثر من كيس قهوة|More than a bag of coffee")}>
+        {[
+          ["/box", "صمّم صندوق تذوّق|Design a tasting box", "ثلاث عيّنات تختارها بنفسك.|Three samples, picked by you.", "trio"],
+          ["/kit", "جهّز ركن القهوة|Build a coffee bar", "حسب ميزانيتك.|On your budget.", "corner"],
+          ["/gear", "تصفّح الأدوات|Shop gear", "للطحن والتحضير.|For grinding and brewing.", "grind"],
+        ].map(([to, title, note, shot]) => (
+          <a
+            key={to}
+            href={to}
+            onClick={(e) => {
+              if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+              e.preventDefault();
+              go(to);
+            }}
+          >
+            <img src={"/film/" + shot + ".webp"} width="1000" height="750" loading="lazy" alt="" />
+            <h2>{t(title)}</h2>
+            <p>{t(note)}</p>
+          </a>
+        ))}
+      </section>
       <section className="wrap split pad" id="match">
         <div>
-          <small>01 / COFFEE FINDER</small>
           <h2>{t("وش تحب في قهوتك؟|What’s your coffee?")}</h2>
           <p>
             {t(
@@ -1142,54 +1094,6 @@ export function App() {
           {quiz}
           {matchPreview}
           {link("/match", "اعرض الترشيح|Show my match", "btn")}
-        </div>
-      </section>
-      <section className="dark">
-        <div className="wrap pad">
-          <small>02 / PROCESS</small>
-          <h2>{t("من الحبّة إلى الكوب|From seed to cup")}</h2>
-          <div className="journey">
-            <div className="traveler">
-              <Seed />
-            </div>
-            {[
-              "المنشأ|Origin",
-              "التحميص|Roasting",
-              "الطحن|Grinding",
-              "الجرعة|Dose",
-            ].map((s, i) => (
-              <a
-                key={s}
-                onClick={(e) => {
-                  e.preventDefault();
-                  go(e.currentTarget.pathname);
-                }}
-                href={["/origins/0", "/beans", "/beans/0", "/brew"][i]}
-              >
-                {i === 3 ? (
-                  <span className="measure">
-                    <Seed />
-                  </span>
-                ) : (
-                  <Tool i={i + 3} />
-                )}
-                {t(s)}
-              </a>
-            ))}
-          </div>
-          <div className="row">
-            {roasts.map((a, i) => (
-              <button
-                key={i}
-                onClick={() => {
-                  filter([-1, -1, i, -1, 0]);
-                  go("/beans");
-                }}
-              >
-                {t(a)}
-              </button>
-            ))}
-          </div>
         </div>
       </section>
     </>

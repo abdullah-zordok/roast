@@ -2,7 +2,7 @@
 
 ROAST | Coffee storefront, brew timer and tasting journal
 
-ديمو عربي وإنجليزي مستقل لمحمصة ودليل تحضير. افتح الصفحة الرئيسية واضغط «اختر قهوتك». حدّد التقطير ونكهة فاكهية، اعرض الترشيح، افتح الكيس واضغط «حضّر الآن». جرعة 20 غ بنسبة 1 إلى 16 تعطي 320 غ ماء. ابدأ المؤقت أو أضف الكيس للسلة مباشرة. كل الأسعار والطلبات والعينات تجريبية.
+ديمو عربي وإنجليزي مستقل لمحمصة ودليل تحضير. مرّر الصفحة الرئيسية لتحمّص حبّة خضراء وتوقّف النار عند الدرجة اللي تحبها، ثم اشترِ القهوة المطابقة لها. من قسم «وش تحب في قهوتك؟» حدّد التقطير ونكهة فاكهية، اعرض الترشيح، افتح الكيس واضغط «حضّر الآن». جرعة 20 غ بنسبة 1 إلى 16 تعطي 320 غ ماء. ابدأ المؤقت أو أضف الكيس للسلة مباشرة. كل الأسعار والطلبات والعينات تجريبية.
 
 ## Quick start
 
@@ -24,6 +24,8 @@ The checkout form is a demo. Name, phone and city stay in page memory: they are 
 While the brew timer runs, the page asks for a screen wake lock where the browser supports it. Sound and vibration at each pour are off until someone turns them on. The choice is saved on the device under `roast.alerts.v1`. Vibration does not exist in Safari on iPhone.
 
 Both languages use the digits 0-9 on every screen. The scale reading and phone fields also accept Arabic digits.
+
+The front page is one Three.js scene driven by the scroll position. `film/timeline.ts` holds the beats, `film/scene.ts` the camera and objects, `film/Film.tsx` the words and buttons, and `film/sound.ts` the optional sound, which stays off until someone turns it on. The 3D code loads after the page is usable. Visitors who ask for less motion, or whose browser has no WebGL, get the same story as pictures. After changing the scene, rebuild those pictures with `node --experimental-strip-types qa/film-stills.mjs`.
 
 [Asset credits and licensing](ASSETS.md)
 

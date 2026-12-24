@@ -44,19 +44,21 @@ export async function testBox(browser, base, errors) {
       await shot("home-" + lang + "-" + width);
       if (width === 1440 && lang === "en") await shot("desktop");
       if (width === 390 && lang === "ar") await shot("mobile");
-      for (let i = 1; i < 9; i++) {
-        await hit(".controls button:last-child");
-        assert.ok(
-          await p
-            .locator(".intro h1")
-            .evaluate((el) => el.scrollWidth <= el.clientWidth + 1),
-          "lot " + i + " " + width + lang,
-        );
-      }
-      await hit(".quickBrew");
+      assert.deepEqual(
+        await p
+          .locator(".shopFront h3")
+          .evaluateAll((all) =>
+            all
+              .filter((el) => el.scrollWidth > el.clientWidth + 1)
+              .map((el) => el.textContent),
+          ),
+        [],
+        width + lang,
+      );
+      await hit(".f-pour .under");
       await p.waitForURL("**/brew*");
       await p.goBack();
-      await hit(".flightLink");
+      await hit('.extras a[href="/box"]');
       await shot("box-" + lang + "-" + width, true);
       if (width === 1440) await shot(lang === "en" ? "feature" : "arabic");
       if (width === 390 && lang === "en") await shot("feature-mobile", true);

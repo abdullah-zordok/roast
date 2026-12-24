@@ -142,13 +142,20 @@ header .labs > button {
   flex-direction: column;
 }
 .shopGrid .paper {
-  padding: 20px 14px;
+  display: block;
+  padding: 16px 0 10px;
 }
-.shopGrid .bag {
-  max-width: 158px;
+.shopGrid .paper img {
+  display: block;
+  width: min(100%, 250px);
+  height: auto;
+  margin-inline: auto;
+  transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.shopGrid a:hover .bag {
-  transform: rotate(-5deg);
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shopGrid a:hover img {
+    transform: translateY(-6px) scale(1.03);
+  }
 }
 .shopGrid h3 {
   margin: 14px 0 2px;
@@ -222,13 +229,116 @@ header .labs > button {
     grid-area: auto;
   }
   .shopGrid .paper {
-    padding: 14px 8px;
-  }
-  .shopGrid .bag {
-    max-width: 118px;
+    padding: 10px 0 6px;
   }
   .shopGrid h3 {
     font-size: 18px;
+  }
+}
+
+.shopRoast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 26px;
+}
+.shopRoast button {
+  gap: 8px;
+}
+.shopRoast button[aria-pressed="true"] {
+  background: var(--ink);
+}
+.shopRoast span {
+  color: #a83600;
+  font-size: 14px;
+}
+.shopRoast button[aria-pressed="true"] span {
+  color: #ff9a66;
+}
+
+/* The way on from the shop: one wide tile and two beside it */
+.extras {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 18px;
+  padding-bottom: clamp(20px, 3vw, 44px);
+}
+.extras a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 270px;
+  padding: 26px 28px;
+  overflow: hidden;
+}
+.extras a:nth-child(1) {
+  grid-row: span 2;
+  background: var(--orange);
+}
+.extras a:nth-child(2) {
+  background: #f3f1ee;
+}
+.extras a:nth-child(3) {
+  background: var(--ink);
+  color: white;
+}
+.extras h2 {
+  margin: 0;
+  font-size: clamp(24px, 2.4vw, 34px);
+  line-height: 1.35;
+}
+.extras a:nth-child(1) h2 {
+  font-size: clamp(30px, 3.8vw, 54px);
+  line-height: 1.25;
+}
+.extras :is(h2, p) {
+  position: relative;
+  max-width: 11em;
+}
+.extras a:nth-child(1) p {
+  max-width: none;
+}
+.extras p {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+}
+.extras img {
+  position: absolute;
+  inset-inline-end: -4%;
+  bottom: -9%;
+  width: 62%;
+  height: auto;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.extras a:nth-child(1) img {
+  inset-inline-end: 2%;
+  bottom: -2%;
+  width: 96%;
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .extras a:hover img {
+    transform: scale(1.04);
+  }
+}
+@media (max-width: 800px) {
+  .extras {
+    grid-template-columns: 100%;
+    gap: 12px;
+  }
+  .extras a {
+    min-height: 190px;
+    padding: 20px;
+  }
+  .extras a:nth-child(1) {
+    grid-row: auto;
+    min-height: 370px;
+  }
+  .extras :is(h2, p) {
+    max-width: 8em;
+  }
+  .extras a:nth-child(1) :is(h2, p) {
+    max-width: none;
   }
 }
 
@@ -566,5 +676,14 @@ header .labs > button {
   .fieldPair,
   .deliveryChoice {
     grid-template-columns: 100%;
+  }
+}
+@media (max-width: 480px) {
+  .shopRoast {
+    gap: 6px;
+  }
+  .shopRoast button {
+    padding: 6px 12px;
+    font-size: 15px;
   }
 }

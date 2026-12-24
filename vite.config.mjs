@@ -18,7 +18,7 @@ export default defineConfig({
         try {
           const { App } = await compiler.ssrLoadModule("/main.tsx");
           const home = renderToString(createElement(App));
-          if (!home.includes('class="hero"'))
+          if (!home.includes('class="film"'))
             throw Error("Missing guest storefront");
           return html.replace(
             "<!-- guest-home -->",
@@ -35,6 +35,9 @@ export default defineConfig({
           retry.id = "home-retry";
           root.before(retry);
           root.replaceChildren(template.content);
+          // With less motion the film is a set of pictures. Lay it out that way from the first paint.
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches)
+            root.querySelector(".film").classList.add("f-calm");
           root.dataset.home = "";
           // Anchors already work natively. Keep early taps on the menu or slider.
           const clicks = [];
