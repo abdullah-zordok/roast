@@ -67,6 +67,7 @@ import "./collections.css";
 import { readBox, stockBox, samples, totals, type Trio } from "./box";
 import { defaultRecipe } from "./shelf";
 import { Bag, Seed, Tool } from "./Art";
+import { count } from "./digits";
 import {
   beans,
   methods,
@@ -400,7 +401,7 @@ export function App() {
   const dialog = useRef<HTMLDialogElement>(null),
     pending = useRef<() => void>(() => {});
   const t = (s: string) => s.split("|")[+en] ?? s;
-  const num = (n: number) => n.toLocaleString(en ? "en-US" : "ar-EG"),
+  const num = (n: number) => n.toLocaleString(count(en)),
     g = (n: number) => num(n) + t(" غ| g"),
     money = (n: number) => num(n / 100) + t(" ر.س| SAR");
   const playing = clock.start !== null,
@@ -550,6 +551,7 @@ export function App() {
   useEffect(() => {
     document.documentElement.dir = en ? "ltr" : "rtl";
     document.documentElement.lang = en ? "en" : "ar";
+    document.title = "ROAST | " + t("محمصة ودليل تحضير|Coffee shop & brew guide");
     if (replacing || stale.current) return;
     const next = JSON.stringify({
       lab,
@@ -1640,7 +1642,7 @@ export function App() {
           {bad ? (
             <p role="alert">
               {t(
-                "أدخل عددًا صحيحًا من ١ إلى ٨٠|Enter a whole number from 1 to 80",
+                "أدخل عددًا صحيحًا من 1 إلى 80|Enter a whole number from 1 to 80",
               )}
             </p>
           ) : (

@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { useState, useId, useRef } from "react";
 import { Plus, RotateCcw, ShoppingBag, Timer, Check } from "lucide-react";
 import {
@@ -202,7 +203,7 @@ export function AddPouch({
           {!ok && (
             <p role="alert">
               {t(
-                "اختر تاريخ فتح غير مستقبلي ووزنًا صحيحًا من ١ حتى وزن الكيس.|Use today or an earlier date and whole grams from 1 to bag size.",
+                "اختر تاريخ فتح غير مستقبلي ووزنًا صحيحًا من 1 حتى وزن الكيس.|Use today or an earlier date and whole grams from 1 to bag size.",
               )}
             </p>
           )}
@@ -419,7 +420,7 @@ export function Shelf(
   const pretty = (x: number) => num(x) + t(" غ| g");
   const date = (d: string | number) =>
     new Date(typeof d === "number" ? d : d + "T12:00:00").toLocaleString(
-      en ? "en-GB" : "ar-EG",
+      locale(en),
       {
         day: "numeric",
         month: "short",
@@ -578,7 +579,7 @@ export function Shelf(
           </div>
           {!ok ? (
             <p role="alert">
-              {t("أدخل عددًا صحيحًا من ١ إلى ٨٠|Enter 1–80 whole grams")}
+              {t("أدخل عددًا صحيحًا من 1 إلى 80|Enter 1–80 whole grams")}
             </p>
           ) : (
             n < d && (

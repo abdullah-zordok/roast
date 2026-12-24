@@ -105,7 +105,7 @@ export function mountCloud(options:CloudOptions){
   try{
    const data=await request('GET',undefined,true)
    if(!data.version)remember(null)
-   status.textContent=data.version?tr('آخر حفظ ','Last saved ')+new Date(data.savedAt).toLocaleString():tr('لا توجد نسخة محفوظة','No saved copy')
+   status.textContent=data.version?tr('آخر حفظ ','Last saved ')+new Date(data.savedAt).toLocaleString(tr('ar-EG-u-nu-latn','en-GB')):tr('لا توجد نسخة محفوظة','No saved copy')
    if(data.version&&data.version!==version){
     status.textContent+=' · '+tr('استعد النسخة قبل تعديلها أو احذفها للبدء من جديد.','Restore before updating, or delete to start again.')
    }

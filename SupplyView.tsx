@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -107,7 +108,7 @@ export function SupplyView({
   const count = (key: "grams" | "cart" | "shelf" | "remaining") =>
     groups.reduce((a, x) => a + x[key], 0);
   const date = (d: string) =>
-    new Date(d + "T12:00:00").toLocaleDateString(en ? "en-GB" : "ar-EG", {
+    new Date(d + "T12:00:00").toLocaleDateString(locale(en), {
       day: "numeric",
       month: "short",
     });

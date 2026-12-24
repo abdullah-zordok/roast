@@ -74,7 +74,7 @@ export async function testShelf(browser, base, errors) {
     await click(".bagForm .btn");
     await wait(".startBag");
     assert.equal((await data()).bags[0].uses.length, 0);
-    assert.equal(await page.locator(".servings").innerText(), "١٢");
+    assert.equal(await page.locator(".servings").innerText(), "12");
     await page.goto(base + "/receipt");
     await wait(".onShelf");
     await click(".onShelf");
@@ -105,13 +105,13 @@ export async function testShelf(browser, base, errors) {
     assert.equal(await page.locator(".shelfState").count(), 1);
     await page.goto(base + "/shelf");
     await wait(".grams");
-    assert.equal(await page.locator(".grams").innerText(), "٢٣٠ غ");
+    assert.equal(await page.locator(".grams").innerText(), "230 غ");
     await shot(width === 1440 ? "result" : null, true);
     page.once("dialog", (d) => d.accept());
     await click(".reverse");
     await wait(".reversed");
     await page.reload();
-    assert.equal(await page.locator(".grams").innerText(), "٢٥٠ غ");
+    assert.equal(await page.locator(".grams").innerText(), "250 غ");
     await click(".newPouch");
     await page.locator(".beanId").selectOption("7");
     await page.locator(".remaining").fill("251");

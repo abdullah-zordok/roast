@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { BookOpen } from "lucide-react";
 import { matchingBrew } from "./readingComparison";
 import { ScaleReport } from "./ScaleView";
@@ -42,7 +43,7 @@ export function Schedule({
       <h3>{t("تخصيص الصبّات|Customize pours")}</h3>
       <p>
         {t(
-          "أدخل الوقت من بداية التحضير بالثواني ونسبة الماء التراكمية. آخر هدف ١٠٠٪.|Enter seconds from start and cumulative water percentages. The final target is 100%.",
+          "أدخل الوقت من بداية التحضير بالثواني ونسبة الماء التراكمية. آخر هدف 100%.|Enter seconds from start and cumulative water percentages. The final target is 100%.",
         )}
       </p>
       {plan(r).steps.map((_, i) => (
@@ -70,7 +71,7 @@ export function Schedule({
       {!ok && (
         <p role="alert">
           {t(
-            "رتّب المواعيد تصاعديًا حتى ٣٦٠٠ ثانية، وزد النسب حتى ١٠٠٪ بأعداد صحيحة. أكمل ماء الإيروبرس قبل الضغط.|Use increasing whole seconds up to 3600 and increasing whole percentages ending at 100%. Fill AeroPress before pressing.",
+            "رتّب المواعيد تصاعديًا حتى 3600 ثانية، وزد النسب حتى 100% بأعداد صحيحة. أكمل ماء الإيروبرس قبل الضغط.|Use increasing whole seconds up to 3600 and increasing whole percentages ending at 100%. Fill AeroPress before pressing.",
           )}
         </p>
       )}
@@ -134,7 +135,7 @@ export function Journal({
       </div>
       <p>
         {t(
-          "تُضاف التحضيرات المكتملة تلقائيًا. آخر ١٠٠ محاولة على هذا الجهاز فقط.|Completed brews appear automatically. Last 100 on this device only.",
+          "تُضاف التحضيرات المكتملة تلقائيًا. آخر 100 محاولة على هذا الجهاز فقط.|Completed brews appear automatically. Last 100 on this device only.",
         )}
       </p>
       {!list.length && (
@@ -147,7 +148,7 @@ export function Journal({
         <div className="restoreBar" key={removed.stamp}>
           <span role="status">
             {t("حُذفت المحاولة|Brew removed")} · {t(beans[removed.r.id].name)} ·{" "}
-            {new Date(removed.stamp).toLocaleString(en ? "en-GB" : "ar-EG")}
+            {new Date(removed.stamp).toLocaleString(locale(en))}
           </span>
           <button
             autoFocus
@@ -175,7 +176,7 @@ export function Journal({
           <article key={e.stamp}>
             <div>
               <small>
-                {new Date(e.stamp).toLocaleString(en ? "en-GB" : "ar-EG")}
+                {new Date(e.stamp).toLocaleString(locale(en))}
               </small>
               <h3>
                 {t(beans[r.id].country)} / {t(beans[r.id].name)}

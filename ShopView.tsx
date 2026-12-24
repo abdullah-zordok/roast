@@ -223,7 +223,7 @@ export function Builder({ t, money, num, go, order, set }: Props) {
           </p>
         )}
         <label>
-          {t("محصول متوافق · ٢٥٠ غ|Compatible coffee · 250 g")}
+          {t("محصول متوافق · 250 غ|Compatible coffee · 250 g")}
           <select
             className="crop"
             value={k.bean}
@@ -295,7 +295,7 @@ export function Builder({ t, money, num, go, order, set }: Props) {
             <b>{money(q.amount)}</b>
             <span>
               {!Number.isInteger(k.budget) || k.budget < 1 || k.budget > 9999
-                ? t("أدخل ١ إلى ٩٩٩٩|Enter 1 to 9999")
+                ? t("أدخل 1 إلى 9999|Enter 1 to 9999")
                 : !q.stock
                   ? t("غير متاح|Unavailable")
                   : delta < 0

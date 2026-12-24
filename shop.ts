@@ -2,7 +2,7 @@ import { beans, price, available } from "./domain.ts";
 export const gear = [
   {
     name: "قطّارة مخروطية|Cone dripper",
-    spec: "مقاس 02 · حتى ٣ أكواب|Size 02 · up to 3 cups",
+    spec: "مقاس 02 · حتى 3 أكواب|Size 02 · up to 3 cups",
     why: "تعتمد على مرشح مخروطي لتقطير البن مباشرة فوق الكوب.|Takes a cone filter for brewing over a cup.",
     tools: [0],
     cost: 4900,
@@ -10,7 +10,7 @@ export const gear = [
   },
   {
     name: "فرنش برس|French press",
-    spec: "١ لتر · شبكة معدنية|1 L · mesh plunger",
+    spec: "1 لتر · شبكة معدنية|1 L · mesh plunger",
     why: "للنقع والطحن الخشن. الشبكة مدمجة فلا تحتاج ورقًا.|Steep coarse grounds. Built-in mesh replaces paper.",
     tools: [1],
     cost: 8900,
@@ -18,7 +18,7 @@ export const gear = [
   },
   {
     name: "مكبس سفر|Travel press",
-    spec: "٢٥٠ مل · كوب واحد|250 ml · single cup",
+    spec: "250 مل · كوب واحد|250 ml · single cup",
     why: "حجرة مدمجة تناسب وصفة الإيروبرس ومرشحات الأقراص فقط.|Compact chamber for the AeroPress recipe. Uses disc filters only.",
     tools: [2],
     cost: 11500,
@@ -26,7 +26,7 @@ export const gear = [
   },
   {
     name: "مرشحات مخروطية|Cone filters",
-    spec: "٤٠ ورقة · مقاس 02|40 papers · size 02",
+    spec: "40 ورقة · مقاس 02|40 papers · size 02",
     why: "تلائم القطّارة المخروطية فقط. ورقة جديدة لكل تحضير.|Only fits the cone dripper. Use one paper per brew.",
     tools: [0],
     cost: 1900,
@@ -34,7 +34,7 @@ export const gear = [
   },
   {
     name: "مرشحات دائرية|Disc filters",
-    spec: "٥٠ قرصًا · ٦٤ مم|50 discs · 64 mm",
+    spec: "50 قرصًا · 64 مم|50 discs · 64 mm",
     why: "للمكبس الصغير، وليست للقطّارة المخروطية.|For the travel press, incompatible with the cone.",
     tools: [2],
     cost: 1600,
@@ -42,7 +42,7 @@ export const gear = [
   },
   {
     name: "ميزان رقمي|Digital scale",
-    spec: "حتى ٢ كجم · دقة ٠٫١ غ|2 kg limit · 0.1 g steps",
+    spec: "حتى 2 كجم · دقة 0.1 غ|2 kg limit · 0.1 g steps",
     why: "صفّر الميزان تحت الوعاء واتبع الأوزان التراكمية في الدليل.|Tare under the vessel to follow cumulative targets.",
     tools: [0, 1, 2],
     cost: 7900,
@@ -50,7 +50,7 @@ export const gear = [
   },
   {
     name: "إبريق برقبة منحنية|Gooseneck kettle",
-    spec: "١ لتر · صب يدوي|1 L · manual pour",
+    spec: "1 لتر · صب يدوي|1 L · manual pour",
     why: "يضبط تدفّق الماء في الصبّات المتتابعة. يُملأ بالماء الساخن.|For precise flow between pours. Fill with hot water.",
     tools: [0, 1, 2],
     cost: 12900,
@@ -58,15 +58,15 @@ export const gear = [
   },
   {
     name: "مطحنة يدوية|Hand grinder",
-    spec: "سعة الدفعة ٣٠ غ|30 g per batch",
-    why: "تتيح اختيار حبوب كاملة وتعديل الطحنة. اطحن على دفعتين فوق ٣٠ غ.|Choose whole beans and adjust the grind. Split doses above 30 g.",
+    spec: "سعة الدفعة 30 غ|30 g per batch",
+    why: "تتيح اختيار حبوب كاملة وتعديل الطحنة. اطحن على دفعتين فوق 30 غ.|Choose whole beans and adjust the grind. Split doses above 30 g.",
     tools: [0, 1, 2],
     cost: 14900,
     stock: 2,
   },
   {
     name: "خادم زجاجي|Glass server",
-    spec: "٦٠٠ مل · كوب واحد من وصفة التقطير|600 ml · one pour-over serving",
+    spec: "600 مل · كوب واحد من وصفة التقطير|600 ml · one pour-over serving",
     why: "لتجميع القهوة تحت القطّارة. اختياري عند التقطير مباشرة في الكوب.|Collects pour-over coffee. Optional when brewing into a cup.",
     tools: [0],
     cost: 6900,

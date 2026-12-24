@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { ReadingPanel } from "./ReadingPanel";
 import { useRef, useState } from "react";
 import { ArrowLeftRight, Copy, Star, Timer, Trash2 } from "lucide-react";
@@ -190,7 +191,7 @@ export function Compare({
     name:
       t(beans[e.r.id].name) +
       " · " +
-      new Date(e.stamp).toLocaleString(en ? "en-GB" : "ar-EG-u-nu-latn", {
+      new Date(e.stamp).toLocaleString(locale(en), {
         day: "numeric",
         month: "short",
         hour: "2-digit",
@@ -526,7 +527,7 @@ export function Compare({
                 {t(
                   [
                     "الجرعة (غ)|Dose (g)",
-                    "النسبة ١ إلى|Ratio 1 to",
+                    "النسبة 1 إلى|Ratio 1 to",
                     "الوقت (ث)|Time (s)",
                   ][i],
                 )}
@@ -557,7 +558,7 @@ export function Compare({
           ) : (
             <p role="alert">
               {t(
-                "راجع الجرعة ١–٨٠ والنسبة ١٠–٢٠ ومدة تسمح بفصل الصبّات حتى ساعة.|Use whole grams 1–80, ratio 10–20 and enough time for distinct pours, up to 1 hour.",
+                "راجع الجرعة 1–80 والنسبة 10–20 ومدة تسمح بفصل الصبّات حتى ساعة.|Use whole grams 1–80, ratio 10–20 and enough time for distinct pours, up to 1 hour.",
               )}
             </p>
           )}

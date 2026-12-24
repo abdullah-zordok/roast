@@ -1,3 +1,4 @@
+import { normalDigits } from "./digits.ts";
 import { plan, type Recipe } from "./domain.ts";
 export type Readings = Record<number, number>;
 // Key by original step, even if rounding collapses an intermediate target.
@@ -8,10 +9,7 @@ export function waterSteps(r: Recipe) {
     .filter((s, i) => s.target > (steps[i - 1]?.target ?? 0));
 }
 export function grams(raw: string) {
-  const digits = raw
-    .trim()
-    .replace(/[٠-٩۰-۹]/g, (c) => String(c.charCodeAt(0) & 15))
-    .replace(/[٫,]/g, ".");
+  const digits = normalDigits(raw.trim()).replace(/[٫,]/g, ".");
   return /^\d{1,4}(\.\d)?$/.test(digits) ? Number(digits) : null;
 }
 export function changeReading(

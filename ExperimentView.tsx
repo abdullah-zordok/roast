@@ -308,7 +308,7 @@ export function ExperimentView({
                   : t("الأعلى تقييمًا|Higher rated") + " · " + result.pick}
               </h2>
               <p>
-                {t("فارق النكهة من ٥|Flavor score gap out of 5")} ·{" "}
+                {t("فارق النكهة من 5|Flavor score gap out of 5")} ·{" "}
                 {num(result.gap)}
               </p>
             </div>
@@ -336,7 +336,7 @@ export function ExperimentView({
           </strong>
           {phase === "taste"
             ? t(
-                "قيّم النكهة من ١ إلى ٥. الأوصاف اختيارية.|Rate flavor from 1 to 5. Descriptors are optional.",
+                "قيّم النكهة من 1 إلى 5. الأوصاف اختيارية.|Rate flavor from 1 to 5. Descriptors are optional.",
               )
             : t(
                 axis === "duration"

@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { useState, useEffect, useRef } from "react";
 import { beans, grinds, roasts, methods, flavors, defaults } from "./domain";
 import { Bag } from "./Art";
@@ -53,12 +54,12 @@ export function SwitchView({ input, apply, t, g, go, en }: Props) {
   const { r } = before;
   const stamp = JSON.stringify([now, preview, input.bags, input.active]);
   const shortDate = (d: string) =>
-    new Date(d + "T12:00:00").toLocaleDateString(en ? "en-GB" : "ar-EG", {
+    new Date(d + "T12:00:00").toLocaleDateString(locale(en), {
       month: "short",
       day: "numeric",
     });
   const date = new Date(day + "T12:00:00").toLocaleDateString(
-    en ? "en-GB" : "ar-EG",
+    locale(en),
     { weekday: "long", month: "short", day: "numeric" },
   );
   const num = (uid: string) =>

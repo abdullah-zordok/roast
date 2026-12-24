@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { useState, type Dispatch, type SetStateAction } from "react";
 import {
   beans,
@@ -67,7 +68,7 @@ export function Attempts(props: Props) {
     e.r.dose +
     t(" غ| g") +
     " · " +
-    new Date(e.stamp).toLocaleString(en ? "en-GB" : "ar-EG", {
+    new Date(e.stamp).toLocaleString(locale(en), {
       dateStyle: "short",
       timeStyle: "medium",
     });
@@ -373,7 +374,7 @@ function Houses(props: Props & { pool: Entry[]; grind: (e: Entry) => number }) {
   const diff = (v?: number, n?: number) =>
     !v || !n ? "—" : (v > n ? "+" : "") + (v - n);
   const when = (e: Entry) =>
-    new Date(e.stamp).toLocaleString(en ? "en-GB" : "ar-EG");
+    new Date(e.stamp).toLocaleString(locale(en));
   return (
     <section className="attempts-page">
       <button className="under" onClick={() => go("/attempts")}>
@@ -549,7 +550,7 @@ function Blind({
     " · " +
     t(methods[e.r.tool]) +
     " · " +
-    new Date(e.stamp).toLocaleString(en ? "en-GB" : "ar-EG") +
+    new Date(e.stamp).toLocaleString(locale(en)) +
     " · " +
     "\u2066" + e.r.dose + " g · 1 : " + e.r.ratio + "\u2069";
   const update = (next: typeof f | null) =>

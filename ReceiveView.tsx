@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { useState, useRef, useEffect } from "react";
 import {
   CalendarCheck,
@@ -114,7 +115,7 @@ export function ReceiveView({
   const first = shift(now, offset * 7),
     last = shift(first, 6);
   const date = (day: string) =>
-    new Date(day + "T12:00:00").toLocaleDateString(en ? "en-GB" : "ar-EG", {
+    new Date(day + "T12:00:00").toLocaleDateString(locale(en), {
       day: "numeric",
       month: "short",
     });

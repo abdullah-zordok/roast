@@ -1,3 +1,4 @@
+import { locale } from "./digits";
 import { freeStock, undoSwitch } from "./substitute";
 import type { SupplyInput } from "./supply";
 import type { ApplySwitch } from "./SwitchView";
@@ -111,7 +112,7 @@ export function WeekView({
   const first = shift(now, offset * 7),
     days = Array.from({ length: 7 }, (_, i) => shift(first, i));
   const date = (day: string, short = false) =>
-    new Date(day + "T12:00:00").toLocaleDateString(en ? "en-GB" : "ar-EG", {
+    new Date(day + "T12:00:00").toLocaleDateString(locale(en), {
       day: "numeric",
       ...(short ? { weekday: "short" } : { month: "short" }),
     });
@@ -466,7 +467,7 @@ export function WeekView({
           <div className="weekHead">
             <h2>
               {new Date(draft.day + "T12:00:00").toLocaleDateString(
-                en ? "en-GB" : "ar-EG",
+                locale(en),
                 { weekday: "long", day: "numeric", month: "long" },
               )}
             </h2>
